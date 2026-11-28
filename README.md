@@ -1,38 +1,38 @@
 # WebGIS Phương án sử dụng đất — xã Đại Phúc
 
-Phương án sử dụng đất thu hồi từ Công ty Lâm nghiệp Thái Nguyên.
+Phương án sử dụng đất do Công ty Lâm nghiệp Thái Nguyên trả ra (480 thửa – 1.114,44 ha; QĐ 2199/QĐ-UBND ngày 20/9/2024 và QĐ 3073/QĐ-UBND ngày 05/12/2024).
 UBND xã Đại Phúc, tỉnh Thái Nguyên — Cơ quan tổ chức lập: **Phòng Xây dựng, Nông nghiệp và Môi trường**.
-
 Đơn vị xây dựng: Công ty Cổ phần Công nghệ Tài nguyên - Môi trường Hà Nội — ĐT 035.293 7823.
-
-Ứng dụng tĩnh (HTML + Leaflet), chạy trên GitHub Pages, không cần máy chủ.
 
 ## Cấu trúc
 ```
-index.html            Giao diện (Bản đồ, Tra cứu, Thống kê, Biểu rà soát, Hướng dẫn, Liên hệ)
-app.js                Logic bản đồ, lọc, thống kê, rà soát, xuất Excel/CSV/JSON
-style.css             Giao diện
-data/diachinh.geojson 528 thửa đã chuyển VN-2000 (KTT 106°30') → WGS-84
-tools/convert_vn2000.py  Script chuyển đổi khi cập nhật dữ liệu từ QGIS
+index.html, app.js, style.css   Giao diện và chức năng
+data/diachinh.geojson           472 thửa trên bản đồ địa chính chính quy
+data/thua_bosung.geojson        8 thửa không có trên BĐĐC — ranh bản đồ lâm nghiệp (chồng lấn BĐĐC)
+tools/update_data.py           Cập nhật thuộc tính từ bộ biểu mới (giữ ranh thửa)
+tools/build_data.py             Dựng lại hình học khi ranh thửa thay đổi
 ```
 
 ## Đưa lên GitHub Pages
-1. Tạo repo mới (VD `daiphuc`), upload toàn bộ thư mục này (giữ nguyên thư mục `data/`).
-2. Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)` → Save.
-3. Sau 1–2 phút truy cập `https://<tài-khoản>.github.io/daiphuc/`.
+1. Tạo repo Public, upload toàn bộ nội dung thư mục này (giữ thư mục `data/` có đủ 2 file).
+2. Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.
 
 ## Cập nhật dữ liệu
-Xuất lớp thửa từ QGIS ra GeoJSON (giữ tọa độ VN-2000, các trường `Hc_Xa_tu01, Sh_Tobd, Sh_thuadat,
-Dtich_thua, Dtich_hoso, Dtich_cty_, Kyhieu_mad, Hotenho_HN, Pasdd_so_p`), rồi chạy:
+**Cập nhật số liệu rà soát, phương án (thường dùng)** — giữ nguyên ranh thửa trong `data/`, chỉ thay thuộc tính:
 ```
-pip install pyproj shapely
-python tools/convert_vn2000.py websit.geojson data/diachinh.geojson
+pip install openpyxl
+python tools/update_data.py "2_Bieu_PASDD_Dai_Phuc(26.11.2026).xlsx" "261126. Danh sach thua dat kem Bien ban.xlsx" data
 ```
-Script tự sửa các thửa có "lỗ" (thửa nằm trong thửa rừng phòng hộ bị xuất thành phần riêng),
-và gắn cảnh báo khi DT hồ sơ lệch > 2% so với DT tính từ ranh thửa hoặc thiếu số liệu.
+Đọc sheet `TONG_HOP` (mẫu 78 cột): diện tích theo từng hướng xử lý lấy ở các cột *Công nhận QSDĐ, Xem xét cấp GCN,
+Giao đất cho cá nhân thiếu đất, Mục đích khác (lòng hồ, dự án KĐT, Ban QLR, Công an, cơ sở), Giao UBND xã*;
+file danh sách kèm biên bản bổ sung *tình trạng quản lý, sử dụng* và hồ sơ Công ty cung cấp.
 
-Nếu đối chiếu điểm khống chế thấy lớp thửa lệch nền ảnh, chỉnh hằng `OFFSET` ở đầu `app.js`.
+**Khi ranh thửa thay đổi** (đo đạc 8 thửa, chỉnh BĐĐC): chạy `tools/build_data.py` để dựng lại hình học
+(xem hướng dẫn trong file), sau đó chạy tiếp `tools/update_data.py` như trên để nạp thuộc tính mới.
 
-## Lưu ý
-Thông tin rà soát lưu trong trình duyệt (localStorage) của từng máy. Cán bộ xuất JSON ở tab
-*Biểu rà soát*; máy tổng hợp dùng *Nhập JSON* để gộp (bản ghi có ngày rà soát mới hơn được giữ).
+## Chế độ xem
+- **🌿 Hiện trạng**: tô màu theo loại đất, chủ thể, tình trạng quản lý sử dụng của Công ty, hợp đồng khoán.
+- **📐 Phương án**: tô màu theo hướng xử lý chính (diện tích lớn nhất) hoặc theo thửa xã đề nghị điều chỉnh.
+- Khung *Thống kê theo bộ lọc* tính lại diện tích theo các lựa chọn đang lọc; khung chi tiết thửa so sánh Hiện trạng ➜ Phương án.
+
+Nếu lớp thửa lệch nền ảnh, chỉnh hằng `OFFSET` ở đầu `app.js`.
