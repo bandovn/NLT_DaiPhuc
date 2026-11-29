@@ -7,6 +7,7 @@ UBND xã Đại Phúc, tỉnh Thái Nguyên — Cơ quan tổ chức lập: **Ph
 ## Cấu trúc
 ```
 index.html, app.js, style.css   Giao diện và chức năng
+slides.js                       Tab Trình bày: slide báo cáo UBND xã (số liệu tính từ data/)
 data/diachinh.geojson           472 thửa trên bản đồ địa chính chính quy
 data/thua_bosung.geojson        8 thửa không có trên BĐĐC — ranh bản đồ lâm nghiệp (chồng lấn BĐĐC)
 tools/update_data.py           Cập nhật thuộc tính từ bộ biểu mới (giữ ranh thửa)

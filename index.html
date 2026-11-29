@@ -27,6 +27,7 @@
     <button class="nav-btn" data-view="dashboard"><span class="nav-icon">📊</span><span class="nav-text">Thống kê</span></button>
     <button class="nav-btn" data-view="report"><span class="nav-icon">💬</span><span class="nav-text">Ý kiến</span></button>
     <button class="nav-btn" data-view="help"><span class="nav-icon">📘</span><span class="nav-text">Hướng dẫn</span></button>
+    <button class="nav-btn" data-view="slides"><span class="nav-icon">🎞️</span><span class="nav-text">Trình bày</span></button>
     <button class="nav-btn" data-view="contact"><span class="nav-icon">📞</span><span class="nav-text">Liên hệ</span></button>
   </header>
 
@@ -253,6 +254,19 @@
       </div>
     </div>
 
+    <div class="view-slides hidden" id="view-slides">
+      <div class="sl-stage" id="sl-stage"><div class="sl-deck" id="sl-deck"></div></div>
+      <div class="sl-toolbar">
+        <button id="sl-prev" title="Trang trước (←)">◀</button>
+        <select id="sl-jump" title="Chọn trang"></select>
+        <span id="sl-count" class="sl-count"></span>
+        <button id="sl-next" title="Trang sau (→)">▶</button>
+        <span class="sl-sp"></span>
+        <button id="sl-full" title="Toàn màn hình (F)">⛶ Toàn màn hình</button>
+        <button id="sl-print" title="In hoặc lưu PDF toàn bộ slide">🖨 In / PDF</button>
+      </div>
+    </div>
+
     <div class="view-help hidden" id="view-help">
       <h1 style="font-size:18px;font-weight:500;margin-bottom:16px">Hướng dẫn sử dụng</h1>
 
@@ -283,6 +297,7 @@
         <h2>4. Sử dụng hệ thống</h2>
         <ul>
           <li><strong>Hiện trạng / Phương án:</strong> bấm nút <em>🌿 Hiện trạng</em> hoặc <em>📐 Phương án</em> ở đầu bản đồ để đổi cách tô màu. Hiện trạng tô theo loại đất, chủ thể, tình trạng quản lý sử dụng của Công ty, hợp đồng khoán; Phương án tô theo hướng xử lý chính (hướng có diện tích lớn nhất) hoặc theo các thửa xã đề nghị điều chỉnh. Khung <em>Thống kê theo bộ lọc</em> tự tính lại diện tích theo các lựa chọn đang lọc.</li>
+          <li><strong>Trình bày:</strong> bộ slide báo cáo UBND xã (quá trình thực hiện, căn cứ pháp lý, thông tin thửa đất, quy hoạch, cơ sở lập và kết quả phương án). Chuyển trang bằng phím ← →, phím F để toàn màn hình; nút <em>🗺</em> trên slide mở bản đồ đúng nội dung đang trình bày; nút <em>In / PDF</em> lưu toàn bộ slide thành file PDF (chọn "Lưu dưới dạng PDF" khi in).</li>
           <li><strong>Bản đồ:</strong> click vào thửa để xem thông tin theo QĐ thu hồi, BĐĐC, hiện trạng, quy hoạch và phương án. Khung chi tiết so sánh <em>Hiện trạng ➜ Phương án</em> của thửa, gồm diện tích từng hướng xử lý nếu thửa được tách. Phóng to từ mức 17 hiện nhãn: chế độ Hiện trạng ghi <em>loại đất - tờ/thửa</em>, chế độ Phương án ghi <em>tờ/thửa • ký hiệu hướng xử lý</em> (CN: công nhận QSDĐ; GCN: xem xét cấp GCN; GĐ: giao đất, giao rừng SX cho hộ; HỒ: lòng hồ cos ≤ 48; KĐT: dự án KĐT, DV du lịch; BQLR: giao Ban QLR&amp;BTTN; CA: giao Công an; UBX: giao UBND xã).</li>
           <li><strong>Tìm kiếm:</strong> gõ <code>tờ/thửa</code> (VD <code>93/190</code>), tên người sử dụng hoặc tên thôn; Enter để nhảy tới thửa.</li>
           <li><strong>Ghi ý kiến:</strong> khi công khai phương án, mở thửa → <em>Ghi ý kiến</em> để ghi nhận ý kiến người sử dụng, đề xuất điều chỉnh phương án, xác nhận ranh thửa. Dữ liệu lưu trong trình duyệt; xuất JSON/Excel ở tab <em>Ý kiến</em> để tổng hợp.</li>
@@ -394,5 +409,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="app.js"></script>
+<script src="slides.js"></script>
 </body>
 </html>

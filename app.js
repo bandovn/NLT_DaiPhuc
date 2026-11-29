@@ -87,7 +87,7 @@ const CHU = {
   'Chưa xác định người SD': { fill: '#E0E0E0', stroke: '#616161' },
 };
 const XA_ORDER = ['Phúc Tân', 'Phúc Trìu'];
-const VIEWS = ['view-map', 'view-table', 'view-dashboard', 'view-report', 'view-help'];
+const VIEWS = ['view-map', 'view-table', 'view-dashboard', 'view-report', 'view-help', 'view-slides'];
 const LN_STROKE = '#FF1744';
 
 /* ============================================================================
@@ -623,6 +623,8 @@ function showView(view) {
   if (view === 'dashboard') renderDashboard();
   if (view === 'table') renderTable();
   if (view === 'report') renderReport();
+  document.getElementById('app-root').classList.toggle('presenting', view === 'slides');
+  if (view === 'slides') initSlides();
   if (view === 'map' && state.map) setTimeout(() => state.map.invalidateSize(), 50);
 }
 function initNav() {
