@@ -346,6 +346,22 @@ function initMap() {
   L.control.layers({ 'Ảnh vệ tinh + nhãn (Google)': google, 'Ảnh vệ tinh (Esri)': satellite, 'OpenStreetMap': osm }, {}, { position: 'topleft' }).addTo(state.map);
   L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(state.map);
 
+  /* Nút phóng bản đồ toàn màn hình */
+  const FsCtl = L.Control.extend({
+    options: { position: 'topleft' },
+    onAdd() {
+      const d = L.DomUtil.create('div', 'leaflet-bar fs-ctl');
+      d.innerHTML = '<a href="#" title="Phóng bản đồ toàn màn hình" role="button">⛶</a>';
+      L.DomEvent.disableClickPropagation(d);
+      d.firstChild.addEventListener('click', e => { e.preventDefault(); toggleMapFull(); });
+      return d;
+    },
+  });
+  state.map.addControl(new FsCtl());
+  document.getElementById('btn-exit-full').addEventListener('click', () => toggleMapFull(false));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) setMapFull(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('view-map').classList.contains('map-full')) toggleMapFull(false); });
+
   // Lớp 8 thửa nằm trên pane riêng, cao hơn lớp BĐĐC → luôn nổi bên trên, click được
   state.map.createPane('lnPane');
   state.map.getPane('lnPane').style.zIndex = 450;
@@ -419,6 +435,24 @@ function styleFor(f) {
     weight: sel ? 3 : (p.b12 ? 1.8 : 0.8),
     dashArray: p.b12 && !sel ? '5,4' : null, opacity: 1,
   };
+}
+
+/* Toàn màn hình: dùng Fullscreen API; điện thoại không hỗ trợ (iPhone) thì phủ kín cửa sổ */
+function setMapFull(on) {
+  document.getElementById('view-map').classList.toggle('map-full', on);
+  document.body.classList.toggle('map-full-on', on);
+  setTimeout(() => state.map.invalidateSize(), 120);
+}
+function toggleMapFull(force) {
+  const el = document.getElementById('view-map');
+  const on = force === undefined ? !el.classList.contains('map-full') : force;
+  if (on) {
+    setMapFull(true);
+    if (el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(() => {});
+  } else {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    setMapFull(false);
+  }
 }
 
 function restyleAll() {
