@@ -812,9 +812,35 @@ function renderDashboard() {
   document.querySelector('#table-by-to thead tr').innerHTML = '<th>Khu vực</th><th>Tờ</th><th class="num">Số thửa</th><th class="num">DT</th>' +
     paUsed.map(k => `<th class="num" title="${esc(PA[k].label)}">${PA[k].muc} ${esc(PA[k].short)}</th>`).join('');
 
+  /* Theo quyết định thu hồi — mã loại đất gốc trong phụ lục */
+  const qdTan = fs.filter(p => p.xa_cu === 'Phúc Tân'), qdTriu = fs.filter(p => p.xa_cu === 'Phúc Trìu');
+  const sw = c => `<span class="swatch-inline" style="background:${c.fill};border-color:${c.stroke}"></span>`;
+  const cell = (arr, k, f) => { const a = arr.filter(p => f(p) === k); return a.length ? `<td class="num">${a.length}</td><td class="num">${ha(sum(a))}</td>` : '<td class="num">-</td><td class="num">-</td>'; };
+  const byQd = group(p => p.loai_qd || '');
+  document.querySelector('#table-by-qd tbody').innerHTML = Object.entries(byQd).sort((a, b) => sum(b[1]) - sum(a[1])).map(([k, a]) => {
+    const c = maDat(k);
+    return `<tr><td>${sw(c)}<strong>${esc(k || '—')}</strong></td><td>${esc(c.label)}</td>${cell(qdTan, k, p => p.loai_qd || '')}${cell(qdTriu, k, p => p.loai_qd || '')}<td class="num">${a.length}</td><td class="num"><strong>${ha(sum(a))}</strong></td><td class="num">${pct(sum(a) / total)}</td></tr>`;
+  }).join('') + `<tr style="font-weight:600"><td></td><td>Tổng cộng</td><td class="num">${qdTan.length}</td><td class="num">${ha(sum(qdTan))}</td><td class="num">${qdTriu.length}</td><td class="num">${ha(sum(qdTriu))}</td><td class="num">${fs.length}</td><td class="num">${ha(total)}</td><td class="num">100%</td></tr>`;
+
+  /* Hiện trạng theo BĐĐC — diện tích cả thửa theo BĐĐC và diện tích theo QĐ */
+  const bdKey = p => p.lop === 'ln' ? '' : (p.loai_bd || '');
+  const sBd = a => a.reduce((t, p) => t + (+p.dt_bd || 0), 0);
+  const byBd = group(bdKey);
+  const bdRow = (code, a) => {
+    const c = maDat(code), t = a.filter(p => p.xa_cu === 'Phúc Tân'), d = a.filter(p => p.xa_cu === 'Phúc Trìu'), noBd = !code;
+    const diff = sBd(a) - sum(a);
+    return `<tr><td>${sw(c)}<strong>${esc(code || '—')}</strong></td><td>${esc(c.label)}${noBd ? ' <small>(ranh bản đồ lâm nghiệp)</small>' : ''}</td><td class="num">${a.length}</td>` +
+      (noBd ? '<td class="num">-</td><td class="num">-</td><td class="num">-</td>' : `<td class="num">${sBd(t) ? ha(sBd(t)) : '-'}</td><td class="num">${sBd(d) ? ha(sBd(d)) : '-'}</td><td class="num"><strong>${ha(sBd(a))}</strong></td>`) +
+      `<td class="num">${ha(sum(a))}</td><td class="num"${!noBd && Math.abs(diff) >= 100 ? ` style="color:${diff > 0 ? '#BF360C' : '#1565C0'}"` : ''}>${noBd ? '-' : (Math.abs(diff) < 50 ? '0,00' : (diff > 0 ? '+' : '') + ha(diff))}</td></tr>`;
+  };
+  const onBd = fs.filter(p => p.lop !== 'ln');
+  document.querySelector('#table-by-bd tbody').innerHTML = Object.entries(byBd).filter(([k]) => k).sort((a, b) => sBd(b[1]) - sBd(a[1])).map(([k, a]) => bdRow(k, a)).join('') +
+    (byBd[''] ? bdRow('', byBd['']) : '') +
+    `<tr style="font-weight:600"><td></td><td>Tổng cộng</td><td class="num">${fs.length}</td><td class="num">${ha(sBd(qdTan))}</td><td class="num">${ha(sBd(qdTriu))}</td><td class="num">${ha(sBd(onBd))}</td><td class="num">${ha(total)}</td><td class="num">+${ha(sBd(onBd) - sum(onBd))}</td></tr>`;
+
   const byLoai = group(p => p.loai);
   document.querySelector('#table-by-loai tbody').innerHTML = Object.entries(byLoai).sort((a, b) => sum(b[1]) - sum(a[1]))
-    .map(([k, a]) => { const c = LOAI[k] || LOAI_OTHER; return `<tr><td><span class="swatch-inline" style="background:${c.fill};border-color:${c.stroke}"></span><strong>${esc(k)}</strong></td><td>${LD_NAMES[k] || ''}</td><td class="num">${a.length}</td><td class="num">${ha(sum(a))}</td><td class="num">${pct(sum(a) / total)}</td></tr>`; }).join('');
+    .map(([k, a]) => { const c = LOAI[k] || LOAI_OTHER; return `<tr><td><span class="swatch-inline" style="background:${c.fill};border-color:${c.stroke}"></span><strong>${esc(k)}</strong></td><td>${LD_NAMES[k] || (LOAI[k] || {}).label || ''}</td><td class="num">${a.length}</td><td class="num">${ha(sum(a))}</td><td class="num">${pct(sum(a) / total)}</td></tr>`; }).join('');
 
   const byChu = group(p => p.chu_the);
   document.querySelector('#table-by-chu tbody').innerHTML = Object.entries(byChu).sort((a, b) => sum(b[1]) - sum(a[1]))

@@ -1623,3 +1623,6 @@ tr.row-ln td { background:#FFF5F5; }
 .sidebar .color-mode { flex-wrap: wrap; }
 .sidebar .color-mode button { flex: 1 1 30%; }
 .color-mode.chips { flex-wrap: wrap; justify-content: center; max-width: 640px; }
+.dash-note { font-size: 11.5px; color: var(--text-secondary); font-style: italic; margin-top: 6px; }
+#table-by-qd thead th, #table-by-bd thead th { vertical-align: bottom; }
+#table-by-qd td:first-child, #table-by-bd td:first-child { white-space: nowrap; }
