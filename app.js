@@ -66,9 +66,32 @@ const DIEU_CHINH = {
   co: { label: 'Điều chỉnh theo ý kiến xã (24/11/2026)', fill: '#FF7043', stroke: '#BF360C' },
   khong: { label: 'Giữ phương án gốc', fill: '#E0E0E0', stroke: '#757575' },
 };
+/* Mã loại đất ghi trong phụ lục QĐ thu hồi và trên BĐĐC (gồm cả mã cũ trước TT 08/2024) */
+const MA_DAT = {
+  RPH: { label: 'Đất rừng phòng hộ', fill: '#66BB6A', stroke: '#1B5E20' },
+  RPT: { label: 'Đất có rừng trồng phòng hộ (mã cũ)', fill: '#A5D6A7', stroke: '#2E7D32' },
+  RSX: { label: 'Đất rừng sản xuất', fill: '#D4E157', stroke: '#827717' },
+  RST: { label: 'Đất có rừng trồng sản xuất (mã cũ)', fill: '#E6EE9C', stroke: '#9E9D24' },
+  CLN: { label: 'Đất trồng cây lâu năm', fill: '#FFB74D', stroke: '#E65100' },
+  LNC: { label: 'Đất trồng cây công nghiệp lâu năm (mã cũ)', fill: '#FFCC80', stroke: '#EF6C00' },
+  'ONT+CLN': { label: 'Đất ở + đất trồng cây lâu năm', fill: '#F06292', stroke: '#880E4F' },
+  'ONT+LNK': { label: 'Đất ở + đất trồng cây lâu năm khác (mã cũ)', fill: '#F8BBD0', stroke: '#AD1457' },
+  ONT: { label: 'Đất ở tại nông thôn', fill: '#EC407A', stroke: '#880E4F' },
+  HNK: { label: 'Đất trồng cây hằng năm khác', fill: '#FFF176', stroke: '#F9A825' },
+  BHK: { label: 'Đất bằng trồng cây hằng năm khác (mã cũ)', fill: '#FFF59D', stroke: '#F9A825' },
+  LUK: { label: 'Đất trồng lúa nước còn lại', fill: '#FFE082', stroke: '#FF8F00' },
+  NTS: { label: 'Đất nuôi trồng thủy sản', fill: '#81D4FA', stroke: '#0277BD' },
+  TSC: { label: 'Đất xây dựng trụ sở cơ quan', fill: '#B39DDB', stroke: '#4527A0' },
+  TSN: { label: 'Đất trụ sở cơ quan, công trình sự nghiệp (mã cũ)', fill: '#D1C4E9', stroke: '#5E35B1' },
+  BCS: { label: 'Đất bằng chưa sử dụng', fill: '#BDBDBD', stroke: '#424242' },
+  DCS: { label: 'Đất đồi núi chưa sử dụng', fill: '#9E9E9E', stroke: '#212121' },
+};
+const MA_NONE = { label: 'Không có trên BĐĐC', fill: '#FFFFFF', stroke: '#D50000' };
+const maDat = c => c ? (MA_DAT[c] || { label: c, fill: '#E0E0E0', stroke: '#616161' }) : MA_NONE;
+
 /* Chế độ xem: Hiện trạng / Phương án, mỗi chế độ có các kiểu tô màu */
 const MODES = {
-  ht: { loai: 'Loại đất', chu: 'Chủ thể', qlsd: 'Tình trạng QLSD', khoan: 'HĐ khoán' },
+  ht: { loai: 'Loại đất hiện trạng', qd: 'Theo QĐ thu hồi', bd: 'Theo BĐĐC', chu: 'Chủ thể', qlsd: 'Tình trạng QLSD', khoan: 'HĐ khoán' },
   pa: { pa: 'Hướng xử lý', dc: 'Điều chỉnh của xã' },
 };
 const LOAI_OTHER = { label: 'Loại khác', fill: '#E0E0E0', stroke: '#616161' };
@@ -239,7 +262,7 @@ function renderModeButtons() {
     el.innerHTML = html;
     el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
       state.colorMode = b.dataset.mode;
-      renderModeButtons(); restyleAll(); renderLegend();
+      renderModeButtons(); restyleAll(); renderLegend(); renderStats();
     }));
   });
 }
@@ -365,6 +388,8 @@ function initMap() {
 function colorOf(p) {
   switch (state.colorMode) {
     case 'loai': return LOAI[p.loai] || LOAI_OTHER;
+    case 'qd': return maDat(p.loai_qd);
+    case 'bd': return maDat(p.lop === 'ln' ? null : p.loai_bd);
     case 'chu': return CHU[p.chu_the] || LOAI_OTHER;
     case 'qlsd': return QLSD[p.qlsd ? 1 : 0];
     case 'khoan': return coKhoan(p) ? KHOAN.co : KHOAN.khong;
@@ -374,7 +399,11 @@ function colorOf(p) {
 }
 function labelOf(p) {
   const so = `${p.tbd}/${p.thua}`, w = p.lop === 'ln' ? '⚠ ' : '';
-  if (state.view === 'ht') return `${w}${p.loai} - ${so}`;
+  if (state.view === 'ht') {
+    if (state.colorMode === 'qd') return `${w}${p.loai_qd || '?'} - ${p.to_qd}/${p.thua_qd}`;
+    if (state.colorMode === 'bd') return p.lop === 'ln' ? `⚠ ${so}` : `${p.loai_bd || '?'} - ${so}`;
+    return `${w}${p.loai} - ${so}`;
+  }
   const ks = paKeys(p);
   return `${w}${so}${ks.length ? ' • ' + ks.map(k => PA[k].ab).join('+') : ''}`;
 }
@@ -428,10 +457,13 @@ function renderStats() {
     fs.forEach(p => Object.entries(p.pa || {}).forEach(([k, v]) => { agg[k] = (agg[k] || 0) + v; cnt[k] = (cnt[k] || 0) + 1; }));
     rows = Object.keys(PA).filter(k => agg[k]).map(k => [PA[k], `${PA[k].muc}. ${PA[k].short}`, cnt[k], agg[k]]);
   } else {
-    title = 'Diện tích theo loại đất hiện trạng';
+    const m = state.colorMode;
+    const key = m === 'qd' ? (p => p.loai_qd || '') : m === 'bd' ? (p => p.lop === 'ln' ? '' : (p.loai_bd || '')) : (p => p.loai);
+    const col = m === 'qd' || m === 'bd' ? (k => maDat(k)) : (k => LOAI[k] || LOAI_OTHER);
+    title = m === 'qd' ? 'Diện tích theo loại đất ghi trong QĐ thu hồi' : m === 'bd' ? 'Diện tích (theo QĐ) của thửa, theo loại đất trên BĐĐC' : 'Diện tích theo loại đất hiện trạng';
     const g = {};
-    fs.forEach(p => { (g[p.loai] = g[p.loai] || [0, 0]); g[p.loai][0]++; g[p.loai][1] += +p.dt || 0; });
-    rows = Object.entries(g).sort((a, b) => b[1][1] - a[1][1]).map(([k, [n, a]]) => [LOAI[k] || LOAI_OTHER, `${k} – ${(LOAI[k] || LOAI_OTHER).label}`, n, a]);
+    fs.forEach(p => { const k = key(p); (g[k] = g[k] || [0, 0]); g[k][0]++; g[k][1] += +p.dt || 0; });
+    rows = Object.entries(g).sort((a, b) => b[1][1] - a[1][1]).map(([k, [n, a]]) => [col(k), k ? `${k} – ${col(k).label}` : col(k).label, n, a]);
   }
   el.innerHTML = `<div class="qs-title">${title}</div>` + (rows.length ? rows.map(([c, lb, n, a]) => `
     <div class="qs-row" title="${esc(lb)}: ${fmt(a)} m²">
@@ -448,6 +480,8 @@ function renderLegend() {
   const has = fn => k => state.features.some(f => fn(f.properties, k));
   switch (state.colorMode) {
     case 'loai': title = 'Hiện trạng — loại đất (TT 08/2024)'; items = Object.entries(LOAI).filter(([k]) => has((p, x) => p.loai === x)(k)).map(([k, v]) => [`${k} – ${v.label}`, v]); break;
+    case 'qd': title = 'Loại đất theo phụ lục QĐ thu hồi'; items = Object.entries(MA_DAT).filter(([k]) => has((p, x) => p.loai_qd === x)(k)).map(([k, v]) => [`${k} – ${v.label}`, v]); break;
+    case 'bd': title = 'Loại đất theo bản đồ địa chính'; items = Object.entries(MA_DAT).filter(([k]) => has((p, x) => p.lop !== 'ln' && p.loai_bd === x)(k)).map(([k, v]) => [`${k} – ${v.label}`, v]); break;
     case 'chu': title = 'Hiện trạng — chủ thể quản lý, sử dụng'; items = Object.entries(CHU).map(([k, v]) => [k, v]); break;
     case 'qlsd': title = 'Hiện trạng — tình trạng quản lý, sử dụng'; items = Object.values(QLSD).map(v => [v.label, v]); break;
     case 'khoan': title = 'Hiện trạng — hợp đồng khoán'; items = Object.values(KHOAN).map(v => [v.label, v]); break;
@@ -506,7 +540,9 @@ function renderThuaDetail(f) {
   html += `<div class="compare${state.view === 'pa' ? ' focus-pa' : ' focus-ht'}">
     <div class="cmp-col cmp-ht">
       <div class="cmp-head">🌿 Hiện trạng</div>
-      ${li('Loại đất (TT 08)', `<span class="swatch" style="background:${lc.fill};border:0.5px solid ${lc.stroke}"></span><strong>${esc(p.loai)}</strong> ${LD_NAMES[p.loai] ? '– ' + LD_NAMES[p.loai] : ''}`)}
+      ${li('Loại đất hiện trạng (TT 08)', `<span class="swatch" style="background:${lc.fill};border:0.5px solid ${lc.stroke}"></span><strong>${esc(p.loai)}</strong> ${LD_NAMES[p.loai] ? '– ' + LD_NAMES[p.loai] : ''}`)}
+      ${li('Theo QĐ thu hồi', `<span class="swatch" style="background:${maDat(p.loai_qd).fill};border:0.5px solid ${maDat(p.loai_qd).stroke}"></span><strong>${esc(p.loai_qd || '—')}</strong> • ${fmt(p.dt_qd)} m²`)}
+      ${li('Theo BĐĐC', p.lop === 'ln' ? '<em>Không có trên BĐĐC</em>' : `<span class="swatch" style="background:${maDat(p.loai_bd).fill};border:0.5px solid ${maDat(p.loai_bd).stroke}"></span><strong>${esc(p.loai_bd || '—')}</strong> • ${fmt(p.dt_bd)} m²`)}
       ${li('Thực tế', esc(p.ht_rung || ''))}
       ${li('Người, đơn vị đang SD', `${esc(p.ten || p.ten_bd || '—')}<br><small>${esc(p.chu_the || '')}${p.dt_sd ? ' (' + esc(p.dt_sd) + ')' : ''}</small>`, true)}
       ${li('Tình trạng quản lý, sử dụng', `<span class="swatch" style="background:${qs.fill};border:0.5px solid ${qs.stroke}"></span>${esc(p.tt_qlsd || qs.label)}`, true)}

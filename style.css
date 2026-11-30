@@ -1619,3 +1619,7 @@ tr.row-ln td { background:#FFF5F5; }
 @media (max-width: 768px) and (orientation: portrait) {
   .sl-stage::after { content: '↻ Xoay ngang điện thoại để xem slide rõ hơn'; position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; color: #cfd8dc; font-size: 13px; }
 }
+/* 6 kiểu tô màu của chế độ Hiện trạng: xếp 3 nút một hàng ở thanh bên */
+.sidebar .color-mode { flex-wrap: wrap; }
+.sidebar .color-mode button { flex: 1 1 30%; }
+.color-mode.chips { flex-wrap: wrap; justify-content: center; max-width: 640px; }
