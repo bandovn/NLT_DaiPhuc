@@ -27,9 +27,30 @@ FIELDS = {
     51: 'dt_qhc', 52: 'loai_qhc', 53: 'ma_qh2030', 54: 'danh_gia', 56: 'nhom_ht',
     66: 'dc_xa', 67: 'y_kien_xa', 68: 'ma_pa', 78: 'qlsd'}
 # diện tích theo từng hướng xử lý của phương án (mẫu biểu điều chỉnh)
-PA_COLS = {'cn': 36, 'gcn': 37, 'dbdt': 38, 'thieu': 39, 'ho': 73, 'kdt': 74, 'bqlr': 75, 'ca': 76, 'cs': 77, 'xa': 41}
+# Mục 2 trên web (xem xét cấp GCN cho hộ đang sử dụng ổn định — khoản 4 Điều 26 NĐ 101/2024) cộng cột 37 và cột 39
+# của sheet TONG_HOP; diện tích từng cột giữ trong 'pa_ct' (cot37, cot39) để đối chiếu với biểu.
+PA_COLS = {'cn': [36], 'gcn': [37, 39], 'dbdt': [38], 'ho': [73], 'kdt': [74], 'bqlr': [75], 'ca': [76], 'cs': [77], 'xa': [41]}
+CT_COLS = {'cot37': 37, 'cot39': 39}
 # thuộc tính sinh từ hình học / bản đồ lâm nghiệp — giữ nguyên từ data cũ
 KEEP = ['id', 'lop', 'tt', 'tbd', 'thua', 'ten_bd', 'dt_hh', 'dt_bdln', 'ht_bdln', 'loai_bdln', 'chong', 'dt_chong', 'bi_chong']
+
+
+# Chuẩn hóa câu chữ hiển thị trên web theo định hướng xử lý hiện hành:
+# hộ đã sử dụng đất từ trước, không có HĐ giao khoán, đang sử dụng ổn định -> xem xét cấp GCN (khoản 4 Điều 26 NĐ 101/2024)
+TEXT_FIX = [
+    ('can_cu', 'RSX hộ đang sử dụng, không có HĐ giao khoán đất – giao đất, giao rừng SX cho cá nhân tại địa phương (trong hạn mức giao, vượt hạn mức cho thuê)',
+     'RSX hộ đã sử dụng từ trước, không có HĐ giao khoán đất, đến nay vẫn quản lý, sử dụng ổn định – xem xét cấp GCN (khoản 4 Điều 26 NĐ 101/2024; Điều 138 LĐĐ)'),
+    ('doi_tuong', 'Giao đất, giao rừng SX cho hộ đang sử dụng (trong hạn mức không thu tiền, vượt hạn mức cho thuê)',
+     'Xem xét cấp GCN cho hộ đang sử dụng ổn định (khoản 4 Điều 26 NĐ 101/2024)'),
+    ('can_cu', 'RPH – PA1: giao đất, giao rừng phòng hộ cho hộ đang nhận khoán chăm sóc, bảo vệ, quản lý rừng',
+     'RPH – hộ chỉ nhận khoán chăm sóc, bảo vệ rừng theo năm; giao Ban QLR&BTTN tỉnh quản lý, gắn giao rừng, Ban tiếp tục khoán BVR cho hộ'),
+    ('ghi_chu', ' – rà hạn mức', ''),
+]
+
+
+def fix_text(p):
+    for k, a, b in TEXT_FIX:
+        if isinstance(p.get(k), str): p[k] = p[k].replace(a, b)
 
 
 def clean(v):
@@ -49,11 +70,15 @@ for r in range(8, ws.max_row + 1):
     for c, k in FIELDS.items():
         v = clean(ws.cell(r, c).value)
         if v is not None: p[k] = v
+    num = lambda c: (ws.cell(r, c).value if isinstance(ws.cell(r, c).value, (int, float)) else 0)
     pa = {}
-    for k, c in PA_COLS.items():
-        v = ws.cell(r, c).value
-        if isinstance(v, (int, float)) and v > 0.05: pa[k] = round(v, 1)
+    for k, cols in PA_COLS.items():
+        v = sum(num(c) for c in cols)
+        if v > 0.05: pa[k] = round(v, 1)
     p['pa'] = pa
+    fix_text(p)
+    ct = {k: round(num(c), 1) for k, c in CT_COLS.items() if num(c) > 0.05}
+    if ct: p['pa_ct'] = ct
     p['pa_chinh'] = max(pa, key=pa.get) if pa else ''
     t = (p.get('dia_chi') or '').split(',')[0].strip()
     p['thon'] = '' if t.lower().startswith('xã') else t

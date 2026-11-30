@@ -1639,3 +1639,20 @@ tr.row-ln td { background:#FFF5F5; }
 body.map-full-on .mobile-fab { display: none !important; }
 @media (max-width: 768px) { .map-area.map-full .map-overlay-tc { top: 116px; } .map-area.map-full .map-overlay-tr { top: 58px; } }
 .sl-sub { font-size: 13.5px; color: #607d8b; margin-left: 22px; line-height: 1.25; }
+.sl-2col.w55r { grid-template-columns: 1fr 1.3fr; }
+.sl-pa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+/* Đối chiếu QĐ – BĐĐC trong khung chi tiết */
+.cmp-col > .cmp-sub, .cmp-col > .cl-box { grid-column: 1 / -1; }
+.cmp-sub { font-size: 10.5px; font-weight: 700; color: #2E7D32; text-transform: uppercase; letter-spacing: .4px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #C5E1A5; }
+.cmp-col > .cmp-head + .cmp-sub { border-top: none; margin-top: 0; padding-top: 0; }
+.cl-box { margin-top: 6px; background: #fff; border: 1px solid #e0e0e0; border-left: 4px solid; border-radius: 6px; padding: 6px 8px; font-size: 11.5px; line-height: 1.45; }
+.cl-box > div + div { margin-top: 3px; }
+.cl-box .lb { font-weight: 600; color: #455A64; }
+.cl-box .swatch { width: 11px; height: 11px; border-radius: 2px; display: inline-block; vertical-align: -1px; margin-right: 4px; }
+#table-cl-sum td.wrap, #table-cl td.wrap, #table-htsd td.wrap { white-space: normal; font-size: 12px; min-width: 180px; }
+#table-cl-sum td.wrap { min-width: 240px; }
+#table-cl-sum td:first-child, #table-htsd td:first-child { min-width: 190px; }
+.dashboard-section { overflow-x: auto; }
+#table-cl-sum { font-size: 12px; }
+#table-cl-sum td.wrap { min-width: 200px; font-size: 11.5px; }
+#table-cl td:nth-child(9) { min-width: 160px; }

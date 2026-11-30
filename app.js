@@ -23,12 +23,10 @@ const VN2000_TN = '+proj=tmerc +lat_0=0 +lon_0=106.5 +k=0.9999 +x_0=500000 +y_0=
 const PA = {
   cn:    { muc: '1', ab: 'CN',   short: 'Công nhận QSDĐ', label: 'Công nhận quyền sử dụng đất', fill: '#FFB74D', stroke: '#E65100',
            full: 'Công nhận QSDĐ, cấp GCN theo hiện trạng cho hộ đang sử dụng đất nông nghiệp ổn định; đất ở nộp tiền sử dụng đất theo NĐ 103/2024', cc: 'Khoản 2 Điều 181; Điều 138, 139 LĐĐ 2024' },
-  gcn:   { muc: '2', ab: 'GCN',   short: 'Xem xét cấp GCN', label: 'Xem xét cấp GCN', fill: '#FF8A65', stroke: '#BF360C',
-           full: 'Hộ sử dụng đất từ trước khi Nhà nước giao đất cho Lâm trường — xem xét cấp GCN theo hiện trạng', cc: 'Điều 138 LĐĐ 2024; khoản 4 Điều 26 NĐ 101/2024' },
+  gcn:   { muc: '2', ab: 'GCN', short: 'Xem xét cấp GCN cho hộ đang sử dụng', label: 'Xem xét cấp GCN cho hộ gia đình, cá nhân đang sử dụng đất ổn định', fill: '#FF8A65', stroke: '#BF360C',
+           full: 'Hộ gia đình, cá nhân đã sử dụng đất từ trước, không có hợp đồng giao khoán với Lâm trường, Công ty, đến nay vẫn trực tiếp quản lý, sử dụng ổn định — xem xét cấp GCN cho người đang sử dụng đất', cc: 'Khoản 4 Điều 26 NĐ 101/2024/NĐ-CP (sửa đổi, bổ sung bởi NĐ 226/2025/NĐ-CP); Điều 138 LĐĐ 2024' },
   dbdt:  { muc: '3.1', ab: 'ĐB', short: 'Giao đất ĐBDTTS, người có công', label: 'Giao đất cho đồng bào DTTS, người có công, hộ nghèo', fill: '#F06292', stroke: '#880E4F',
            full: 'Giao đất, cho thuê đất cho đồng bào dân tộc thiểu số, người có công, hộ nghèo', cc: 'Khoản 2 Điều 181 LĐĐ 2024' },
-  thieu: { muc: '3.2', ab: 'GĐ', short: 'Giao đất, giao rừng SX cho hộ', label: 'Giao đất cho cá nhân không có đất hoặc thiếu đất', fill: '#D4E157', stroke: '#827717',
-           full: 'Giao đất, giao rừng sản xuất cho hộ đang sử dụng; trong hạn mức không thu tiền, vượt hạn mức cho thuê', cc: 'Khoản 2 Điều 181; Điều 176 LĐĐ 2024' },
   ho:    { muc: '3.3', ab: 'HỒ', short: 'Lòng hồ cos ≤ 48 – Cty KTTL', label: 'Lòng hồ cos ≤ 48 giao Cty TNHH MTV KTTL Thái Nguyên', fill: '#4FC3F7', stroke: '#01579B',
            full: 'Phần diện tích nằm dưới cos 48 lòng hồ Núi Cốc giao Công ty TNHH MTV Khai thác thủy lợi Thái Nguyên quản lý', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
   kdt:   { muc: '3.3', ab: 'KĐT', short: 'Dự án KĐT, DV du lịch Hồ Núi Cốc', label: 'Dự án KĐT hỗn hợp, DV du lịch Hồ Núi Cốc', fill: '#BA68C8', stroke: '#4A148C',
@@ -42,6 +40,9 @@ const PA = {
   xa:    { muc: '4', ab: 'UBX',   short: 'Giao UBND xã quản lý', label: 'Giao UBND xã Đại Phúc quản lý', fill: '#B0BEC5', stroke: '#37474F',
            full: 'Giao UBND xã quản lý: chưa xác định người sử dụng, cơ sở chưa rõ', cc: 'Điểm e khoản 2 Điều 181 LĐĐ 2024' },
 };
+/* Mã cũ (trước khi gộp mục 3.2 vào mục 2) — để đọc ý kiến đã lưu trên máy */
+const PA_ALIAS = { thieu: 'gcn' };
+const paOf = k => PA[k] || PA[PA_ALIAS[k]];
 const PA_NONE = { short: 'Chưa có phương án', label: 'Chưa có phương án', fill: '#E0E0E0', stroke: '#616161' };
 const LOAI = {
   RPH: { label: 'Đất rừng phòng hộ', fill: '#66BB6A', stroke: '#1B5E20' },
@@ -91,9 +92,64 @@ const maDat = c => c ? (MA_DAT[c] || { label: c, fill: '#E0E0E0', stroke: '#6161
 
 /* Chế độ xem: Hiện trạng / Phương án, mỗi chế độ có các kiểu tô màu */
 const MODES = {
-  ht: { loai: 'Loại đất hiện trạng', qd: 'Theo QĐ thu hồi', bd: 'Theo BĐĐC', chu: 'Chủ thể', qlsd: 'Tình trạng QLSD', khoan: 'HĐ khoán' },
+  ht: { qd: 'Theo QĐ thu hồi', cl: 'Chênh lệch QĐ – BĐĐC', bd: 'Theo BĐĐC', hinhthuc: 'Hình thức sử dụng', chu: 'Chủ thể', loai: 'Loại đất thực tế', qlsd: 'Tình trạng QLSD' },
   pa: { pa: 'Hướng xử lý', dc: 'Điều chỉnh của xã' },
 };
+/* Đối chiếu diện tích theo QĐ thu hồi với BĐĐC — phân loại, nguyên nhân, hướng xử lý (đề xuất) */
+const CL = {
+  K:  { label: 'Khớp diện tích', fill: '#C8E6C9', stroke: '#2E7D32' },
+  T:  { label: 'Lệch trong ngưỡng sai số', fill: '#FFF59D', stroke: '#F9A825' },
+  'V+': { label: 'BĐĐC lớn hơn QĐ (vượt ngưỡng)', fill: '#FF8A65', stroke: '#BF360C' },
+  'V-': { label: 'BĐĐC nhỏ hơn QĐ (vượt ngưỡng)', fill: '#64B5F6', stroke: '#0D47A1' },
+  N:  { label: 'Không có trên BĐĐC', fill: '#FFFFFF', stroke: '#D50000' },
+};
+const clOf = p => {
+  if (p.lop === 'ln') return 'N';
+  const d = p.danh_gia || '';
+  if (d.startsWith('Khớp')) return 'K';
+  if (d.includes('trong ngưỡng')) return 'T';
+  return (+p.dt_bd || 0) > p.dt_qd ? 'V+' : 'V-';
+};
+const dtLech = p => p.lop === 'ln' ? null : (+p.dt_bd || 0) - (+p.dt_qd || 0);
+const BD_NGUON = { 'Phúc Tân': 'BĐĐC xã Phúc Tân đo đạc năm 2019, nghiệm thu, hoàn thiện năm 2024', 'Phúc Trìu': 'BĐĐC xã Phúc Trìu chỉnh lý năm 2013, 2017' };
+function clGiaiThich(p) {
+  const c = clOf(p), khacLoai = (p.danh_gia || '').includes('khác loại');
+  const nn = {
+    K: 'Diện tích theo QĐ thu hồi trùng với BĐĐC.',
+    T: 'Sai số đo đạc, tính toán diện tích giữa số liệu lập phụ lục QĐ thu hồi và BĐĐC, nằm trong hạn sai cho phép.',
+    'V+': 'Số liệu lập phụ lục QĐ thu hồi và BĐĐC không cùng thời điểm (BĐĐC được đo đạc, hoàn thiện sau); ranh thửa trên BĐĐC rộng hơn — phần diện tích Công ty bàn giao (theo QĐ) chỉ là một phần thửa BĐĐC.',
+    'V-': 'Số liệu lập phụ lục QĐ thu hồi và BĐĐC không cùng thời điểm (BĐĐC được đo đạc, hoàn thiện sau); ranh thửa trên BĐĐC được chỉnh lý, tách thửa nên nhỏ hơn diện tích ghi trong QĐ.',
+    N: 'Thửa có trong phụ lục QĐ thu hồi nhưng chưa có trên BĐĐC; vị trí, diện tích lấy theo bản đồ của Công ty Lâm nghiệp.',
+  }[c];
+  const hx = {
+    K: 'Lập phương án theo diện tích QĐ; cấp GCN theo số liệu BĐĐC.',
+    T: 'Lập phương án theo diện tích QĐ; khi cấp GCN sử dụng số liệu BĐĐC đã nghiệm thu.',
+    'V+': 'Lập phương án theo diện tích QĐ; khi lập hồ sơ giao đất, cấp GCN trích đo xác định phần thửa thuộc diện tích bàn giao. Trường hợp xác định do sai số số liệu lập QĐ: UBND xã đề nghị điều chỉnh phụ lục QĐ thu hồi theo BĐĐC.',
+    'V-': 'Lập phương án theo diện tích QĐ; đối chiếu ranh BĐĐC với bản đồ Lâm trường, xác định phần chênh lệch thuộc thửa liền kề; UBND xã đề nghị điều chỉnh phụ lục QĐ thu hồi theo số liệu BĐĐC đã nghiệm thu.',
+    N: 'Trích đo địa chính bổ sung, chỉnh lý BĐĐC sau công khai lấy ý kiến; cập nhật diện tích, ranh giới vào phương án.',
+  }[c];
+  return { c, nn: nn + (khacLoai ? ' Loại đất trên BĐĐC khác phụ lục QĐ (mã cũ quy đổi hoặc biến động sử dụng).' : ''), hx };
+}
+
+/* Hình thức quản lý, sử dụng đất hiện nay */
+const HTSD = {
+  ban_khoan: { label: 'Ban QLR&BTTN quản lý, khoán bảo vệ rừng cho hộ', fill: '#43A047', stroke: '#1B5E20' },
+  ban_ho:    { label: 'Ban QLR&BTTN đứng tên trên BĐĐC, thực tế hộ sử dụng', fill: '#A5D6A7', stroke: '#2E7D32' },
+  ho:        { label: 'Hộ gia đình, cá nhân sử dụng ổn định, không có HĐ giao khoán', fill: '#FFB74D', stroke: '#E65100' },
+  ho_khoan:  { label: 'Hộ gia đình, cá nhân sử dụng, nhận khoán bảo vệ rừng', fill: '#FFE082', stroke: '#FF8F00' },
+  ho_ck:     { label: 'Hộ sử dụng từ trước, chưa kê khai trên BĐĐC', fill: '#FFCCBC', stroke: '#BF360C' },
+  ca:        { label: 'Công an tỉnh quản lý cơ sở (Trung tâm Cai nghiện)', fill: '#7986CB', stroke: '#1A237E' },
+  ca_khoan:  { label: 'Rừng trong khuôn viên Trung tâm, khoán bảo vệ rừng', fill: '#C5CAE9', stroke: '#3949AB' },
+  cxd:       { label: 'Chưa xác định người sử dụng', fill: '#E0E0E0', stroke: '#616161' },
+};
+function htsdOf(p) {
+  const k = coKhoan(p), c = p.chu_the || '';
+  if (c.startsWith('Ban')) return k ? 'ban_khoan' : 'ban_ho';
+  if (c.startsWith('Hộ')) return k ? 'ho_khoan' : 'ho';
+  if (c.startsWith('Công an')) return k ? 'ca_khoan' : 'ca';
+  return p.pa_chinh === 'gcn' ? 'ho_ck' : 'cxd';
+}
+
 const LOAI_OTHER = { label: 'Loại khác', fill: '#E0E0E0', stroke: '#616161' };
 const LD_NAMES = {
   RPH: 'Đất rừng phòng hộ', RPT: 'Đất có rừng trồng phòng hộ', RSX: 'Đất rừng sản xuất', RST: 'Đất có rừng trồng sản xuất',
@@ -119,7 +175,7 @@ const LN_STROKE = '#FF1744';
 const state = {
   features: [], byId: {}, edits: {},
   map: null, layers: { dc: null, ln: null }, layerById: {}, selectedId: null,
-  view: 'pa', colorMode: 'pa', lastMode: { ht: 'loai', pa: 'pa' },
+  view: 'pa', colorMode: 'pa', lastMode: { ht: 'qd', pa: 'pa' },
   filters: { pa: new Set(Object.keys(PA)), xa: new Set(XA_ORDER), chu: new Set(Object.keys(CHU)),
              qlsd: new Set(['1', '0']), loai: new Set(Object.keys(LOAI)), thon: '',
              showDc: true, showLn: true, onlyB12: false, onlyQhc: false, onlyDc: false, onlyNhieu: false, onlyYk: false, search: '' },
@@ -130,6 +186,7 @@ const fmt = (n, d = 1) => (+n || 0).toLocaleString('vi-VN', { maximumFractionDig
 const ha = (m2, d = 2) => ((+m2 || 0) / 10000).toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d });
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nhomOf = p => PA[p.pa_chinh] || PA_NONE;
+const PA_USED = () => Object.keys(PA).filter(k => state.features.some(f => (f.properties.pa || {})[k]));
 const paKeys = p => Object.keys(p.pa || {}).sort((a, b) => p.pa[b] - p.pa[a]);
 const paText = p => paKeys(p).map(k => `${PA[k].short}: ${fmt(p.pa[k])}`).join('; ');
 const coKhoan = p => /^Ký/.test(p.tt_khoan || '');
@@ -404,6 +461,8 @@ function initMap() {
 function colorOf(p) {
   switch (state.colorMode) {
     case 'loai': return LOAI[p.loai] || LOAI_OTHER;
+    case 'cl': return CL[clOf(p)];
+    case 'hinhthuc': return HTSD[htsdOf(p)];
     case 'qd': return maDat(p.loai_qd);
     case 'bd': return maDat(p.lop === 'ln' ? null : p.loai_bd);
     case 'chu': return CHU[p.chu_the] || LOAI_OTHER;
@@ -418,6 +477,7 @@ function labelOf(p) {
   if (state.view === 'ht') {
     if (state.colorMode === 'qd') return `${w}${p.loai_qd || '?'} - ${p.to_qd}/${p.thua_qd}`;
     if (state.colorMode === 'bd') return p.lop === 'ln' ? `⚠ ${so}` : `${p.loai_bd || '?'} - ${so}`;
+    if (state.colorMode === 'cl') { const d = dtLech(p); return d === null ? `⚠ ${so}` : `${so} ${d > 0 ? '+' : ''}${fmt(d, 0)} m²`; }
     return `${w}${p.loai} - ${so}`;
   }
   const ks = paKeys(p);
@@ -492,12 +552,13 @@ function renderStats() {
     rows = Object.keys(PA).filter(k => agg[k]).map(k => [PA[k], `${PA[k].muc}. ${PA[k].short}`, cnt[k], agg[k]]);
   } else {
     const m = state.colorMode;
-    const key = m === 'qd' ? (p => p.loai_qd || '') : m === 'bd' ? (p => p.lop === 'ln' ? '' : (p.loai_bd || '')) : (p => p.loai);
-    const col = m === 'qd' || m === 'bd' ? (k => maDat(k)) : (k => LOAI[k] || LOAI_OTHER);
-    title = m === 'qd' ? 'Diện tích theo loại đất ghi trong QĐ thu hồi' : m === 'bd' ? 'Diện tích (theo QĐ) của thửa, theo loại đất trên BĐĐC' : 'Diện tích theo loại đất hiện trạng';
+    const key = { qd: p => p.loai_qd || '', bd: p => p.lop === 'ln' ? '' : (p.loai_bd || ''), cl: clOf, hinhthuc: htsdOf, chu: p => p.chu_the || '', qlsd: p => p.qlsd ? 1 : 0 }[m] || (p => p.loai);
+    const col = { qd: maDat, bd: maDat, cl: k => CL[k], hinhthuc: k => HTSD[k], chu: k => CHU[k] || LOAI_OTHER, qlsd: k => QLSD[k] }[m] || (k => LOAI[k] || LOAI_OTHER);
+    const named = m === 'cl' || m === 'hinhthuc' || m === 'chu' || m === 'qlsd';
+    title = { qd: 'Diện tích theo loại đất ghi trong QĐ thu hồi', bd: 'Diện tích (theo QĐ) của thửa, theo loại đất trên BĐĐC', cl: 'Đối chiếu diện tích QĐ – BĐĐC (diện tích theo QĐ)', hinhthuc: 'Diện tích theo hình thức quản lý, sử dụng', chu: 'Diện tích theo chủ thể đang sử dụng', qlsd: 'Diện tích theo tình trạng QLSD của Công ty' }[m] || 'Diện tích theo loại đất thực tế';
     const g = {};
     fs.forEach(p => { const k = key(p); (g[k] = g[k] || [0, 0]); g[k][0]++; g[k][1] += +p.dt || 0; });
-    rows = Object.entries(g).sort((a, b) => b[1][1] - a[1][1]).map(([k, [n, a]]) => [col(k), k ? `${k} – ${col(k).label}` : col(k).label, n, a]);
+    rows = Object.entries(g).sort((a, b) => b[1][1] - a[1][1]).map(([k, [n, a]]) => [col(k), named ? (col(k).label || k) : (k ? `${k} – ${col(k).label}` : col(k).label), n, a]);
   }
   el.innerHTML = `<div class="qs-title">${title}</div>` + (rows.length ? rows.map(([c, lb, n, a]) => `
     <div class="qs-row" title="${esc(lb)}: ${fmt(a)} m²">
@@ -516,6 +577,8 @@ function renderLegend() {
     case 'loai': title = 'Hiện trạng — loại đất (TT 08/2024)'; items = Object.entries(LOAI).filter(([k]) => has((p, x) => p.loai === x)(k)).map(([k, v]) => [`${k} – ${v.label}`, v]); break;
     case 'qd': title = 'Loại đất theo phụ lục QĐ thu hồi'; items = Object.entries(MA_DAT).filter(([k]) => has((p, x) => p.loai_qd === x)(k)).map(([k, v]) => [`${k} – ${v.label}`, v]); break;
     case 'bd': title = 'Loại đất theo bản đồ địa chính'; items = Object.entries(MA_DAT).filter(([k]) => has((p, x) => p.lop !== 'ln' && p.loai_bd === x)(k)).map(([k, v]) => [`${k} – ${v.label}`, v]); break;
+    case 'cl': title = 'Chênh lệch diện tích QĐ thu hồi – BĐĐC'; items = Object.entries(CL).filter(([k]) => k !== 'N').map(([k, v]) => [`${v.label} (${state.features.filter(f => clOf(f.properties) === k).length})`, v]); break;
+    case 'hinhthuc': title = 'Hình thức quản lý, sử dụng đất hiện nay'; items = Object.entries(HTSD).filter(([k]) => has((p, x) => htsdOf(p) === x)(k)).map(([, v]) => [v.label, v]); break;
     case 'chu': title = 'Hiện trạng — chủ thể quản lý, sử dụng'; items = Object.entries(CHU).map(([k, v]) => [k, v]); break;
     case 'qlsd': title = 'Hiện trạng — tình trạng quản lý, sử dụng'; items = Object.values(QLSD).map(v => [v.label, v]); break;
     case 'khoan': title = 'Hiện trạng — hợp đồng khoán'; items = Object.values(KHOAN).map(v => [v.label, v]); break;
@@ -574,13 +637,28 @@ function renderThuaDetail(f) {
   html += `<div class="compare${state.view === 'pa' ? ' focus-pa' : ' focus-ht'}">
     <div class="cmp-col cmp-ht">
       <div class="cmp-head">🌿 Hiện trạng</div>
-      ${li('Loại đất hiện trạng (TT 08)', `<span class="swatch" style="background:${lc.fill};border:0.5px solid ${lc.stroke}"></span><strong>${esc(p.loai)}</strong> ${LD_NAMES[p.loai] ? '– ' + LD_NAMES[p.loai] : ''}`)}
-      ${li('Theo QĐ thu hồi', `<span class="swatch" style="background:${maDat(p.loai_qd).fill};border:0.5px solid ${maDat(p.loai_qd).stroke}"></span><strong>${esc(p.loai_qd || '—')}</strong> • ${fmt(p.dt_qd)} m²`)}
-      ${li('Theo BĐĐC', p.lop === 'ln' ? '<em>Không có trên BĐĐC</em>' : `<span class="swatch" style="background:${maDat(p.loai_bd).fill};border:0.5px solid ${maDat(p.loai_bd).stroke}"></span><strong>${esc(p.loai_bd || '—')}</strong> • ${fmt(p.dt_bd)} m²`)}
-      ${li('Thực tế', esc(p.ht_rung || ''))}
+      ${(() => { const g = clGiaiThich(p), d = dtLech(p), c = CL[g.c]; return `
+      <div class="cmp-sub">Theo quyết định thu hồi</div>
+      ${li('Tờ / thửa QĐ', `${esc(p.to_qd)} / ${esc(p.thua_qd)}`)}
+      ${li('Loại đất', `<span class="swatch" style="background:${maDat(p.loai_qd).fill};border:0.5px solid ${maDat(p.loai_qd).stroke}"></span><strong>${esc(p.loai_qd || '—')}</strong>`)}
+      ${li('Diện tích', `<strong>${fmt(p.dt_qd)} m²</strong>`)}
+      ${li('Quyết định', esc((p.qd || '').split(' ngày')[0]))}
+      <div class="cmp-sub">Đối chiếu bản đồ địa chính</div>
+      ${p.lop === 'ln' ? li('BĐĐC', '<em>Không có trên BĐĐC</em>', true) : `
+      ${li('Tờ / thửa BĐĐC', `${esc(p.tbd)} / ${esc(p.thua_bd ?? p.thua)}`)}
+      ${li('Loại đất', `<span class="swatch" style="background:${maDat(p.loai_bd).fill};border:0.5px solid ${maDat(p.loai_bd).stroke}"></span><strong>${esc(p.loai_bd || '—')}</strong>`)}
+      ${li('Diện tích', `${fmt(p.dt_bd)} m²`)}
+      ${li('Chênh lệch BĐĐC – QĐ', `<strong style="color:${c.stroke}">${d > 0 ? '+' : ''}${fmt(d)} m²</strong>${p.dt_qd ? ` <small>(${d > 0 ? '+' : ''}${(d / p.dt_qd * 100).toFixed(1).replace('.', ',')}%)</small>` : ''}`)}
+      ${li('Tên trên BĐĐC', esc(p.ten || '—'), true)}`}
+      <div class="cl-box" style="border-left-color:${c.stroke}"><div><span class="swatch" style="background:${c.fill};border:0.5px solid ${c.stroke}"></span><strong>${c.label}</strong> <small>• ${esc(BD_NGUON[p.xa_cu] || '')}</small></div>
+        <div><span class="lb">Nguyên nhân:</span> ${esc(g.nn)}</div><div><span class="lb">Hướng xử lý:</span> ${esc(g.hx)}</div></div>
+      <div class="cmp-sub">Hiện trạng sử dụng</div>
+      ${li('Hình thức sử dụng', `<span class="swatch" style="background:${HTSD[htsdOf(p)].fill};border:0.5px solid ${HTSD[htsdOf(p)].stroke}"></span>${esc(HTSD[htsdOf(p)].label)}`, true)}
       ${li('Người, đơn vị đang SD', `${esc(p.ten || p.ten_bd || '—')}<br><small>${esc(p.chu_the || '')}${p.dt_sd ? ' (' + esc(p.dt_sd) + ')' : ''}</small>`, true)}
+      ${li('Loại đất thực tế', `<span class="swatch" style="background:${lc.fill};border:0.5px solid ${lc.stroke}"></span><strong>${esc(p.loai)}</strong> ${LD_NAMES[p.loai] ? '– ' + LD_NAMES[p.loai] : (LOAI[p.loai] || {}).label || ''}`)}
+      ${li('Thực tế', esc(p.ht_rung || ''))}
       ${li('Tình trạng quản lý, sử dụng', `<span class="swatch" style="background:${qs.fill};border:0.5px solid ${qs.stroke}"></span>${esc(p.tt_qlsd || qs.label)}`, true)}
-      ${li('Hợp đồng khoán', esc(p.hd_khoan || ''), true)}
+      ${li('Hợp đồng khoán', esc(p.hd_khoan || ''), true)}`; })()}
       ${li('Nhà, công trình', esc(p.cong_trinh || ''))}
     </div>
     <div class="cmp-arrow">➜</div>
@@ -666,7 +744,7 @@ function renderThuaDetail(f) {
     let b = '';
     if (ed.y_kien) b += row('Ý kiến', esc(ed.y_kien), true);
     if (ed.noi_dung) b += row('Nội dung', esc(ed.noi_dung), true);
-    if (ed.de_xuat) b += row('Đề xuất phương án', esc((PA[ed.de_xuat] || {}).short || ed.de_xuat), true);
+    if (ed.de_xuat) b += row('Đề xuất phương án', esc((paOf(ed.de_xuat) || {}).short || ed.de_xuat), true);
     if (ed.ranh) b += row('Ranh thửa', esc(ed.ranh), true);
     if (ed.sdt) b += row('SĐT', esc(ed.sdt));
     if (ed.nguoi) b += row('Người ghi', esc(ed.nguoi) + (ed.ngay ? ` (${esc(ed.ngay)})` : ''));
@@ -839,7 +917,7 @@ function renderDashboard() {
     card('Đã ghi ý kiến', `${nyk} thửa`, `${pct(nyk / fs.length)} số thửa`);
 
   const xaArr = x => fs.filter(p => p.xa_cu === x);
-  document.querySelector('#table-by-nhom tbody').innerHTML = Object.keys(PA).map(k => {
+  document.querySelector('#table-by-nhom tbody').innerHTML = Object.keys(PA).filter(k => paSum(fs, k) > 0).map(k => {
     const v = PA[k], a = paSum(fs, k);
     return `<tr${a ? '' : ' style="color:var(--text-tertiary)"'}><td>${v.muc}</td><td><span class="swatch-inline" style="background:${v.fill};border-color:${v.stroke}"></span>${esc(v.label)}</td><td class="num">${fs.filter(p => (p.pa || {})[k]).length}</td><td class="num">${ha(a)}</td><td class="num">${ha(paSum(xaArr('Phúc Tân'), k))}</td><td class="num">${ha(paSum(xaArr('Phúc Trìu'), k))}</td><td class="num">${pct(a / total)}</td></tr>`;
   }).join('') + `<tr style="font-weight:600"><td></td><td>Tổng cộng</td><td class="num">${fs.length}</td><td class="num">${ha(total)}</td><td class="num">${ha(sum(xaArr('Phúc Tân')))}</td><td class="num">${ha(sum(xaArr('Phúc Trìu')))}</td><td class="num">100%</td></tr>`;
@@ -893,12 +971,32 @@ function renderDashboard() {
   const lnBody = document.querySelector('#table-ln tbody');
   lnBody.innerHTML = ln.map(p => `<tr class="click" data-id="${p.id}"><td><strong>${p.tbd}/${p.thua}</strong> <small>(${esc(p.xa_cu)})</small></td><td>${esc(p.loai_qd)}</td><td class="num">${fmt(p.dt_qd)}</td><td class="num">${fmt(p.dt_bdln ?? p.dt_hh)}</td><td style="white-space:normal;font-size:12px">${(p.chong || []).map(o => `${o.to}/${o.thua} ${esc(o.loai)} (${fmt(o.dt)} m²)`).join('; ') || '—'}</td></tr>`).join('');
 
-  const bBody = document.querySelector('#table-b12 tbody');
-  bBody.innerHTML = b12.sort((a, b) => a.b12 - b.b12).map(p => {
-    const bd = isNum(p.dt_bd) ? p.dt_bd : (p.dt_bdln ?? p.dt_hh);
-    const d = bd - p.dt_qd;
-    return `<tr class="click" data-id="${p.id}"><td>${p.to_qd}/${p.thua_qd}${p.lop === 'ln' ? ' ⚠' : ''}</td><td>${esc(p.xa_cu)}</td><td class="num">${fmt(p.dt_qd)}</td><td class="num">${fmt(bd)}</td><td class="num">${(d > 0 ? '+' : '') + fmt(d)}</td><td>${esc(p.loai_qd)} / ${esc(p.loai_bd || '—')}</td><td style="white-space:normal;font-size:12px">${esc(p.danh_gia || '')}</td></tr>`;
+  /* Đối chiếu QĐ – BĐĐC */
+  const clKeys = Object.keys(CL);
+  const sBdA = a => a.reduce((t, p) => t + (+p.dt_bd || 0), 0);
+  document.querySelector('#table-cl-sum tbody').innerHTML = clKeys.map(k => {
+    const a = fs.filter(p => clOf(p) === k); if (!a.length) return '';
+    const g = clGiaiThich(a[0]), c = CL[k];
+    return `<tr><td>${sw(c)}<strong>${c.label}</strong></td><td class="num">${a.filter(p => p.xa_cu === 'Phúc Tân').length}</td><td class="num">${a.filter(p => p.xa_cu === 'Phúc Trìu').length}</td><td class="num">${a.length}</td><td class="num">${ha(sum(a))}</td><td class="num">${k === 'N' ? '-' : ha(sBdA(a))}</td><td class="num">${k === 'N' ? '-' : Math.abs(sBdA(a) - sum(a)) < 50 ? '0,00' : ((sBdA(a) - sum(a)) > 0 ? '+' : '') + ha(sBdA(a) - sum(a))}</td>` +
+      `<td class="wrap">${esc(g.nn.replace(/ Loại đất trên BĐĐC.*$/, ''))}</td><td class="wrap">${esc(g.hx)}</td></tr>`;
+  }).join('') + `<tr style="font-weight:600"><td>Tổng cộng</td><td class="num">${qdTan.length}</td><td class="num">${qdTriu.length}</td><td class="num">${fs.length}</td><td class="num">${ha(total)}</td><td class="num">${ha(sBdA(fs))}</td><td class="num">-</td><td></td><td></td></tr>`;
+  const clRows = fs.filter(p => clOf(p) !== 'K').sort((a, b) => clKeys.indexOf(clOf(a)) - clKeys.indexOf(clOf(b)) || Math.abs(dtLech(b) || 0) - Math.abs(dtLech(a) || 0));
+  const bBody = document.querySelector('#table-cl tbody');
+  bBody.innerHTML = clRows.map(p => {
+    const k = clOf(p), d = dtLech(p), c = CL[k];
+    return `<tr class="click" data-id="${p.id}"><td><strong>${p.to_qd}/${p.thua_qd}</strong>${p.lop === 'ln' ? ' ⚠' : ''}</td><td>${esc(p.xa_cu)}</td><td>${p.nam_bd || '—'}</td><td class="num">${fmt(p.dt_qd)}</td><td class="num">${d === null ? '-' : fmt(p.dt_bd)}</td>` +
+      `<td class="num" style="color:${c.stroke}">${d === null ? '-' : (d > 0 ? '+' : '') + fmt(d)}</td><td class="num">${d === null || !p.dt_qd ? '-' : (d > 0 ? '+' : '') + (d / p.dt_qd * 100).toFixed(1).replace('.', ',')}</td>` +
+      `<td>${esc(p.loai_qd)} / ${esc(p.lop === 'ln' ? '—' : (p.loai_bd || '—'))}</td><td>${sw(c)}${c.label}</td><td class="wrap">${esc(p.ten || '')}</td></tr>`;
   }).join('');
+
+  /* Hình thức quản lý, sử dụng */
+  const htBy = group(htsdOf);
+  document.querySelector('#table-htsd tbody').innerHTML = Object.keys(HTSD).filter(k => htBy[k]).map(k => {
+    const a = htBy[k], c = HTSD[k];
+    const pas = {}; a.forEach(p => Object.entries(p.pa || {}).forEach(([x, v]) => pas[x] = (pas[x] || 0) + v));
+    const paTxt = Object.entries(pas).sort((x, y) => y[1] - x[1]).map(([x, v]) => `${PA[x].short} ${ha(v)}`).join('; ');
+    return `<tr><td>${sw(c)}${c.label}</td><td class="num">${ha(sum(a.filter(p => p.xa_cu === 'Phúc Tân'))) || '-'}</td><td class="num">${ha(sum(a.filter(p => p.xa_cu === 'Phúc Trìu')))}</td><td class="num">${a.length}</td><td class="num"><strong>${ha(sum(a))}</strong></td><td class="num">${pct(sum(a) / total)}</td><td class="wrap">${esc(paTxt)}</td></tr>`;
+  }).join('') + `<tr style="font-weight:600"><td>Tổng cộng</td><td class="num">${ha(sum(qdTan))}</td><td class="num">${ha(sum(qdTriu))}</td><td class="num">${fs.length}</td><td class="num">${ha(total)}</td><td class="num">100%</td><td></td></tr>`;
   [lnBody, bBody].forEach(b => b.querySelectorAll('tr[data-id]').forEach(tr => tr.addEventListener('click', () => goToThua(tr.dataset.id))));
 }
 
@@ -1029,7 +1127,7 @@ function renderReport() {
   tbody.innerHTML = data.map(d => `<tr${d.lop === 'ln' ? ' class="row-ln"' : ''}>
       <td>${esc(d.xa_cu)}</td><td>${d.tbd}</td><td>${d.thua}${d.lop === 'ln' ? ' ⚠' : ''}</td><td>${esc(d.ten || '')}</td><td>${esc(nhomOf(d).short)}</td>
       <td>${esc(d.y_kien || '')}</td><td style="max-width:240px;white-space:normal">${esc(d.noi_dung || '')}</td>
-      <td>${d.de_xuat ? esc((PA[d.de_xuat] || {}).short || d.de_xuat) : ''}</td><td>${esc(d.ranh || '')}</td>
+      <td>${d.de_xuat ? esc((paOf(d.de_xuat) || {}).short || d.de_xuat) : ''}</td><td>${esc(d.ranh || '')}</td>
       <td>${esc(d.nguoi || '')}</td><td>${esc(d.ngay || '')}</td>
       <td><button class="btn" style="padding:3px 8px;font-size:11px" onclick="goToThua('${d.id}')">📍 Xem</button> <button class="btn" style="padding:3px 8px;font-size:11px;color:var(--danger)" onclick="deleteEdit('${d.id}')">🗑</button></td>
     </tr>`).join('');
@@ -1084,7 +1182,7 @@ function exportReportExcel() {
   if (!data.length) return toast('Chưa có dữ liệu', 'err');
   if (typeof XLSX === 'undefined') return toast('Thư viện Excel chưa tải', 'err');
   const headers = ['STT', 'Mã thửa', 'Khu vực', 'Tờ', 'Thửa', 'Người SD', 'Thôn, xóm', 'DT theo QĐ (m²)', 'Phương án', 'Ý kiến', 'Nội dung ý kiến', 'Đề xuất PA', 'Ranh thửa', 'SĐT', 'Số ảnh', 'Người ghi', 'Ngày', 'Ghi chú'];
-  const rows = data.map((d, i) => [i + 1, d.ma, d.xa_cu, d.tbd, d.thua, d.ten || '', d.thon || '', d.dt_qd, paText(d), d.y_kien || '', d.noi_dung || '', d.de_xuat ? ((PA[d.de_xuat] || {}).short || d.de_xuat) : '', d.ranh || '', d.sdt || '', (d.anh || []).length, d.nguoi || '', d.ngay || '', d.lop === 'ln' ? 'Không có trên BĐĐC' : '']);
+  const rows = data.map((d, i) => [i + 1, d.ma, d.xa_cu, d.tbd, d.thua, d.ten || '', d.thon || '', d.dt_qd, paText(d), d.y_kien || '', d.noi_dung || '', d.de_xuat ? ((paOf(d.de_xuat) || {}).short || d.de_xuat) : '', d.ranh || '', d.sdt || '', (d.anh || []).length, d.nguoi || '', d.ngay || '', d.lop === 'ln' ? 'Không có trên BĐĐC' : '']);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, makeSheet('BIỂU TỔNG HỢP Ý KIẾN KHI CÔNG KHAI PHƯƠNG ÁN SỬ DỤNG ĐẤT', headers, rows, [5, 14, 10, 5, 6, 24, 14, 12, 30, 18, 40, 20, 22, 13, 6, 18, 11, 18]), 'Ý kiến');
   XLSX.writeFile(wb, `YKien_PASDD_DaiPhuc_${today().replace(/-/g, '')}.xlsx`);
@@ -1094,14 +1192,14 @@ function exportReportExcel() {
 function exportAllExcel() {
   if (typeof XLSX === 'undefined') return toast('Thư viện Excel chưa tải', 'err');
   const fs = state.features.map(f => f.properties);
-  const headers = ['TT', 'Mã thửa', 'Khu vực', 'Số QĐ thu hồi', 'Tờ QĐ', 'Thửa QĐ', 'DT QĐ (m²)', 'Loại QĐ', 'Tờ BĐĐC', 'Thửa BĐĐC', 'DT BĐĐC (m²)', 'Loại BĐĐC', 'Người/đơn vị SD', 'Thôn, xóm', 'Loại HT (TT08)', 'Chủ thể', 'Tình trạng QLSD', ...Object.values(PA).map(v => `${v.muc}. ${v.short} (m²)`), 'Đối tượng giao, cho thuê, QL', 'Đối chiếu QĐ–BĐĐC', 'Ghi chú', 'Ý kiến', 'Nội dung ý kiến'];
+  const headers = ['TT', 'Mã thửa', 'Khu vực', 'Số QĐ thu hồi', 'Tờ QĐ', 'Thửa QĐ', 'DT QĐ (m²)', 'Loại QĐ', 'Tờ BĐĐC', 'Thửa BĐĐC', 'DT BĐĐC (m²)', 'Loại BĐĐC', 'Người/đơn vị SD', 'Thôn, xóm', 'Loại HT (TT08)', 'Chủ thể', 'Tình trạng QLSD', ...PA_USED().map(k => `${PA[k].muc}. ${PA[k].short} (m²)`), 'Chênh lệch BĐĐC – QĐ (m²)', 'Kết quả đối chiếu', 'Hình thức sử dụng', 'Đối tượng giao, cho thuê, QL', 'Đối chiếu QĐ–BĐĐC', 'Ghi chú', 'Ý kiến', 'Nội dung ý kiến'];
   const rows = fs.map(p => {
     const ed = state.edits[p.id] || {};
-    return [p.tt, p.ma, p.xa_cu, p.qd, p.to_qd, p.thua_qd, p.dt_qd, p.loai_qd, p.lop === 'ln' ? '' : p.tbd, p.lop === 'ln' ? 'Không có' : p.thua_bd, isNum(p.dt_bd) ? p.dt_bd : '', p.loai_bd || '', p.ten || '', p.thon || '', p.loai, p.chu_the || '', p.tt_qlsd || '', ...Object.keys(PA).map(k => (p.pa || {})[k] || ''), (p.doi_tuong || '').replace(/;\s*$/, ''), p.danh_gia || '', p.ghi_chu || '', ed.y_kien || '', ed.noi_dung || ''];
+    return [p.tt, p.ma, p.xa_cu, p.qd, p.to_qd, p.thua_qd, p.dt_qd, p.loai_qd, p.lop === 'ln' ? '' : p.tbd, p.lop === 'ln' ? 'Không có' : p.thua_bd, isNum(p.dt_bd) ? p.dt_bd : '', p.loai_bd || '', p.ten || '', p.thon || '', p.loai, p.chu_the || '', p.tt_qlsd || '', ...PA_USED().map(k => (p.pa || {})[k] || ''), dtLech(p) ?? '', CL[clOf(p)].label, HTSD[htsdOf(p)].label, (p.doi_tuong || '').replace(/;\s*$/, ''), p.danh_gia || '', p.ghi_chu || '', ed.y_kien || '', ed.noi_dung || ''];
   });
   rows.push(['', 'TỔNG CỘNG', '', '', '', `${fs.length} thửa`, +fs.reduce((s, p) => s + p.dt_qd, 0).toFixed(1)]);
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, makeSheet('DANH SÁCH THỬA ĐẤT CÔNG TY LÂM NGHIỆP THÁI NGUYÊN TRẢ RA – XÃ ĐẠI PHÚC', headers, rows, [5, 14, 10, 26, 6, 6, 11, 9, 6, 8, 11, 9, 24, 14, 8, 22, 30, ...Object.keys(PA).map(() => 11), 40, 22, 40, 16, 30]), 'Danh sách thửa');
+  XLSX.utils.book_append_sheet(wb, makeSheet('DANH SÁCH THỬA ĐẤT CÔNG TY LÂM NGHIỆP THÁI NGUYÊN TRẢ RA – XÃ ĐẠI PHÚC', headers, rows, [5, 14, 10, 26, 6, 6, 11, 9, 6, 8, 11, 9, 24, 14, 8, 22, 30, ...PA_USED().map(() => 11), 11, 22, 30, 40, 22, 40, 16, 30]), 'Danh sách thửa');
   XLSX.writeFile(wb, `DanhSachThua_PASDD_DaiPhuc_${today().replace(/-/g, '')}.xlsx`);
   toast('Đã xuất Excel', 'ok');
 }
@@ -1110,7 +1208,7 @@ function exportAllExcel() {
  * HƯỚNG DẪN
  * ============================================================================ */
 function fillHelp() {
-  document.getElementById('help-nhom').innerHTML = Object.values(PA).map(v =>
+  document.getElementById('help-nhom').innerHTML = Object.keys(PA).filter(k => state.features.some(f => (f.properties.pa || {})[k])).map(k => PA[k]).map(v =>
     `<li><span class="swatch-inline" style="background:${v.fill};border-color:${v.stroke}"></span><strong>${v.muc}. ${v.label}:</strong> ${v.full} <em>(${v.cc})</em>.</li>`).join('');
 }
 

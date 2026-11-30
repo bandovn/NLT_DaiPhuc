@@ -24,9 +24,8 @@ tools/build_data.py             Dựng lại hình học khi ranh thửa thay đ
 pip install openpyxl
 python tools/update_data.py "2_Bieu_PASDD_Dai_Phuc(26.11.2026).xlsx" "261126. Danh sach thua dat kem Bien ban.xlsx" data
 ```
-Đọc sheet `TONG_HOP` (mẫu 78 cột): diện tích theo từng hướng xử lý lấy ở các cột *Công nhận QSDĐ, Xem xét cấp GCN,
-Giao đất cho cá nhân thiếu đất, Mục đích khác (lòng hồ, dự án KĐT, Ban QLR, Công an, cơ sở), Giao UBND xã*;
-file danh sách kèm biên bản bổ sung *tình trạng quản lý, sử dụng* và hồ sơ Công ty cung cấp.
+Đọc sheet `TONG_HOP` (mẫu 78 cột): diện tích theo từng hướng xử lý của phương án; mục 2 *Xem xét cấp GCN cho hộ gia đình, cá nhân đang sử dụng đất ổn định*
+cộng cột 37 và cột 39 (chi tiết lưu ở `pa_ct`); file danh sách kèm biên bản bổ sung *tình trạng quản lý, sử dụng* và hồ sơ Công ty cung cấp.
 
 **Khi ranh thửa thay đổi** (đo đạc 8 thửa, chỉnh BĐĐC): chạy `tools/build_data.py` để dựng lại hình học
 (xem hướng dẫn trong file), sau đó chạy tiếp `tools/update_data.py` như trên để nạp thuộc tính mới.

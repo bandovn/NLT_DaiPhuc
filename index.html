@@ -198,10 +198,6 @@
       <div class="dashboard-grid" id="dash-cards"></div>
 
       <div class="dashboard-section">
-        <h2>Phương án sử dụng đất theo mẫu biểu điều chỉnh, theo khu vực (ha)</h2>
-        <table class="simple" id="table-by-nhom"><thead><tr><th>Mục</th><th>Hướng xử lý</th><th class="num">Số thửa</th><th class="num">Tổng DT</th><th class="num">Phúc Tân</th><th class="num">Phúc Trìu</th><th class="num">Cơ cấu</th></tr></thead><tbody></tbody></table>
-      </div>
-      <div class="dashboard-section">
         <h2>Theo quyết định thu hồi — loại đất ghi trong phụ lục (ha)</h2>
         <table class="simple" id="table-by-qd"><thead>
           <tr><th rowspan="2">Mã</th><th rowspan="2">Loại đất</th><th class="num" colspan="2">QĐ 2199/QĐ-UBND – Phúc Tân</th><th class="num" colspan="2">QĐ 3073/QĐ-UBND – Phúc Trìu</th><th class="num" colspan="2">Tổng</th><th class="num" rowspan="2">Cơ cấu</th></tr>
@@ -218,12 +214,30 @@
         <p class="dash-note">BĐĐC xã Phúc Tân đo đạc năm 2019 (nghiệm thu 2024); BĐĐC xã Phúc Trìu chỉnh lý năm 2013, 2017. Diện tích BĐĐC là diện tích cả thửa; một số thửa chỉ thu hồi một phần nên lớn hơn diện tích theo QĐ.</p>
       </div>
       <div class="dashboard-section">
-        <h2>Theo loại đất hiện trạng (TT 08/2024) (ha)</h2>
+        <h2>Đối chiếu diện tích theo QĐ thu hồi với BĐĐC — tổng hợp</h2>
+        <table class="simple" id="table-cl-sum"><thead><tr><th>Kết quả đối chiếu</th><th class="num">Phúc Tân</th><th class="num">Phúc Trìu</th><th class="num">Số thửa</th><th class="num">DT theo QĐ</th><th class="num">DT theo BĐĐC</th><th class="num">Chênh lệch</th><th>Nguyên nhân</th><th>Hướng xử lý</th></tr></thead><tbody></tbody></table>
+        <p class="dash-note">Đơn vị diện tích: ha. Phương án lập theo diện tích phụ lục QĐ thu hồi; BĐĐC dùng để đối chiếu, bổ sung thông tin (tờ, thửa, người sử dụng, loại đất). Hướng xử lý là đề xuất của đơn vị tư vấn.</p>
+      </div>
+      <div class="dashboard-section">
+        <h2>Chi tiết thửa chênh lệch diện tích QĐ – BĐĐC</h2>
+        <table class="simple" id="table-cl"><thead><tr><th>Thửa (tờ/thửa)</th><th>Khu vực</th><th>BĐĐC</th><th class="num">DT QĐ (m²)</th><th class="num">DT BĐĐC (m²)</th><th class="num">Chênh (m²)</th><th class="num">%</th><th>Loại QĐ / BĐĐC</th><th>Kết quả</th><th>Người SD trên BĐĐC</th></tr></thead><tbody></tbody></table>
+        <p class="dash-note">Bấm vào dòng để mở thửa trên bản đồ, xem nguyên nhân và hướng xử lý.</p>
+      </div>
+      <div class="dashboard-section">
+        <h2>Hình thức quản lý, sử dụng đất hiện nay (ha)</h2>
+        <table class="simple" id="table-htsd"><thead><tr><th>Hình thức</th><th class="num">Phúc Tân</th><th class="num">Phúc Trìu</th><th class="num">Số thửa</th><th class="num">Tổng</th><th class="num">Cơ cấu</th><th>Hướng xử lý chính trong phương án</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="dashboard-section">
+        <h2>Theo loại đất thực tế (TT 08/2024) (ha)</h2>
         <table class="simple" id="table-by-loai"><thead><tr><th>Mã</th><th>Loại đất</th><th class="num">Số thửa</th><th class="num">DT</th><th class="num">Cơ cấu</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="dashboard-section">
         <h2>Theo chủ thể đang quản lý, sử dụng (ha)</h2>
         <table class="simple" id="table-by-chu"><thead><tr><th>Chủ thể</th><th>Mã TT 08</th><th class="num">Số thửa</th><th class="num">DT</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="dashboard-section">
+        <h2>Phương án sử dụng đất theo mẫu biểu điều chỉnh, theo khu vực (ha)</h2>
+        <table class="simple" id="table-by-nhom"><thead><tr><th>Mục</th><th>Hướng xử lý</th><th class="num">Số thửa</th><th class="num">Tổng DT</th><th class="num">Phúc Tân</th><th class="num">Phúc Trìu</th><th class="num">Cơ cấu</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="dashboard-section">
         <h2>Theo tờ bản đồ (ha)</h2>
@@ -236,10 +250,6 @@
       <div class="dashboard-section">
         <h2>Thửa không có trên BĐĐC chính quy — chồng lấn với thửa BĐĐC</h2>
         <table class="simple" id="table-ln"><thead><tr><th>Thửa (QĐ)</th><th>Loại</th><th class="num">DT theo QĐ</th><th class="num">DT ranh BĐ lâm nghiệp</th><th>Chồng lên thửa BĐĐC</th></tr></thead><tbody></tbody></table>
-      </div>
-      <div class="dashboard-section">
-        <h2>Thửa sai khác lớn giữa QĐ thu hồi và BĐĐC</h2>
-        <table class="simple" id="table-b12"><thead><tr><th>Thửa</th><th>Khu vực</th><th class="num">DT QĐ</th><th class="num">DT BĐĐC</th><th class="num">Chênh</th><th>Loại QĐ / BĐĐC</th><th>Đánh giá</th></tr></thead><tbody></tbody></table>
       </div>
       <p style="margin-top:16px;font-size:12px;color:var(--text-secondary);font-style:italic">
         <strong>Lưu ý:</strong> Diện tích lập phương án lấy theo phụ lục quyết định thu hồi; diện tích BĐĐC để đối chiếu. Một thửa có thể tách nhiều hướng xử lý; diện tích từng hướng lấy theo bóc tách trong bộ biểu, số thửa đếm theo thửa có diện tích thuộc hướng đó. Số liệu theo bộ biểu phương án bản 26/11/2026.
@@ -313,7 +323,7 @@
       <div class="help-section">
         <h2>4. Sử dụng hệ thống</h2>
         <ul>
-          <li><strong>Hiện trạng / Phương án:</strong> bấm nút <em>🌿 Hiện trạng</em> hoặc <em>📐 Phương án</em> ở đầu bản đồ để đổi cách tô màu. Hiện trạng tô theo loại đất hiện trạng, loại đất ghi trong phụ lục QĐ thu hồi, loại đất trên BĐĐC (giữ nguyên mã gốc, kể cả mã cũ như RPT, RST, LNC), chủ thể, tình trạng quản lý sử dụng của Công ty, hợp đồng khoán; Phương án tô theo hướng xử lý chính (hướng có diện tích lớn nhất) hoặc theo các thửa xã đề nghị điều chỉnh. Khung <em>Thống kê theo bộ lọc</em> tự tính lại diện tích theo các lựa chọn đang lọc.</li>
+          <li><strong>Hiện trạng / Phương án:</strong> bấm nút <em>🌿 Hiện trạng</em> hoặc <em>📐 Phương án</em> ở đầu bản đồ để đổi cách tô màu. Hiện trạng lấy <strong>theo quyết định thu hồi</strong> (diện tích, loại đất, tờ/thửa theo phụ lục QĐ), đối chiếu và bổ sung thông tin từ bản đồ địa chính: <em>Chênh lệch QĐ – BĐĐC</em> tô màu thửa khớp, lệch trong ngưỡng, BĐĐC lớn hơn/nhỏ hơn và thửa không có trên BĐĐC (nhãn ghi số m² chênh lệch); <em>Hình thức sử dụng</em> phân biệt Ban QLR&amp;BTTN quản lý, hộ sử dụng ổn định, Công an quản lý, chưa xác định người sử dụng. Bấm vào thửa để xem chênh lệch, nguyên nhân và hướng xử lý. Phương án tô theo hướng xử lý chính (hướng có diện tích lớn nhất) hoặc theo các thửa xã đề nghị điều chỉnh. Khung <em>Thống kê theo bộ lọc</em> tự tính lại diện tích theo các lựa chọn đang lọc.</li>
           <li><strong>Toàn màn hình:</strong> bấm nút <em>⛶</em> dưới nút phóng to/thu nhỏ để phóng bản đồ kín màn hình; bấm <em>✕ Thoát toàn màn hình</em> hoặc phím Esc để trở lại.</li>
           <li><strong>Trình bày:</strong> bộ slide báo cáo UBND xã (quá trình thực hiện, căn cứ pháp lý, thông tin thửa đất, quy hoạch, cơ sở lập và kết quả phương án). Chuyển trang bằng phím ← →, phím F để toàn màn hình; nút <em>🗺</em> trên slide mở bản đồ đúng nội dung đang trình bày; nút <em>In / PDF</em> lưu toàn bộ slide thành file PDF (chọn "Lưu dưới dạng PDF" khi in).</li>
           <li><strong>Bản đồ:</strong> click vào thửa để xem thông tin theo QĐ thu hồi, BĐĐC, hiện trạng, quy hoạch và phương án. Khung chi tiết so sánh <em>Hiện trạng ➜ Phương án</em> của thửa, gồm diện tích từng hướng xử lý nếu thửa được tách. Phóng to từ mức 17 hiện nhãn: chế độ Hiện trạng ghi <em>loại đất - tờ/thửa</em>, chế độ Phương án ghi <em>tờ/thửa • ký hiệu hướng xử lý</em> (CN: công nhận QSDĐ; GCN: xem xét cấp GCN; GĐ: giao đất, giao rừng SX cho hộ; HỒ: lòng hồ cos ≤ 48; KĐT: dự án KĐT, DV du lịch; BQLR: giao Ban QLR&amp;BTTN; CA: giao Công an; UBX: giao UBND xã).</li>
