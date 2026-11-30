@@ -1638,3 +1638,4 @@ tr.row-ln td { background:#FFF5F5; }
 .map-area:fullscreen { width: 100vw; height: 100vh; }
 body.map-full-on .mobile-fab { display: none !important; }
 @media (max-width: 768px) { .map-area.map-full .map-overlay-tc { top: 116px; } .map-area.map-full .map-overlay-tr { top: 58px; } }
+.sl-sub { font-size: 13.5px; color: #607d8b; margin-left: 22px; line-height: 1.25; }

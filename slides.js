@@ -232,13 +232,22 @@ function buildSlides() {
     </table>`));
 
   /* ---------- 6. Kết quả ---------- */
-  const used = Object.keys(PA).filter(k => paSum(fs, k) > 0);
-  const maxP = Math.max(...used.map(k => paSum(fs, k)));
+  /* Slide tổng hợp: gộp mục 2 (xem xét cấp GCN) và mục 3.2 (giao đất cho cá nhân) thành một dòng */
+  const GROUPS = [
+    { muc: '1', keys: ['cn'], label: PA.cn.label, c: PA.cn },
+    { muc: '2', keys: ['gcn', 'thieu'], label: 'Giao đất, xem xét cấp GCN cho hộ gia đình, cá nhân đang sử dụng', sub: 'gộp xem xét cấp GCN và giao đất cho cá nhân không có đất, thiếu đất', c: PA.gcn },
+    ...['dbdt', 'ho', 'kdt', 'bqlr', 'ca', 'cs', 'xa'].map(k => ({ muc: PA[k].muc, keys: [k], label: PA[k].label, c: PA[k] })),
+  ];
+  const gSum = (a, g) => g.keys.reduce((t, k) => t + paSum(a, k), 0);
+  const gN = g => fs.filter(p => g.keys.some(k => (p.pa || {})[k])).length;
+  const usedG = GROUPS.filter(g => gSum(fs, g) > 0);
+  const maxP = Math.max(...usedG.map(g => gSum(fs, g)));
+  const gPart = (g, x) => { const v = gSum(byXa(x), g); return v ? slHa(v) : '-'; };
   S.push(slide(6, 'Tổng hợp phương án sử dụng đất', `
-    <div class="sl-seg tall">${used.map(k => `<span style="flex:${paSum(fs, k)};background:${PA[k].fill}" title="${PA[k].label}: ${slHa(paSum(fs, k))} ha"></span>`).join('')}</div>
+    <div class="sl-seg tall">${usedG.map(g => `<span style="flex:${gSum(fs, g)};background:${g.c.fill}" title="${g.label}: ${slHa(gSum(fs, g))} ha"></span>`).join('')}</div>
     <table class="sl-tbl num full">
       <thead><tr><th>Mục</th><th>Nội dung</th><th class="r">Số thửa</th><th class="r">Phúc Tân</th><th class="r">Phúc Trìu</th><th class="r">Tổng (ha)</th><th class="r">%</th><th class="w"></th></tr></thead>
-      <tbody>${Object.keys(PA).map(k => { const v = PA[k], a = paSum(fs, k); return `<tr${a ? '' : ' class="mute"'}><td>${v.muc}</td><td><i class="sw" style="background:${v.fill};border-color:${v.stroke}"></i>${v.label}</td><td class="r">${nPa(k) || '-'}</td><td class="r">${paSum(byXa('Phúc Tân'), k) ? slHa(paSum(byXa('Phúc Tân'), k)) : '-'}</td><td class="r">${paSum(byXa('Phúc Trìu'), k) ? slHa(paSum(byXa('Phúc Trìu'), k)) : '-'}</td><td class="r"><strong>${a ? slHa(a) : '-'}</strong></td><td class="r">${a ? pct(a / tot) : '-'}</td><td>${a ? slBar(a, maxP, v.stroke) : ''}</td></tr>`; }).join('')}
+      <tbody>${GROUPS.map(g => { const a = gSum(fs, g); return `<tr${a ? '' : ' class="mute"'}><td>${g.muc}</td><td><i class="sw" style="background:${g.c.fill};border-color:${g.c.stroke}"></i>${g.label}${g.sub ? `<div class="sl-sub">(${g.sub}: ${g.keys.map(k => slHa(paSum(fs, k))).join(' + ')} ha)</div>` : ''}</td><td class="r">${gN(g) || '-'}</td><td class="r">${gPart(g, 'Phúc Tân')}</td><td class="r">${gPart(g, 'Phúc Trìu')}</td><td class="r"><strong>${a ? slHa(a) : '-'}</strong></td><td class="r">${a ? pct(a / tot) : '-'}</td><td>${a ? slBar(a, maxP, g.c.stroke) : ''}</td></tr>`; }).join('')}
       <tr class="b"><td></td><td>Tổng cộng</td><td class="r">${fs.length}</td><td class="r">${slHa(sumDt(byXa('Phúc Tân')))}</td><td class="r">${slHa(sumDt(byXa('Phúc Trìu')))}</td><td class="r">${slHa(tot)}</td><td class="r">100%</td><td></td></tr></tbody>
     </table>
     <p class="sl-note">Một thửa có thể bóc tách cho nhiều nội dung nên số thửa giữa các dòng không cộng dồn. Mục 3.3 là sử dụng vào mục đích công cộng và các mục đích khác (điểm đ khoản 2 Điều 181).</p>
