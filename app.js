@@ -472,7 +472,18 @@ function colorOf(p) {
     default: return nhomOf(p);
   }
 }
+/* Nhãn thửa: dòng 1 theo chế độ xem, dòng 2 (tên chủ sử dụng) */
+function tenNgan(p) {
+  let t = (p.ten || p.ten_bd || '').trim();
+  if (!t) return '';
+  t = t.replace(/^Ban Quản lý rừng và BTTN.*/i, 'Ban QLR&BTTN').replace(/^Trung tâm Cai nghiện.*/i, 'Trung tâm Cai nghiện');
+  return t.length > 32 ? t.slice(0, 30).trim() + '…' : t;
+}
 function labelOf(p) {
+  const t = tenNgan(p);
+  return esc(labelBase(p)) + (t ? `<br><span class="lb-ten">(${esc(t)})</span>` : '');
+}
+function labelBase(p) {
   const so = `${p.tbd}/${p.thua}`, w = p.lop === 'ln' ? '⚠ ' : '';
   if (state.view === 'ht') {
     if (state.colorMode === 'qd') return `${w}${p.loai_qd || '?'} - ${p.to_qd}/${p.thua_qd}`;

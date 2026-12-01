@@ -1656,3 +1656,6 @@ body.map-full-on .mobile-fab { display: none !important; }
 #table-cl-sum { font-size: 12px; }
 #table-cl-sum td.wrap { min-width: 200px; font-size: 11.5px; }
 #table-cl td:nth-child(9) { min-width: 160px; }
+/* Tên chủ sử dụng trên nhãn thửa */
+.thua-label .lb-ten { font-weight: 500; font-size: 10.5px; }
+.thua-label { text-align: center; line-height: 1.25; }
