@@ -111,8 +111,7 @@ function buildSlides() {
     <div class="sl-law">
       <div class="sl-law-main"><div class="sl-card-t">Khoản 2 Điều 181 Luật Đất đai 2024 — các trường hợp áp dụng trong phương án</div>
         <table class="sl-tbl">
-          <tr><td class="k">Điểm a</td><td>Công nhận QSDĐ cho hộ gia đình, cá nhân đang sử dụng — giao không thu tiền trong hạn mức (Điều 176), vượt hạn mức chuyển sang thuê</td></tr>
-          <tr><td class="k">Điểm b</td><td>Có giấy tờ của nông, lâm trường giao đất làm nhà ở trước 01/7/2004 → cấp GCN theo khoản 2 Điều 137</td></tr>
+          <tr><td class="k">Khoản 4 Điều 26 NĐ 101/2024</td><td>Hộ gia đình, cá nhân đã sử dụng đất từ trước, không có hợp đồng giao khoán, không có giấy tờ của nông, lâm trường, đang sử dụng ổn định → xem xét cấp GCN (không áp dụng điểm a, điểm b khoản 2 Điều 181)</td></tr>
           <tr><td class="k">Điểm đ</td><td>Sử dụng vào mục đích công cộng và các mục đích khác</td></tr>
           <tr><td class="k">Điểm e</td><td>Giao UBND cấp xã quản lý</td></tr>
         </table></div>
@@ -246,8 +245,7 @@ function buildSlides() {
 
   /* ---------- 5. Cơ sở lập phương án ---------- */
   const rule = [
-    ['Đất nông nghiệp hộ sử dụng ổn định, ngoài phần lòng hồ, dự án, quy hoạch RPH', 'cn', 'Điểm a khoản 2 Điều 181'],
-    ['Hộ gia đình, cá nhân đã sử dụng đất từ trước, không có hợp đồng giao khoán, đến nay vẫn quản lý, sử dụng ổn định (Phúc Tân: đất rừng sản xuất; Phúc Trìu: sử dụng từ trước khi giao đất cho Lâm trường — Biên bản 22/8/2024); thửa chưa kê khai do UBND xã xác nhận', 'gcn', 'Khoản 4 Điều 26 NĐ 101/2024 (sđ NĐ 226/2025); Điều 138 LĐĐ'],
+    ['Hộ gia đình, cá nhân đã sử dụng đất từ trước, không có hợp đồng giao khoán, không có giấy tờ, đến nay vẫn quản lý, sử dụng ổn định (Phúc Tân: đất rừng sản xuất, cây lâu năm, đất ở; Phúc Trìu: sử dụng từ trước khi giao đất cho Lâm trường — Biên bản 22/8/2024); thửa chưa kê khai do UBND xã xác nhận', 'gcn', 'Khoản 4 Điều 26 NĐ 101/2024 (sđ NĐ 226/2025); Điều 138 LĐĐ'],
     ['Phần thửa dưới cos 48 lòng hồ Núi Cốc', 'ho', 'Điểm đ khoản 2 Điều 181'],
     ['Diện tích trong ranh dự án Hồ Núi Cốc — giữ nguyên, chờ thu hồi theo dự án', 'kdt', 'Điểm đ khoản 2 Điều 181'],
     ['Đất RPH (hộ chỉ nhận khoán BVR theo năm) và đất trong ranh QH RPH — Ban tiếp tục khoán BVR cho hộ', 'bqlr', 'Điều 185 LĐĐ; Điều 16 Luật LN; khoản 3 Điều 26 NĐ 101'],
@@ -278,15 +276,10 @@ function buildSlides() {
     <div class="sl-actions">${slGo('Xem phương án trên bản đồ', { view: 'pa', mode: 'pa' })}${slGo(`Xem ${nhieu} thửa tách nhiều hướng`, { view: 'pa', mode: 'pa', onlyNhieu: true })}</div>`));
 
   const big = k => `<div class="sl-big" style="color:${PA[k].stroke}">${slHa(paSum(fs, k))} ha <small>${nPa(k)} thửa</small></div>`;
-  S.push(slide(6, 'Công nhận QSDĐ và xem xét cấp GCN cho hộ đang sử dụng', `<div class="sl-2col w55r">
-    <div class="sl-card" style="border-top:4px solid ${PA.cn.fill}"><div class="sl-card-t">1. Công nhận quyền sử dụng đất — ${new Set(F(p => (p.pa || {}).cn).map(p => p.ten)).size} hộ gia đình, cá nhân</div>${big('cn')}<ul class="sl-ul sm">
-      <li>${['CLN', 'ONT', 'NTS'].map(c => `${c} ${paF('cn', p => p.loai === c)} ha`).join('; ')} — toàn bộ tại khu vực Phúc Tân</li>
-      <li>Giao đất không thu tiền trong hạn mức (Điều 176), vượt hạn mức chuyển sang thuê đất</li>
-      <li>Đất ở (thửa 10 tờ 92) và 6 thửa ghi ONT+CLN, ONT+LNK: có giấy tờ của Lâm trường trước 01/7/2004 cấp GCN theo khoản 2 Điều 137; không có giấy tờ xem xét theo khoản 2 Điều 26 NĐ 101/2024, thực hiện nghĩa vụ tài chính</li></ul>
-      ${slGo('Xem trên bản đồ', { view: 'pa', mode: 'pa', pa: ['cn'] })}</div>
+  S.push(slide(6, 'Xem xét cấp GCN cho hộ gia đình, cá nhân đang sử dụng', `<div>
     <div class="sl-card" style="border-top:4px solid ${PA.gcn.fill}"><div class="sl-card-t">2. Xem xét cấp GCN cho hộ gia đình, cá nhân đang sử dụng đất ổn định</div>${big('gcn')}<ul class="sl-ul sm">
       <li><strong>Bản chất:</strong> người dân đã sử dụng đất từ trước, không có hợp đồng giao khoán với Lâm trường, Công ty; từ trước đến nay vẫn trực tiếp quản lý, sử dụng ổn định</li>
-      <li><strong>Phúc Tân ${slHa(paSum(byXa('Phúc Tân'), 'gcn'))} ha:</strong> chủ yếu đất rừng sản xuất hộ đang sử dụng; ${F(p => htsdOf(p) === 'ho_ck' && p.xa_cu === 'Phúc Tân').length} thửa chưa kê khai do hộ sử dụng trước khi giao cho Lâm trường (${paF('gcn', p => htsdOf(p) === 'ho_ck' && p.xa_cu === 'Phúc Tân')} ha)</li>
+      <li><strong>Phúc Tân ${slHa(paSum(byXa('Phúc Tân'), 'gcn'))} ha:</strong> đất rừng sản xuất ${paF('gcn', p => p.xa_cu === 'Phúc Tân' && p.loai === 'RSX')} ha, cây lâu năm và đất khác ${paF('gcn', p => p.xa_cu === 'Phúc Tân' && p.loai !== 'RSX')} ha; ${F(p => p.xa_cu === 'Phúc Tân' && /ONT/.test(p.loai_qd || '') && (p.pa || {}).gcn).length} thửa có đất ở — phần đất ở xét theo hạn mức, nộp tiền sử dụng đất (Điều 10 NĐ 103/2024); ${F(p => htsdOf(p) === 'ho_ck' && p.xa_cu === 'Phúc Tân').length} thửa chưa kê khai do hộ sử dụng trước khi giao cho Lâm trường (${paF('gcn', p => htsdOf(p) === 'ho_ck' && p.xa_cu === 'Phúc Tân')} ha)</li>
       <li><strong>Phúc Trìu ${slHa(paSum(byXa('Phúc Trìu'), 'gcn'))} ha:</strong> hộ sử dụng từ trước khi giao đất cho Lâm trường (Biên bản 22/8/2024) — ${paF('gcn', p => htsdOf(p) === 'ho' && p.xa_cu === 'Phúc Trìu')} ha (${F(p => htsdOf(p) === 'ho' && p.xa_cu === 'Phúc Trìu' && (p.pa || {}).gcn).length} thửa, ${new Set(F(p => htsdOf(p) === 'ho' && p.xa_cu === 'Phúc Trìu' && (p.pa || {}).gcn).map(p => p.ten)).size} hộ); ${F(p => htsdOf(p) === 'ho_ck' && p.xa_cu === 'Phúc Trìu').length} thửa chưa kê khai (${paF('gcn', p => htsdOf(p) === 'ho_ck' && p.xa_cu === 'Phúc Trìu')} ha); ${F(p => htsdOf(p) === 'ban_ho' && (p.pa || {}).gcn).length} thửa tờ 25 (${paF('gcn', p => htsdOf(p) === 'ban_ho')} ha) đứng tên Ban nhưng thực tế hộ sử dụng</li>
       <li><strong>Căn cứ:</strong> khoản 4 Điều 26 NĐ 101/2024 (sửa đổi bởi NĐ 226/2025), Điều 138 LĐĐ 2024 — UBND xã xác nhận nguồn gốc, thời điểm sử dụng, sử dụng ổn định, không tranh chấp</li></ul>
       ${slGo('Xem trên bản đồ', { view: 'pa', mode: 'pa', pa: ['gcn'] })}</div>

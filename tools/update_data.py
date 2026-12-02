@@ -10,6 +10,7 @@ Ra: ghi đè 2 file trong data/.
 Chạy:
   pip install openpyxl
   python tools/update_data.py "2_Bieu_PASDD_Dai_Phuc(26.11.2026).xlsx" "261126. Danh sach thua dat kem Bien ban.xlsx" data
+  (bỏ file danh sách kèm biên bản: giữ nguyên thông tin biên bản đã nạp trong data/)
 """
 import json, os, sys
 import openpyxl
@@ -32,6 +33,7 @@ FIELDS = {
 PA_COLS = {'cn': [36], 'gcn': [37, 39], 'dbdt': [38], 'ho': [73], 'kdt': [74], 'bqlr': [75], 'ca': [76], 'cs': [77], 'xa': [41]}
 CT_COLS = {'cot37': 37, 'cot39': 39}
 # thuộc tính sinh từ hình học / bản đồ lâm nghiệp — giữ nguyên từ data cũ
+BB_KEYS = ['hs_phap_ly', 'bd_doi_chieu', 'hs_cty', 'tt_qlsd', 'ghi_chu_bb']
 KEEP = ['id', 'lop', 'tt', 'tbd', 'thua', 'ten_bd', 'dt_hh', 'dt_bdln', 'ht_bdln', 'loai_bdln', 'chong', 'dt_chong', 'bi_chong']
 
 
@@ -113,7 +115,8 @@ for name in ('diachinh.geojson', 'thua_bosung.geojson'):
         p = rows.pop(old['ma'], None)
         if p is None: print('  Thửa trên bản đồ không còn trong biểu:', old['ma']); continue
         np_ = dict(p)
-        for k in KEEP:
+        keep = KEEP + ([] if bb_path else BB_KEYS)  # không có file biên bản: giữ thông tin biên bản đã nạp
+        for k in keep:
             if k in old and not (k in ('tbd',) and old.get('lop') != 'ln'): np_[k] = old[k]
         if old.get('lop') != 'ln': np_['thua'] = int(p['thua_bd'])
         np_['id'] = p['ma']

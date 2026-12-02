@@ -1,6 +1,6 @@
 # WebGIS Phương án sử dụng đất — xã Đại Phúc
 
-Phương án sử dụng đất do Công ty Lâm nghiệp Thái Nguyên trả ra (480 thửa – 1.071,75 ha theo bản đồ phục vụ QĐ thu hồi 02/12/2026; QĐ 2199/QĐ-UBND ngày 20/9/2024 và QĐ 3073/QĐ-UBND ngày 05/12/2024).
+Phương án sử dụng đất do Công ty Lâm nghiệp Thái Nguyên trả ra (480 thửa – 1.114,44 ha theo phụ lục QĐ thu hồi; ranh thửa theo bản đồ phục vụ QĐ thu hồi 02/12/2026; QĐ 2199/QĐ-UBND ngày 20/9/2024 và QĐ 3073/QĐ-UBND ngày 05/12/2024).
 UBND xã Đại Phúc, tỉnh Thái Nguyên — Cơ quan tổ chức lập: **Phòng Xây dựng, Nông nghiệp và Môi trường**.
 Đơn vị xây dựng: Công ty Cổ phần Công nghệ Tài nguyên - Môi trường Hà Nội — ĐT 035.293 7823.
 
