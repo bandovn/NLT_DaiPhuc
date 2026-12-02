@@ -221,7 +221,7 @@ function loadEdits() {
 }
 function saveEdits() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.edits)); }
 
-const DATA_VER = '20261203';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
+const DATA_VER = '20261203b';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
 async function fetchJson(name) {
   for (const u of ['data/' + name, name]) {
     try { const r = await fetch(u + '?v=' + DATA_VER, { cache: 'no-cache' }); if (r.ok) return await r.json(); } catch (e) { /* thử tiếp */ }
