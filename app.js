@@ -221,7 +221,7 @@ function loadEdits() {
 }
 function saveEdits() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.edits)); }
 
-const DATA_VER = '20261203b';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
+const DATA_VER = '20261203c';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
 async function fetchJson(name) {
   for (const u of ['data/' + name, name]) {
     try { const r = await fetch(u + '?v=' + DATA_VER, { cache: 'no-cache' }); if (r.ok) return await r.json(); } catch (e) { /* thử tiếp */ }
@@ -499,9 +499,6 @@ function labelBase(p) {
 
 function styleFor(f) {
   const p = f.properties, c = colorOf(p), sel = p.id === state.selectedId;
-  if (p.lop === 'ln') {
-    return { fillColor: c.fill, fillOpacity: 0.35, color: sel ? '#FFEB3B' : LN_STROKE, weight: sel ? 5 : 4, opacity: 1, dashArray: null };
-  }
   return {
     fillColor: c.fill, fillOpacity: 0.55,
     color: sel ? '#FFEB3B' : (p.b12 ? '#FF6D00' : c.stroke),
@@ -600,7 +597,6 @@ function renderLegend() {
   }
   el.innerHTML = `<div style="font-weight:500;margin-bottom:4px">${title}</div>` +
     items.map(([lb, c]) => `<div class="legend-row"><span class="swatch" style="background:${c.fill};border:0.5px solid ${c.stroke}"></span>${lb}</div>`).join('') +
-    `<div class="legend-row" style="margin-top:4px"><span class="swatch" style="background:rgba(255,23,68,.15);border:2.5px solid ${LN_STROKE}"></span><strong>Thửa không có trên BĐĐC</strong></div>` +
     `<div class="legend-row"><span class="swatch" style="background:transparent;border:1.5px dashed #FF6D00"></span>Sai khác lớn QĐ – BĐĐC</div>`;
 }
 

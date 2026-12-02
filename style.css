@@ -1364,7 +1364,7 @@ table.simple th.num, table.simple td.num { text-align: right; font-variant-numer
 }
 .ln-box .ln-title { font-weight:700; color:#C62828; margin-bottom:4px; }
 .ln-box ul { margin:4px 0 0 18px; }
-.thua-label-ln { color:#FFEBEE; text-shadow:0 0 3px #B71C1C, 0 0 2px #000; font-size:11px; }
+.thua-label-ln { }
 details.detail-section > summary { list-style:none; cursor:pointer; }
 details.detail-section > summary::-webkit-details-marker { display:none; }
 details.detail-section > summary h4 { display:flex; justify-content:space-between; align-items:center; }
