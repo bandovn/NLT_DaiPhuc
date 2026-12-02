@@ -3,9 +3,10 @@
  * Cơ quan tổ chức lập: Phòng Xây dựng, Nông nghiệp và Môi trường xã Đại Phúc
  * Đơn vị xây dựng: Công ty CP Công nghệ Tài nguyên - Môi trường Hà Nội
  * Dữ liệu:
- *   data/diachinh.geojson   — 472 thửa trên BĐĐC chính quy
- *   data/thua_bosung.geojson — 8 thửa không có trên BĐĐC (ranh bản đồ lâm nghiệp), chồng lấn BĐĐC
- * Thuộc tính cập nhật theo bộ biểu phương án 26/11/2026 (tools/update_data.py)
+ *   data/diachinh.geojson   — 472 thửa có trên BĐĐC
+ *   data/thua_bosung.geojson — 8 thửa không có trên BĐĐC
+ * Ranh thửa theo bản đồ phục vụ QĐ thu hồi 02/12/2026 (tools/apply_qd_map.py);
+ * thuộc tính theo bộ biểu phương án 02/12/2026 (tools/update_data.py)
  * Hai chế độ xem: Hiện trạng / Phương án. Ý kiến công khai lưu localStorage
  * ============================================================================= */
 
@@ -18,7 +19,7 @@ const OFFSET = { dLat: 0, dLon: 0 };
 const VN2000_TN = '+proj=tmerc +lat_0=0 +lon_0=106.5 +k=0.9999 +x_0=500000 +y_0=0 +ellps=WGS84 ' +
   '+towgs84=-191.90441429,-39.30318279,-111.45032835,-0.00928836,0.01975479,-0.00427372,0.252906278 +units=m +no_defs';
 
-/* Các hướng xử lý của phương án — theo mẫu biểu điều chỉnh (bộ biểu 26/11/2026).
+/* Các hướng xử lý của phương án — theo mẫu biểu điều chỉnh (bộ biểu 02/12/2026).
  * Một thửa có thể tách thành nhiều hướng; thửa được tô màu theo hướng có diện tích lớn nhất. */
 const PA = {
   cn:    { muc: '1', ab: 'CN',   short: 'Công nhận QSDĐ', label: 'Công nhận quyền sử dụng đất', fill: '#FFB74D', stroke: '#E65100',
@@ -686,7 +687,7 @@ function renderThuaDetail(f) {
     const ov = (p.chong || []).map(o => `<li>Tờ ${o.to}, thửa ${o.thua} (${esc(o.loai)}${o.ten ? ', ' + esc(o.ten) : ''}): <strong>${fmt(o.dt)} m²</strong></li>`).join('');
     html += `<div class="ln-box">
       <div class="ln-title">⚠️ Thửa không có trên bản đồ địa chính chính quy</div>
-      <div>Thửa có trong phụ lục quyết định thu hồi nhưng không có trên BĐĐC. Ranh thửa tạm lấy từ <strong>bản đồ lâm nghiệp</strong> do Công ty Lâm nghiệp Thái Nguyên bàn giao (DT ranh: ${fmt(p.dt_bdln ?? p.dt_hh)} m²${p.ht_bdln ? ', hiện trạng: ' + esc(p.ht_bdln) : ''}).</div>
+      <div>Thửa có trong phụ lục quyết định thu hồi nhưng không có trên BĐĐC. Ranh thửa theo <strong>bản đồ phục vụ quyết định thu hồi</strong> (${fmt(p.dt_hh)} m²)${p.dt_bdln ? `; ranh bản đồ lâm nghiệp trước đây ${fmt(p.dt_bdln)} m²` : ''}${p.ht_bdln ? ', hiện trạng: ' + esc(p.ht_bdln) : ''}.</div>
       ${ov ? `<div style="margin-top:6px">Chồng lấn lên thửa BĐĐC (tổng ${fmt(p.dt_chong)} m²):</div><ul>${ov}</ul>` : ''}
       <div style="margin-top:6px"><strong>Cần lấy ý kiến khi công khai</strong> để xác định ranh giới, người sử dụng; cập nhật sau khi đo đạc xác minh.</div>
     </div>`;
@@ -923,7 +924,7 @@ function renderDashboard() {
     paUsed.map(k => card(`${PA[k].muc}. ${PA[k].short}`, ha(paSum(fs, k)) + ' ha', `${fs.filter(p => (p.pa || {})[k]).length} thửa • ${pct(paSum(fs, k) / total)}`, PA[k].stroke)).join('') +
     card('Công ty không QLSD', fs.filter(p => !p.qlsd).length + ' thửa', ha(sum(fs.filter(p => !p.qlsd))) + ' ha', '#455A64') +
     card('Điều chỉnh theo ý kiến xã', dcx.length + ' thửa', ha(sum(dcx)) + ' ha', '#BF360C') +
-    card('Thửa không có trên BĐĐC', ln.length + ' thửa', ha(sum(ln)) + ' ha — ranh bản đồ lâm nghiệp', '#D50000') +
+    card('Thửa không có trên BĐĐC', ln.length + ' thửa', ha(sum(ln)) + ' ha — trích đo bổ sung', '#D50000') +
     card('Sai khác lớn QĐ – BĐĐC', b12.length + ' thửa', 'Lệch vượt ngưỡng', '#E65100') +
     card('Đã ghi ý kiến', `${nyk} thửa`, `${pct(nyk / fs.length)} số thửa`);
 
@@ -952,7 +953,7 @@ function renderDashboard() {
   const bdRow = (code, a) => {
     const c = maDat(code), t = a.filter(p => p.xa_cu === 'Phúc Tân'), d = a.filter(p => p.xa_cu === 'Phúc Trìu'), noBd = !code;
     const diff = sBd(a) - sum(a);
-    return `<tr><td>${sw(c)}<strong>${esc(code || '—')}</strong></td><td>${esc(c.label)}${noBd ? ' <small>(ranh bản đồ lâm nghiệp)</small>' : ''}</td><td class="num">${a.length}</td>` +
+    return `<tr><td>${sw(c)}<strong>${esc(code || '—')}</strong></td><td>${esc(c.label)}${noBd ? ' <small>(chưa có trên BĐĐC)</small>' : ''}</td><td class="num">${a.length}</td>` +
       (noBd ? '<td class="num">-</td><td class="num">-</td><td class="num">-</td>' : `<td class="num">${sBd(t) ? ha(sBd(t)) : '-'}</td><td class="num">${sBd(d) ? ha(sBd(d)) : '-'}</td><td class="num"><strong>${ha(sBd(a))}</strong></td>`) +
       `<td class="num">${ha(sum(a))}</td><td class="num"${!noBd && Math.abs(diff) >= 100 ? ` style="color:${diff > 0 ? '#BF360C' : '#1565C0'}"` : ''}>${noBd ? '-' : (Math.abs(diff) < 50 ? '0,00' : (diff > 0 ? '+' : '') + ha(diff))}</td></tr>`;
   };
@@ -980,7 +981,7 @@ function renderDashboard() {
     .map(([k, a]) => `<tr><td>${esc(k.split('|')[1])}</td><td>${esc(a[0].xa_cu)}</td><td class="num">${a.length}</td><td class="num">${ha(sum(a))}</td></tr>`).join('');
 
   const lnBody = document.querySelector('#table-ln tbody');
-  lnBody.innerHTML = ln.map(p => `<tr class="click" data-id="${p.id}"><td><strong>${p.tbd}/${p.thua}</strong> <small>(${esc(p.xa_cu)})</small></td><td>${esc(p.loai_qd)}</td><td class="num">${fmt(p.dt_qd)}</td><td class="num">${fmt(p.dt_bdln ?? p.dt_hh)}</td><td style="white-space:normal;font-size:12px">${(p.chong || []).map(o => `${o.to}/${o.thua} ${esc(o.loai)} (${fmt(o.dt)} m²)`).join('; ') || '—'}</td></tr>`).join('');
+  lnBody.innerHTML = ln.map(p => `<tr class="click" data-id="${p.id}"><td><strong>${p.tbd}/${p.thua}</strong> <small>(${esc(p.xa_cu)})</small></td><td>${esc(p.loai_qd)}</td><td class="num">${fmt(p.dt_qd)}</td><td class="num">${p.dt_bdln ? fmt(p.dt_bdln) : '—'}</td><td style="white-space:normal;font-size:12px">${esc(p.ht_bdln || '—')}</td></tr>`).join('');
 
   /* Đối chiếu QĐ – BĐĐC */
   const clKeys = Object.keys(CL);

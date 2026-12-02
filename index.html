@@ -57,13 +57,13 @@
         <label class="filter-row">
           <input type="checkbox" id="layer-dc" checked>
           <span class="swatch" style="background:#fff;border:1px solid #333"></span>
-          <span>Thửa trên BĐĐC chính quy</span>
+          <span>Thửa có trên BĐĐC</span>
           <span class="count" id="count-dc">—</span>
         </label>
         <label class="filter-row">
           <input type="checkbox" id="layer-ln" checked>
           <span class="swatch" style="background:rgba(255,23,68,.15);border:2.5px solid #FF1744"></span>
-          <span>Thửa không có trên BĐĐC <small>(bản đồ lâm nghiệp)</small></span>
+          <span>Thửa không có trên BĐĐC</span>
           <span class="count" id="count-ln">—</span>
         </label>
       </div>
@@ -248,11 +248,11 @@
         <table class="simple" id="table-by-thon"><thead><tr><th>Thôn, xóm</th><th>Khu vực</th><th class="num">Số thửa</th><th class="num">DT</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="dashboard-section">
-        <h2>Thửa không có trên BĐĐC chính quy — chồng lấn với thửa BĐĐC</h2>
-        <table class="simple" id="table-ln"><thead><tr><th>Thửa (QĐ)</th><th>Loại</th><th class="num">DT theo QĐ</th><th class="num">DT ranh BĐ lâm nghiệp</th><th>Chồng lên thửa BĐĐC</th></tr></thead><tbody></tbody></table>
+        <h2>Thửa không có trên BĐĐC chính quy</h2>
+        <table class="simple" id="table-ln"><thead><tr><th>Thửa (QĐ)</th><th>Loại</th><th class="num">DT theo bản đồ thu hồi</th><th class="num">DT ranh BĐ lâm nghiệp (cũ)</th><th>Hiện trạng theo BĐ lâm nghiệp</th></tr></thead><tbody></tbody></table>
       </div>
       <p style="margin-top:16px;font-size:12px;color:var(--text-secondary);font-style:italic">
-        <strong>Lưu ý:</strong> Diện tích lập phương án lấy theo phụ lục quyết định thu hồi; diện tích BĐĐC để đối chiếu. Một thửa có thể tách nhiều hướng xử lý; diện tích từng hướng lấy theo bóc tách trong bộ biểu, số thửa đếm theo thửa có diện tích thuộc hướng đó. Số liệu theo bộ biểu phương án bản 26/11/2026.
+        <strong>Lưu ý:</strong> Ranh thửa, diện tích lập phương án lấy theo bản đồ phục vụ quyết định thu hồi (bản 02/12/2026); diện tích BĐĐC để đối chiếu. Một thửa có thể tách nhiều hướng xử lý; diện tích từng hướng lấy theo bóc tách trong bộ biểu, số thửa đếm theo thửa có diện tích thuộc hướng đó. Số liệu theo bộ biểu phương án bản 02/12/2026.
       </p>
     </div>
 
@@ -299,7 +299,7 @@
 
       <div class="help-section">
         <h2>1. Phạm vi</h2>
-        <p>Hệ thống thể hiện <strong>480 thửa đất (1.114,44 ha)</strong> do Công ty Lâm nghiệp Thái Nguyên trả ra, thu hồi bàn giao về địa phương theo:</p>
+        <p>Hệ thống thể hiện <strong>480 thửa đất (1.071,75 ha)</strong> do Công ty Lâm nghiệp Thái Nguyên trả ra, thu hồi bàn giao về địa phương theo:</p>
         <ul>
           <li>Quyết định số 2199/QĐ-UBND ngày 20/9/2024 — khu vực xã Phúc Tân cũ: 305 thửa;</li>
           <li>Quyết định số 3073/QĐ-UBND ngày 05/12/2024 — phần xã Phúc Trìu cũ: 175 thửa.</li>
@@ -310,8 +310,8 @@
       <div class="help-section">
         <h2>2. Hai lớp dữ liệu</h2>
         <ul>
-          <li><strong>Thửa trên bản đồ địa chính chính quy (472 thửa):</strong> ranh thửa lấy từ BĐĐC xã Phúc Tân, Phúc Trìu cũ.</li>
-          <li><strong style="color:#D50000">Thửa không có trên BĐĐC (8 thửa):</strong> có trong phụ lục quyết định thu hồi nhưng không có trên BĐĐC chính quy; ranh thửa tạm lấy từ bản đồ lâm nghiệp do Công ty Lâm nghiệp Thái Nguyên bàn giao. Các thửa này <strong>chồng lấn</strong> lên thửa BĐĐC nên thể hiện thành lớp riêng, viền đỏ đậm. Ranh giới, diện tích sẽ được cập nhật sau khi công khai, lấy ý kiến và đo đạc xác minh.</li>
+          <li><strong>Ranh, diện tích 480 thửa</strong> lấy theo <strong>bản đồ phục vụ quyết định thu hồi</strong> (bản 02/12/2026); số tờ, số thửa, loại đất theo phụ lục QĐ; BĐĐC xã Phúc Tân, Phúc Trìu cũ dùng để đối chiếu, bổ sung người sử dụng.</li>
+          <li><strong style="color:#D50000">Thửa không có trên BĐĐC (8 thửa):</strong> có trong phụ lục quyết định thu hồi nhưng không có trên BĐĐC chính quy; thể hiện viền đỏ đậm để lưu ý khi công khai, lấy ý kiến và trích đo bổ sung.</li>
         </ul>
       </div>
 
@@ -397,7 +397,7 @@
       <select id="edit-ranh">
         <option value="">— Chưa xác nhận —</option>
         <option>Đúng ranh BĐĐC</option>
-        <option>Đúng ranh bản đồ lâm nghiệp</option>
+        <option>Đúng ranh bản đồ thu hồi</option>
         <option>Sai ranh – cần đo đạc lại</option>
       </select>
     </div>
