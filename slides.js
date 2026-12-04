@@ -194,7 +194,7 @@ function buildSlides() {
     <div><ul class="sl-ul sm">
       <li><strong>Ban QLR&BTTN tỉnh:</strong> ${nHa(F(p => chuIs(p, 'Ban')))} đất rừng phòng hộ; quản lý trên cơ sở dự án xác lập khu rừng phòng hộ hồ Núi Cốc (QĐ 3467/QĐ-UBND năm 2009)</li>
       <li><strong>Hộ gia đình, cá nhân:</strong> ${new Set(F(p => chuIs(p, 'Hộ')).map(p => p.ten)).size} người/nhóm người trực tiếp sử dụng; chủ yếu đất rừng sản xuất ${slHa(sumDt(F(p => chuIs(p, 'Hộ') && p.loai === 'RSX')))} ha; không có hợp đồng giao khoán đất với Công ty</li>
-      <li><strong>Trung tâm Cai nghiện ĐCN tỉnh:</strong> ${F(p => htsdOf(p) === 'ca').length} thửa trụ sở, công trình (TSC) ${slHa(sumDt(F(p => htsdOf(p) === 'ca')))} ha; 14 thửa rừng phòng hộ BĐĐC đứng tên Trung tâm (${slHa(sumDt(F(p => (p.ten || '').startsWith('Trung tâm Cai') && p.loai === 'RPH')))} ha) tổng hợp vào diện tích Ban QLR&BTTN quản lý</li>
+      <li><strong>Trung tâm Cai nghiện ĐCN tỉnh:</strong> ${F(p => htsdOf(p) === 'ca').length} thửa khuôn viên có cơ sở, công trình ${slHa(sumDt(F(p => htsdOf(p) === 'ca')))} ha (TSC ${slHa(sumDt(F(p => htsdOf(p) === 'ca' && p.loai === 'TSC')))} ha; RPH ${slHa(sumDt(F(p => htsdOf(p) === 'ca' && p.loai === 'RPH')))} ha); 14 thửa rừng phòng hộ BĐĐC đứng tên Trung tâm (${slHa(sumDt(F(p => (p.ten || '').startsWith('Trung tâm Cai') && p.loai === 'RPH')))} ha) tổng hợp vào diện tích Ban QLR&BTTN quản lý</li>
       <li><strong>Chưa quy chủ đầy đủ:</strong> ${nHa(F(p => htsdOf(p) === 'ho_ck'))} ghi "Hộ gia đình, cá nhân" — đất người dân đang sử dụng, đưa vào xem xét cấp GCN</li>
       <li><strong>Trung tâm PTQĐ tỉnh:</strong> ${nHa(F(p => chuIs(p, 'Trung tâm PTQĐ')))} thuộc khu 73 ha đã thu hồi</li>
     </ul></div></div>
@@ -253,7 +253,7 @@ function buildSlides() {
     ['Phần thửa dưới cao trình 48,25 lòng hồ Núi Cốc', 'ho', 'Điểm đ khoản 2 Điều 181; QĐ 2263/QĐ-UBND'],
     ['Khoảng 73 ha đã thu hồi, GPMB — đấu giá thực hiện dự án KĐT hỗn hợp, DV du lịch Hồ Núi Cốc', 'kdt', 'Điểm đ khoản 2 Điều 181'],
     ['Đất rừng phòng hộ: Ban đang quản lý, hộ nhận khoán BVR theo năm, rừng trong khuôn viên Trung tâm Cai nghiện — Ban tiếp tục khoán BVR cho hộ', 'bqlr', 'Điểm đ khoản 2 Điều 181; Luật Lâm nghiệp'],
-    ['Trụ sở, công trình Trung tâm Cai nghiện ĐCN — giữ TSC, không chuyển đất an ninh', 'ca', 'Điểm đ khoản 2 Điều 181; QĐ 2200/1997, 1855/2007'],
+    ['Khuôn viên Trung tâm Cai nghiện ĐCN (4 thửa) — thửa 13 tờ 16 giữ TSC, 3 thửa RPH; không chuyển đất an ninh', 'ca', 'Điểm đ khoản 2 Điều 181; QĐ 2200/1997, 1855/2007'],
   ];
   S.push(slide(5, 'Cơ sở và nguyên tắc lập phương án', `
     <div class="sl-chips"><span>Phạm vi: toàn bộ <strong>${slHa(tot)} ha / ${fs.length} thửa</strong></span><span>Diện tích theo BĐĐC rà soát 04/12/2026</span><span>Trong quy hoạch: giữ giao quản lý, sử dụng theo hiện trạng</span><span>Bản đồ nông trường 1991, BĐĐC, kết quả điều tra từng thửa, HĐ khoán BVR</span><span>${nhieu} thửa bóc tách nhiều hướng</span></div>
@@ -294,7 +294,7 @@ function buildSlides() {
         ho: 'Bóc tách theo phần diện tích dưới cao trình 48,25 của từng thửa; Công ty KTTL xác định, cắm mốc ranh cos 48,25',
         kdt: 'Thửa tờ 100 thuộc khoảng 73 ha đã thu hồi, GPMB; Trung tâm PTQĐ tỉnh quản lý, đấu giá QSDĐ lựa chọn nhà đầu tư',
         bqlr: `Toàn bộ đất RPH: Ban đang quản lý ${paF('bqlr', p => chuIs(p, 'Ban'))} ha; hộ nhận khoán BVR ${paF('bqlr', p => chuIs(p, 'Hộ'))} ha; rừng phòng hộ 14 thửa đứng tên Trung tâm Cai nghiện ${paF('bqlr', p => (p.ten || '').startsWith('Trung tâm Cai'))} ha; Ban tiếp tục khoán BVR cho hộ`,
-        ca: `Trụ sở, công trình Trung tâm (thửa 13, 31, 34 tờ 16; thửa 2 tờ 24) ${paF('ca', p => true)} ha sau khi trừ phần dưới cos 48,25 — giữ đất TSC, không chuyển đất an ninh` }[k]}</div></div></div>`).join('')}</div></div>
+        ca: `Khuôn viên Trung tâm (thửa 13, 31, 34 tờ 16; thửa 2 tờ 24) ${paF('ca', p => true)} ha sau khi trừ phần dưới cos 48,25: TSC ${paF('ca', p => p.loai === 'TSC')} ha, RPH ${paF('ca', p => p.loai === 'RPH')} ha — không chuyển đất an ninh` }[k]}</div></div></div>`).join('')}</div></div>
     <div class="sl-2col">
       <div class="sl-card" style="border-top:4px solid ${PA.xa.fill}"><div class="sl-card-t">4. Giao UBND xã Đại Phúc quản lý — ${slHa(paSum(fs, 'xa'))} ha / ${nPa('xa')} thửa</div>Không phát sinh diện tích giao riêng; UBND xã tạm quản lý các thửa chưa quy chủ trong thời gian xác minh, cấp GCN (điểm e khoản 2 Điều 181).</div>
       <div class="sl-card"><div class="sl-card-t">3.1. Giao đất cho đồng bào DTTS, người có công, hộ nghèo</div>Không có diện tích thuộc trường hợp này.</div>
@@ -318,7 +318,7 @@ function buildSlides() {
     ['Sở NN&MT', 'Thẩm định, trình UBND tỉnh phê duyệt; hướng dẫn rà soát, cập nhật ranh 3 loại rừng phù hợp phương án; giải quyết vướng mắc ranh giới'],
     ['Ban QLR&BTTN tỉnh', `Cung cấp HĐ khoán; tiếp nhận ${slHa(paSum(fs, 'bqlr'))} ha; xác nhận không quản lý 5 thửa tờ 25; ký khoán BVR ổn định với hộ`],
     ['Cty TNHH MTV KTTL Thái Nguyên', `Xác định, cắm mốc ranh cao trình 48,25; tiếp nhận, quản lý ${slHa(paSum(fs, 'ho'))} ha lòng hồ`],
-    ['Công an tỉnh, Trung tâm Cai nghiện ĐCN', `Quản lý, sử dụng ${nPa('ca')} thửa (${slHa(paSum(fs, 'ca'))} ha) đất TSC, không chuyển đất an ninh; bàn giao ${paF('bqlr', p => (p.ten || '').startsWith('Trung tâm Cai'))} ha rừng phòng hộ (14 thửa đứng tên Trung tâm) cho Ban QLR&BTTN`],
+    ['Công an tỉnh, Trung tâm Cai nghiện ĐCN', `Quản lý, sử dụng ${nPa('ca')} thửa (${slHa(paSum(fs, 'ca'))} ha) (TSC, RPH), không chuyển đất an ninh; bàn giao ${paF('bqlr', p => (p.ten || '').startsWith('Trung tâm Cai'))} ha rừng phòng hộ (14 thửa đứng tên Trung tâm) cho Ban QLR&BTTN`],
     ['Trung tâm PTQĐ tỉnh', `Quản lý ${slHa(paSum(fs, 'kdt'))} ha (khoảng 73 ha đã thu hồi); đấu giá QSDĐ lựa chọn nhà đầu tư dự án KĐT hỗn hợp, DV du lịch Hồ Núi Cốc`],
     ['Công ty Lâm nghiệp Thái Nguyên', 'Cung cấp hồ sơ phần đã bàn giao; cắm mốc phần giữ lại; hoàn thiện hồ sơ trả 7,27 ha đợt sau'],
     ['CN VPĐKĐĐ, Hạt Kiểm lâm; các xóm, MTTQ', 'Cung cấp hồ sơ, dữ liệu rừng, chỉnh lý; tuyên truyền, họp dân, xác nhận nguồn gốc, giám sát'],

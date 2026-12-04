@@ -2,6 +2,7 @@
 
 Vào: 261204_Bieu_PASDD_Dai_Phuc_HoanThien.xlsx (sheet TONG_HOP, 31 cột, đã tính giá trị công thức)
      261204 Bang so lieu Dai Phuc.xlsx (sheet DC — tên chủ thể hiện trên BĐĐC)
+     (sheet TONG_HOP 32 cột, có cột tên chủ quy chủ)
 Ra:  data/diachinh.geojson (480 thửa — toàn bộ thửa đã có tờ/thửa/DT trên BĐĐC rà soát), data/thua_bosung.geojson (rỗng)
 Chạy: python tools/update_261204.py "261204_Bieu_PASDD_Dai_Phuc_HoanThien.xlsx" "261204 Bang so lieu Dai Phuc.xlsx" data
 """
@@ -9,9 +10,12 @@ import json, os, sys
 import openpyxl
 
 bieu, bangsl, data_dir = sys.argv[1:4]
-COL = dict(stt='A', xa='B', to='C', thua='D', dt_qd='E', ld_qd='F', to2='G', thua2='H', dt='I', mld='J', ten='K', dc='L',
-           ld_ht='M', chu_the='N', nguon='O', cos='P', kdt='Q', golf='R', ngoai='S', ma_pa='T', pa_cn='U', pa_gcn='V',
-           pa_dtts='W', pa_kttl='X', pa_ban='Y', pa_tt='Z', pa_dg='AA', pa_xa='AB', kt='AC', cl='AD', dg='AE')
+from openpyxl.utils import get_column_letter
+HDR = {'stt':'STT','xa':'Xã (cũ)','dt_qd':'Diện tích (m²)'}
+ws0 = openpyxl.load_workbook(bieu, data_only=True)['TONG_HOP']
+KEYS = ['stt','xa','to','thua','dt_qd','ld_qd','to2','thua2','dt','mld','ten','ten_qc','dc','ld_ht','chu_the','nguon','cos','kdt','golf','ngoai','ma_pa',
+        'pa_cn','pa_gcn','pa_dtts','pa_kttl','pa_ban','pa_tt','pa_dg','pa_xa','kt','cl','dg']
+COL = {k: get_column_letter(i + 1) for i, k in enumerate(KEYS)}  # thứ tự cột sheet TONG_HOP (32 cột)
 ws = openpyxl.load_workbook(bieu, data_only=True)['TONG_HOP']
 R = {}
 for r in range(8, ws.max_row + 1):
@@ -46,7 +50,7 @@ def can_cu(x, chu):
         elif chu.startswith('Ban'): t = 'Đất rừng phòng hộ Ban QLR&BTTN tỉnh đang quản lý (QĐ 3467/QĐ-UBND ngày 28/12/2009 xác lập rừng phòng hộ hồ Núi Cốc) – giao Ban quản lý (điểm đ khoản 2 Điều 181 LĐĐ 2024)'
         else: t = 'Đất RPH – hộ chỉ nhận khoán chăm sóc, bảo vệ rừng theo năm; giao Ban QLR&BTTN tỉnh quản lý, Ban tiếp tục khoán BVR cho hộ'
     elif m == 'TTCN':
-        t = 'Đất trụ sở, công trình Trung tâm Cai nghiện ĐCN tỉnh (giao đất tại QĐ 2200/QĐ-UB ngày 04/9/1997, QĐ 1855/QĐ-UBND ngày 13/9/2007) – giữ đất TSC, không chuyển đất an ninh; giao Trung tâm quản lý, sử dụng'
+        t = 'Khuôn viên có cơ sở, công trình Trung tâm Cai nghiện ĐCN tỉnh (giao đất tại QĐ 2200/QĐ-UB ngày 04/9/1997, QĐ 1855/QĐ-UBND ngày 13/9/2007) – ' + ('giữ đất TSC' if l == 'TSC' else 'đất rừng phòng hộ') + ', không chuyển đất an ninh; giao Trung tâm quản lý, sử dụng'
     elif m == 'DG':
         t = 'Thuộc khoảng 73 ha đã thu hồi, GPMB tạo quỹ đất sạch – giao Trung tâm PTQĐ tỉnh quản lý, đấu giá QSDĐ thực hiện dự án KĐT hỗn hợp, DV du lịch Hồ Núi Cốc'
     else:
@@ -70,7 +74,7 @@ for ma, x in R.items():
     qtxt = '; '.join(t for t in [f'QH KĐT hỗn hợp, TMDV, du lịch Hồ Núi Cốc {f1(kdt)} m²' if kdt else '', f'QH sân gôn {f1(golf)} m²' if golf else ''] if t)
     p.update({
         'lop': 'dc', 'tbd': int(x['to2']), 'thua_bd': int(x['thua2']), 'thua': int(x['thua2']), 'dt_bd': x['dt'], 'loai_bd': x['mld'],
-        'ten': x['ten'], 'ten_bd': TEN_BD.get((int(x['to']), int(x['thua'])), ''), 'nguon_ten': x['nguon'], 'dia_chi': x['dc'],
+        'ten': x['ten'], 'ten_qc': x['ten_qc'], 'ten_bd': TEN_BD.get((int(x['to']), int(x['thua'])), ''), 'nguon_ten': x['nguon'], 'dia_chi': x['dc'],
         'loai': x['ld_ht'], 'chu_the': CHU[chu], 'dt': x['dt'], 'ma_pa': x['ma_pa'],
         'pa': pa, 'pa_chinh': max(pa, key=pa.get) if pa else '',
         'doi_tuong': (x['dg'] or '').strip(), 'can_cu': can_cu(x, chu),

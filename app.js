@@ -34,8 +34,8 @@ const PA = {
            full: 'Diện tích khoảng 73 ha đã thu hồi, GPMB tạo quỹ đất sạch — giao Trung tâm Phát triển quỹ đất tỉnh quản lý, đấu giá QSDĐ thực hiện dự án KĐT hỗn hợp, DV du lịch Hồ Núi Cốc; giao đất cho nhà đầu tư trúng đấu giá', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
   bqlr:  { muc: '3.3', ab: 'BQLR', short: 'Giao Ban QLR&BTTN tỉnh', label: 'Giao Ban QLR&BTTN tỉnh (RPH, gắn giao rừng)', fill: '#43A047', stroke: '#1B5E20',
            full: 'Giao Ban QLR&BTTN tỉnh quản lý đất rừng phòng hộ (gồm đất Ban đang quản lý, đất RPH hộ nhận khoán bảo vệ rừng và rừng trong khuôn viên Trung tâm Cai nghiện), gắn giao rừng; Ban tiếp tục khoán bảo vệ rừng cho hộ', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024; Luật Lâm nghiệp 2017' },
-  ca:    { muc: '3.3', ab: 'TTCN', short: 'Giao Trung tâm Cai nghiện (TSC)', label: 'Giao Trung tâm Cai nghiện ĐCN tỉnh quản lý, sử dụng (đất TSC)', fill: '#7986CB', stroke: '#1A237E',
-           full: 'Phần trụ sở, công trình Trung tâm Cai nghiện ĐCN tỉnh — giữ đất xây dựng trụ sở cơ quan (TSC), không chuyển sang đất an ninh; Trung tâm đã được giao đất tại QĐ 2200/QĐ-UB ngày 04/9/1997, QĐ 1855/QĐ-UBND ngày 13/9/2007', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
+  ca:    { muc: '3.3', ab: 'TTCN', short: 'Giao Trung tâm Cai nghiện', label: 'Giao Trung tâm Cai nghiện ĐCN tỉnh quản lý, sử dụng (TSC, RPH)', fill: '#7986CB', stroke: '#1A237E',
+           full: 'Khuôn viên có cơ sở, công trình Trung tâm Cai nghiện ĐCN tỉnh (4 thửa) — thửa 13 tờ 16 giữ đất TSC, 3 thửa còn lại đất RPH; không chuyển sang đất an ninh; Trung tâm đã được giao đất tại QĐ 2200/QĐ-UB ngày 04/9/1997, QĐ 1855/QĐ-UBND ngày 13/9/2007', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
   cs:    { muc: '3.3', ab: 'CS', short: 'Giao/cho thuê cơ sở', label: 'Giao/cho thuê phần cơ sở theo hiện trạng', fill: '#A1887F', stroke: '#3E2723',
            full: 'Giao, cho thuê phần cơ sở theo hiện trạng cho tổ chức đang sử dụng', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
   xa:    { muc: '4', ab: 'UBX',   short: 'Giao UBND xã quản lý', label: 'Giao UBND xã Đại Phúc quản lý', fill: '#B0BEC5', stroke: '#37474F',
@@ -138,7 +138,7 @@ const HTSD = {
   ho:        { label: 'Hộ gia đình, cá nhân sử dụng ổn định, không có HĐ giao khoán', fill: '#FFB74D', stroke: '#E65100' },
   ho_khoan:  { label: 'Hộ gia đình, cá nhân nhận khoán bảo vệ rừng phòng hộ', fill: '#FFE082', stroke: '#FF8F00' },
   ho_ck:     { label: 'Hộ gia đình, cá nhân sử dụng – chưa quy chủ đầy đủ', fill: '#FFCCBC', stroke: '#BF360C' },
-  ca:        { label: 'Trung tâm Cai nghiện ĐCN – trụ sở, công trình (TSC)', fill: '#7986CB', stroke: '#1A237E' },
+  ca:        { label: 'Trung tâm Cai nghiện ĐCN – khuôn viên có cơ sở, công trình', fill: '#7986CB', stroke: '#1A237E' },
   ca_khoan:  { label: 'Rừng phòng hộ BĐĐC đứng tên Trung tâm Cai nghiện – Ban QLR quản lý', fill: '#C5CAE9', stroke: '#3949AB' },
   dg:        { label: 'Đã thu hồi 73 ha – Trung tâm PTQĐ quản lý, đấu giá', fill: '#CE93D8', stroke: '#6A1B9A' },
 };
@@ -231,7 +231,7 @@ function loadEdits() {
 }
 function saveEdits() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.edits)); }
 
-const DATA_VER = '20261204b';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
+const DATA_VER = '20261204c';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
 async function fetchJson(name) {
   for (const u of ['data/' + name, name]) {
     try { const r = await fetch(u + '?v=' + DATA_VER, { cache: 'no-cache' }); if (r.ok) return await r.json(); } catch (e) { /* thử tiếp */ }
@@ -675,7 +675,7 @@ function renderThuaDetail(f) {
         <div><span class="lb">Nguyên nhân:</span> ${esc(g.nn)}</div><div><span class="lb">Hướng xử lý:</span> ${esc(g.hx)}</div></div>
       <div class="cmp-sub">Hiện trạng sử dụng</div>
       ${li('Hình thức sử dụng', `<span class="swatch" style="background:${HTSD[htsdOf(p)].fill};border:0.5px solid ${HTSD[htsdOf(p)].stroke}"></span>${esc(HTSD[htsdOf(p)].label)}`, true)}
-      ${li('Người, đơn vị đang SD', `${esc(p.ten || p.ten_bd || '—')}<br><small>${esc(p.chu_the || '')}${p.dt_sd ? ' (' + esc(p.dt_sd) + ')' : ''}</small>`, true)}
+      ${li('Người, đơn vị đang SD', `${esc(p.ten_qc || p.ten || '—')}${p.ten_qc && p.ten && p.ten !== p.ten_qc ? '<br><small>Theo BĐĐC: ' + esc(p.ten) + '</small>' : ''}<br><small>${esc(p.chu_the || '')}${p.dt_sd ? ' (' + esc(p.dt_sd) + ')' : ''}</small>`, true)}
       ${li('Loại đất thực tế', `<span class="swatch" style="background:${lc.fill};border:0.5px solid ${lc.stroke}"></span><strong>${esc(p.loai)}</strong> ${LD_NAMES[p.loai] ? '– ' + LD_NAMES[p.loai] : (LOAI[p.loai] || {}).label || ''}`)}
       ${li('Thực tế', esc(p.ht_rung || ''))}
       ${li('Tình trạng quản lý, sử dụng', `<span class="swatch" style="background:${qs.fill};border:0.5px solid ${qs.stroke}"></span>${esc(p.tt_qlsd || qs.label)}`, true)}
