@@ -42,8 +42,8 @@ def can_cu(x, chu):
         if l == 'ONT': t += '; phần đất ở xét theo hạn mức, thực hiện nghĩa vụ tài chính theo NĐ 103/2024'
         if (x['nguon'] or '').startswith('Chưa quy chủ'): t += '; thửa chưa quy chủ đầy đủ – UBND xã xác minh, công khai người sử dụng trước khi cấp GCN'
     elif m == 'BQLR':
-        if chu.startswith('Ban'): t = 'Đất rừng phòng hộ Ban QLR&BTTN tỉnh đang quản lý (QĐ 3467/QĐ-UBND ngày 28/12/2009 xác lập rừng phòng hộ hồ Núi Cốc) – giao Ban quản lý (điểm đ khoản 2 Điều 181 LĐĐ 2024)'
-        elif chu.startswith('Trung tâm Cai'): t = 'Rừng phòng hộ trong khuôn viên Trung tâm Cai nghiện – giữ đất RPH, giao Ban QLR&BTTN tỉnh quản lý gắn với rừng'
+        if (x['ten'] or '').startswith('Trung tâm Cai'): t = '14 thửa BĐĐC đứng tên Trung tâm Cai nghiện nhưng hiện trạng là rừng phòng hộ, có HĐ khoán BVR theo năm của Ban – tổng hợp vào diện tích Ban QLR&BTTN tỉnh quản lý, giữ đất RPH'
+        elif chu.startswith('Ban'): t = 'Đất rừng phòng hộ Ban QLR&BTTN tỉnh đang quản lý (QĐ 3467/QĐ-UBND ngày 28/12/2009 xác lập rừng phòng hộ hồ Núi Cốc) – giao Ban quản lý (điểm đ khoản 2 Điều 181 LĐĐ 2024)'
         else: t = 'Đất RPH – hộ chỉ nhận khoán chăm sóc, bảo vệ rừng theo năm; giao Ban QLR&BTTN tỉnh quản lý, Ban tiếp tục khoán BVR cho hộ'
     elif m == 'TTCN':
         t = 'Đất trụ sở, công trình Trung tâm Cai nghiện ĐCN tỉnh (giao đất tại QĐ 2200/QĐ-UB ngày 04/9/1997, QĐ 1855/QĐ-UBND ngày 13/9/2007) – giữ đất TSC, không chuyển đất an ninh; giao Trung tâm quản lý, sử dụng'

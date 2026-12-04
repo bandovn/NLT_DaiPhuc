@@ -139,13 +139,13 @@ const HTSD = {
   ho_khoan:  { label: 'Hộ gia đình, cá nhân nhận khoán bảo vệ rừng phòng hộ', fill: '#FFE082', stroke: '#FF8F00' },
   ho_ck:     { label: 'Hộ gia đình, cá nhân sử dụng – chưa quy chủ đầy đủ', fill: '#FFCCBC', stroke: '#BF360C' },
   ca:        { label: 'Trung tâm Cai nghiện ĐCN – trụ sở, công trình (TSC)', fill: '#7986CB', stroke: '#1A237E' },
-  ca_khoan:  { label: 'Rừng phòng hộ trong khuôn viên Trung tâm Cai nghiện', fill: '#C5CAE9', stroke: '#3949AB' },
+  ca_khoan:  { label: 'Rừng phòng hộ BĐĐC đứng tên Trung tâm Cai nghiện – Ban QLR quản lý', fill: '#C5CAE9', stroke: '#3949AB' },
   dg:        { label: 'Đã thu hồi 73 ha – Trung tâm PTQĐ quản lý, đấu giá', fill: '#CE93D8', stroke: '#6A1B9A' },
 };
 function htsdOf(p) {
   const c = p.chu_the || '';
-  if (c.startsWith('Ban')) return 'ban_khoan';
-  if (c.startsWith('Trung tâm Cai')) return p.loai === 'TSC' ? 'ca' : 'ca_khoan';
+  if (c.startsWith('Ban')) return (p.ten || '').startsWith('Trung tâm Cai') ? 'ca_khoan' : 'ban_khoan';
+  if (c.startsWith('Trung tâm Cai')) return 'ca';
   if (c.startsWith('Trung tâm PTQĐ')) return 'dg';
   if (/^Chưa quy chủ/.test(p.nguon_ten || '')) return 'ho_ck';
   return p.loai === 'RPH' ? 'ho_khoan' : 'ho';
@@ -231,7 +231,7 @@ function loadEdits() {
 }
 function saveEdits() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.edits)); }
 
-const DATA_VER = '20261204a';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
+const DATA_VER = '20261204b';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
 async function fetchJson(name) {
   for (const u of ['data/' + name, name]) {
     try { const r = await fetch(u + '?v=' + DATA_VER, { cache: 'no-cache' }); if (r.ok) return await r.json(); } catch (e) { /* thử tiếp */ }
