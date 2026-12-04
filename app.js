@@ -3,10 +3,10 @@
  * Cơ quan tổ chức lập: Phòng Xây dựng, Nông nghiệp và Môi trường xã Đại Phúc
  * Đơn vị xây dựng: Công ty CP Công nghệ Tài nguyên - Môi trường Hà Nội
  * Dữ liệu:
- *   data/diachinh.geojson   — 472 thửa có trên BĐĐC
- *   data/thua_bosung.geojson — 8 thửa không có trên BĐĐC
+ *   data/diachinh.geojson   — 480 thửa (toàn bộ đã có tờ/thửa/DT trên BĐĐC rà soát 04/12/2026)
+ *   data/thua_bosung.geojson — (rỗng; giữ để tương thích)
  * Ranh thửa theo bản đồ phục vụ QĐ thu hồi 02/12/2026 (tools/apply_qd_map.py);
- * thuộc tính theo bộ biểu phương án 02/12/2026 (tools/update_data.py)
+ * thuộc tính theo BĐĐC rà soát toàn diện và bộ biểu phương án hoàn thiện 04/12/2026 (tools/update_261204.py)
  * Hai chế độ xem: Hiện trạng / Phương án. Ý kiến công khai lưu localStorage
  * ============================================================================= */
 
@@ -19,7 +19,7 @@ const OFFSET = { dLat: 0, dLon: 0 };
 const VN2000_TN = '+proj=tmerc +lat_0=0 +lon_0=106.5 +k=0.9999 +x_0=500000 +y_0=0 +ellps=WGS84 ' +
   '+towgs84=-191.90441429,-39.30318279,-111.45032835,-0.00928836,0.01975479,-0.00427372,0.252906278 +units=m +no_defs';
 
-/* Các hướng xử lý của phương án — theo mẫu biểu điều chỉnh (bộ biểu 02/12/2026).
+/* Các hướng xử lý của phương án — theo mẫu biểu điều chỉnh (bộ biểu hoàn thiện 04/12/2026).
  * Một thửa có thể tách thành nhiều hướng; thửa được tô màu theo hướng có diện tích lớn nhất. */
 const PA = {
   cn:    { muc: '1', ab: 'CN',   short: 'Công nhận QSDĐ', label: 'Công nhận quyền sử dụng đất', fill: '#FFB74D', stroke: '#E65100',
@@ -28,14 +28,14 @@ const PA = {
            full: 'Hộ gia đình, cá nhân đã sử dụng đất từ trước, không có hợp đồng giao khoán với Lâm trường, Công ty, đến nay vẫn trực tiếp quản lý, sử dụng ổn định — xem xét cấp GCN cho người đang sử dụng đất', cc: 'Khoản 4 Điều 26 NĐ 101/2024/NĐ-CP (sửa đổi, bổ sung bởi NĐ 226/2025/NĐ-CP); Điều 138 LĐĐ 2024' },
   dbdt:  { muc: '3.1', ab: 'ĐB', short: 'Giao đất ĐBDTTS, người có công', label: 'Giao đất cho đồng bào DTTS, người có công, hộ nghèo', fill: '#F06292', stroke: '#880E4F',
            full: 'Giao đất, cho thuê đất cho đồng bào dân tộc thiểu số, người có công, hộ nghèo', cc: 'Khoản 2 Điều 181 LĐĐ 2024' },
-  ho:    { muc: '3.3', ab: 'HỒ', short: 'Lòng hồ cos ≤ 48 – Cty KTTL', label: 'Lòng hồ cos ≤ 48 giao Cty TNHH MTV KTTL Thái Nguyên', fill: '#4FC3F7', stroke: '#01579B',
-           full: 'Phần diện tích nằm dưới cos 48 lòng hồ Núi Cốc giao Công ty TNHH MTV Khai thác thủy lợi Thái Nguyên quản lý', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
-  kdt:   { muc: '3.3', ab: 'KĐT', short: 'Dự án KĐT, DV du lịch Hồ Núi Cốc', label: 'Dự án KĐT hỗn hợp, DV du lịch Hồ Núi Cốc', fill: '#BA68C8', stroke: '#4A148C',
-           full: 'Nằm trong dự án khu đô thị hỗn hợp, dịch vụ du lịch Hồ Núi Cốc — giữ nguyên, chờ thu hồi theo dự án', cc: 'Quy hoạch chung đã duyệt' },
+  ho:    { muc: '3.3', ab: 'HỒ', short: 'Dưới cos 48,25 – Cty KTTL', label: 'Dưới cao trình 48,25 (lòng hồ Núi Cốc) giao Cty TNHH MTV KTTL Thái Nguyên', fill: '#4FC3F7', stroke: '#01579B',
+           full: 'Phần diện tích dưới cao trình 48,25 lòng hồ Núi Cốc (bóc tách theo từng thửa) giao Công ty TNHH MTV Khai thác thủy lợi Thái Nguyên quản lý (QĐ 2263/QĐ-UBND ngày 14/7/2026)', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
+  kdt:   { muc: '3.3', ab: 'ĐG', short: 'Giao TT PTQĐ đấu giá (73 ha đã thu hồi)', label: 'Giao Trung tâm PTQĐ tỉnh quản lý, đấu giá (73 ha đã thu hồi)', fill: '#BA68C8', stroke: '#4A148C',
+           full: 'Diện tích khoảng 73 ha đã thu hồi, GPMB tạo quỹ đất sạch — giao Trung tâm Phát triển quỹ đất tỉnh quản lý, đấu giá QSDĐ thực hiện dự án KĐT hỗn hợp, DV du lịch Hồ Núi Cốc; giao đất cho nhà đầu tư trúng đấu giá', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
   bqlr:  { muc: '3.3', ab: 'BQLR', short: 'Giao Ban QLR&BTTN tỉnh', label: 'Giao Ban QLR&BTTN tỉnh (RPH, gắn giao rừng)', fill: '#43A047', stroke: '#1B5E20',
-           full: 'Giao Ban QLR&BTTN tỉnh quản lý rừng phòng hộ, gắn giao rừng; Ban tiếp tục khoán bảo vệ rừng cho hộ', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024; Luật Lâm nghiệp 2017' },
-  ca:    { muc: '3.3', ab: 'CA', short: 'Giao Công an', label: 'Giao Công an xã Đại Phúc quản lý', fill: '#7986CB', stroke: '#1A237E',
-           full: 'Đất Trung tâm Cai nghiện ĐCN tỉnh (nay Công an tỉnh quản lý) và phần đất giao Công an quản lý — chuyển đất an ninh', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
+           full: 'Giao Ban QLR&BTTN tỉnh quản lý đất rừng phòng hộ (gồm đất Ban đang quản lý, đất RPH hộ nhận khoán bảo vệ rừng và rừng trong khuôn viên Trung tâm Cai nghiện), gắn giao rừng; Ban tiếp tục khoán bảo vệ rừng cho hộ', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024; Luật Lâm nghiệp 2017' },
+  ca:    { muc: '3.3', ab: 'TTCN', short: 'Giao Trung tâm Cai nghiện (TSC)', label: 'Giao Trung tâm Cai nghiện ĐCN tỉnh quản lý, sử dụng (đất TSC)', fill: '#7986CB', stroke: '#1A237E',
+           full: 'Phần trụ sở, công trình Trung tâm Cai nghiện ĐCN tỉnh — giữ đất xây dựng trụ sở cơ quan (TSC), không chuyển sang đất an ninh; Trung tâm đã được giao đất tại QĐ 2200/QĐ-UB ngày 04/9/1997, QĐ 1855/QĐ-UBND ngày 13/9/2007', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
   cs:    { muc: '3.3', ab: 'CS', short: 'Giao/cho thuê cơ sở', label: 'Giao/cho thuê phần cơ sở theo hiện trạng', fill: '#A1887F', stroke: '#3E2723',
            full: 'Giao, cho thuê phần cơ sở theo hiện trạng cho tổ chức đang sử dụng', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
   xa:    { muc: '4', ab: 'UBX',   short: 'Giao UBND xã quản lý', label: 'Giao UBND xã Đại Phúc quản lý', fill: '#B0BEC5', stroke: '#37474F',
@@ -93,7 +93,7 @@ const maDat = c => c ? (MA_DAT[c] || { label: c, fill: '#E0E0E0', stroke: '#6161
 
 /* Chế độ xem: Hiện trạng / Phương án, mỗi chế độ có các kiểu tô màu */
 const MODES = {
-  ht: { qd: 'Theo QĐ thu hồi', cl: 'Chênh lệch QĐ – BĐĐC', bd: 'Theo BĐĐC', hinhthuc: 'Hình thức sử dụng', chu: 'Chủ thể', loai: 'Loại đất thực tế', qlsd: 'Tình trạng QLSD' },
+  ht: { qd: 'Theo QĐ thu hồi', cl: 'Chênh lệch QĐ – BĐĐC', bd: 'Theo BĐĐC', hinhthuc: 'Hình thức sử dụng', chu: 'Chủ thể', loai: 'Loại đất thực tế', qh: 'Quy hoạch', qlsd: 'Tình trạng QLSD' },
   pa: { pa: 'Hướng xử lý', dc: 'Điều chỉnh của xã' },
 };
 /* Đối chiếu diện tích theo QĐ thu hồi với BĐĐC — phân loại, nguyên nhân, hướng xử lý (đề xuất) */
@@ -123,10 +123,10 @@ function clGiaiThich(p) {
     N: 'Thửa có trong phụ lục QĐ thu hồi nhưng chưa có trên BĐĐC; vị trí, diện tích lấy theo bản đồ của Công ty Lâm nghiệp.',
   }[c];
   const hx = {
-    K: 'Lập phương án theo diện tích QĐ; cấp GCN theo số liệu BĐĐC.',
-    T: 'Lập phương án theo diện tích QĐ; khi cấp GCN sử dụng số liệu BĐĐC đã nghiệm thu.',
-    'V+': 'Lập phương án theo diện tích QĐ; khi lập hồ sơ giao đất, cấp GCN trích đo xác định phần thửa thuộc diện tích bàn giao. Trường hợp xác định do sai số số liệu lập QĐ: UBND xã đề nghị điều chỉnh phụ lục QĐ thu hồi theo BĐĐC.',
-    'V-': 'Lập phương án theo diện tích QĐ; đối chiếu ranh BĐĐC với bản đồ Lâm trường, xác định phần chênh lệch thuộc thửa liền kề; UBND xã đề nghị điều chỉnh phụ lục QĐ thu hồi theo số liệu BĐĐC đã nghiệm thu.',
+    K: 'Lập phương án theo diện tích BĐĐC rà soát; cấp GCN theo số liệu BĐĐC.',
+    T: 'Lập phương án theo diện tích BĐĐC rà soát; khi cấp GCN sử dụng số liệu BĐĐC đã nghiệm thu.',
+    'V+': 'Lập phương án theo diện tích BĐĐC rà soát 04/12/2026 (bóc tách cos 48,25, quy hoạch trên cùng nền bản đồ); khi lập hồ sơ giao đất, cấp GCN trích đo xác định phần thửa thuộc diện tích bàn giao. Trường hợp xác định do sai số số liệu lập QĐ: UBND xã đề nghị điều chỉnh phụ lục QĐ thu hồi theo BĐĐC.',
+    'V-': 'Lập phương án theo diện tích BĐĐC rà soát 04/12/2026 (bóc tách cos 48,25, quy hoạch trên cùng nền bản đồ); đối chiếu ranh BĐĐC với bản đồ Lâm trường, xác định phần chênh lệch thuộc thửa liền kề; UBND xã đề nghị điều chỉnh phụ lục QĐ thu hồi theo số liệu BĐĐC đã nghiệm thu.',
     N: 'Trích đo địa chính bổ sung, chỉnh lý BĐĐC sau công khai lấy ý kiến; cập nhật diện tích, ranh giới vào phương án.',
   }[c];
   return { c, nn: nn + (khacLoai ? ' Loại đất trên BĐĐC khác phụ lục QĐ (mã cũ quy đổi hoặc biến động sử dụng).' : ''), hx };
@@ -134,22 +134,32 @@ function clGiaiThich(p) {
 
 /* Hình thức quản lý, sử dụng đất hiện nay */
 const HTSD = {
-  ban_khoan: { label: 'Ban QLR&BTTN quản lý, khoán bảo vệ rừng cho hộ', fill: '#43A047', stroke: '#1B5E20' },
-  ban_ho:    { label: 'Ban QLR&BTTN đứng tên trên BĐĐC, thực tế hộ sử dụng', fill: '#A5D6A7', stroke: '#2E7D32' },
+  ban_khoan: { label: 'Ban QLR&BTTN quản lý rừng phòng hộ, khoán bảo vệ rừng cho hộ', fill: '#43A047', stroke: '#1B5E20' },
   ho:        { label: 'Hộ gia đình, cá nhân sử dụng ổn định, không có HĐ giao khoán', fill: '#FFB74D', stroke: '#E65100' },
-  ho_khoan:  { label: 'Hộ gia đình, cá nhân sử dụng, nhận khoán bảo vệ rừng', fill: '#FFE082', stroke: '#FF8F00' },
-  ho_ck:     { label: 'Hộ sử dụng từ trước, chưa kê khai trên BĐĐC', fill: '#FFCCBC', stroke: '#BF360C' },
-  ca:        { label: 'Công an tỉnh quản lý cơ sở (Trung tâm Cai nghiện)', fill: '#7986CB', stroke: '#1A237E' },
-  ca_khoan:  { label: 'Rừng trong khuôn viên Trung tâm, khoán bảo vệ rừng', fill: '#C5CAE9', stroke: '#3949AB' },
-  cxd:       { label: 'Chưa xác định người sử dụng', fill: '#E0E0E0', stroke: '#616161' },
+  ho_khoan:  { label: 'Hộ gia đình, cá nhân nhận khoán bảo vệ rừng phòng hộ', fill: '#FFE082', stroke: '#FF8F00' },
+  ho_ck:     { label: 'Hộ gia đình, cá nhân sử dụng – chưa quy chủ đầy đủ', fill: '#FFCCBC', stroke: '#BF360C' },
+  ca:        { label: 'Trung tâm Cai nghiện ĐCN – trụ sở, công trình (TSC)', fill: '#7986CB', stroke: '#1A237E' },
+  ca_khoan:  { label: 'Rừng phòng hộ trong khuôn viên Trung tâm Cai nghiện', fill: '#C5CAE9', stroke: '#3949AB' },
+  dg:        { label: 'Đã thu hồi 73 ha – Trung tâm PTQĐ quản lý, đấu giá', fill: '#CE93D8', stroke: '#6A1B9A' },
 };
 function htsdOf(p) {
-  const k = coKhoan(p), c = p.chu_the || '';
-  if (c.startsWith('Ban')) return k ? 'ban_khoan' : 'ban_ho';
-  if (c.startsWith('Hộ')) return k ? 'ho_khoan' : 'ho';
-  if (c.startsWith('Công an')) return k ? 'ca_khoan' : 'ca';
-  return p.pa_chinh === 'gcn' ? 'ho_ck' : 'cxd';
+  const c = p.chu_the || '';
+  if (c.startsWith('Ban')) return 'ban_khoan';
+  if (c.startsWith('Trung tâm Cai')) return p.loai === 'TSC' ? 'ca' : 'ca_khoan';
+  if (c.startsWith('Trung tâm PTQĐ')) return 'dg';
+  if (/^Chưa quy chủ/.test(p.nguon_ten || '')) return 'ho_ck';
+  return p.loai === 'RPH' ? 'ho_khoan' : 'ho';
 }
+
+/* Quy hoạch: QH KĐT hỗn hợp, TMDV, du lịch Hồ Núi Cốc (QHC Phổ Yên, QHC TP Thái Nguyên) và QH sân gôn (điều chỉnh QH tỉnh) */
+const QHM = {
+  kdt:   { label: 'Trong QH KĐT hỗn hợp, TMDV, du lịch Hồ Núi Cốc', fill: '#CE93D8', stroke: '#6A1B9A' },
+  golf:  { label: 'Trong QH sân gôn (điều chỉnh QH tỉnh)', fill: '#AED581', stroke: '#33691E' },
+  kg:    { label: 'Một phần QH KĐT, một phần QH sân gôn', fill: '#FFD54F', stroke: '#E65100' },
+  ho:    { label: 'Chỉ có phần dưới cos 48,25 (lòng hồ)', fill: '#4FC3F7', stroke: '#01579B' },
+  ngoai: { label: 'Ngoài các khu quy hoạch', fill: '#EEEEEE', stroke: '#757575' },
+};
+const qhOf = p => p.dt_kdt > 0 && p.dt_golf > 0 ? 'kg' : p.dt_kdt > 0 ? 'kdt' : p.dt_golf > 0 ? 'golf' : p.dt_cos > 0 ? 'ho' : 'ngoai';
 
 const LOAI_OTHER = { label: 'Loại khác', fill: '#E0E0E0', stroke: '#616161' };
 const LD_NAMES = {
@@ -163,8 +173,8 @@ const LD_NAMES = {
 const CHU = {
   'Hộ gia đình, cá nhân': { fill: '#FFCC80', stroke: '#E65100' },
   'Ban QLR&BTTN tỉnh': { fill: '#80CBC4', stroke: '#00695C' },
-  'Công an tỉnh (tiếp nhận Trung tâm Cai nghiện ĐCN)': { fill: '#9FA8DA', stroke: '#1A237E' },
-  'Chưa xác định người SD': { fill: '#E0E0E0', stroke: '#616161' },
+  'Trung tâm Cai nghiện ĐCN tỉnh': { fill: '#9FA8DA', stroke: '#1A237E' },
+  'Trung tâm PTQĐ tỉnh (73 ha đã thu hồi)': { fill: '#CE93D8', stroke: '#6A1B9A' },
 };
 const XA_ORDER = ['Phúc Tân', 'Phúc Trìu'];
 const VIEWS = ['view-map', 'view-table', 'view-dashboard', 'view-report', 'view-help', 'view-slides'];
@@ -221,7 +231,7 @@ function loadEdits() {
 }
 function saveEdits() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.edits)); }
 
-const DATA_VER = '20261203c';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
+const DATA_VER = '20261204a';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
 async function fetchJson(name) {
   for (const u of ['data/' + name, name]) {
     try { const r = await fetch(u + '?v=' + DATA_VER, { cache: 'no-cache' }); if (r.ok) return await r.json(); } catch (e) { /* thử tiếp */ }
@@ -468,6 +478,7 @@ function colorOf(p) {
     case 'qd': return maDat(p.loai_qd);
     case 'bd': return maDat(p.lop === 'ln' ? null : p.loai_bd);
     case 'chu': return CHU[p.chu_the] || LOAI_OTHER;
+    case 'qh': return QHM[qhOf(p)];
     case 'qlsd': return QLSD[p.qlsd ? 1 : 0];
     case 'khoan': return coKhoan(p) ? KHOAN.co : KHOAN.khong;
     case 'dc': return p.dc_xa ? DIEU_CHINH.co : DIEU_CHINH.khong;
@@ -562,10 +573,10 @@ function renderStats() {
     rows = Object.keys(PA).filter(k => agg[k]).map(k => [PA[k], `${PA[k].muc}. ${PA[k].short}`, cnt[k], agg[k]]);
   } else {
     const m = state.colorMode;
-    const key = { qd: p => p.loai_qd || '', bd: p => p.lop === 'ln' ? '' : (p.loai_bd || ''), cl: clOf, hinhthuc: htsdOf, chu: p => p.chu_the || '', qlsd: p => p.qlsd ? 1 : 0 }[m] || (p => p.loai);
-    const col = { qd: maDat, bd: maDat, cl: k => CL[k], hinhthuc: k => HTSD[k], chu: k => CHU[k] || LOAI_OTHER, qlsd: k => QLSD[k] }[m] || (k => LOAI[k] || LOAI_OTHER);
-    const named = m === 'cl' || m === 'hinhthuc' || m === 'chu' || m === 'qlsd';
-    title = { qd: 'Diện tích theo loại đất ghi trong QĐ thu hồi', bd: 'Diện tích (theo QĐ) của thửa, theo loại đất trên BĐĐC', cl: 'Đối chiếu diện tích QĐ – BĐĐC (diện tích theo QĐ)', hinhthuc: 'Diện tích theo hình thức quản lý, sử dụng', chu: 'Diện tích theo chủ thể đang sử dụng', qlsd: 'Diện tích theo tình trạng QLSD của Công ty' }[m] || 'Diện tích theo loại đất thực tế';
+    const key = { qd: p => p.loai_qd || '', bd: p => p.lop === 'ln' ? '' : (p.loai_bd || ''), cl: clOf, hinhthuc: htsdOf, chu: p => p.chu_the || '', qh: qhOf, qlsd: p => p.qlsd ? 1 : 0 }[m] || (p => p.loai);
+    const col = { qd: maDat, bd: maDat, cl: k => CL[k], hinhthuc: k => HTSD[k], chu: k => CHU[k] || LOAI_OTHER, qh: k => QHM[k], qlsd: k => QLSD[k] }[m] || (k => LOAI[k] || LOAI_OTHER);
+    const named = m === 'cl' || m === 'hinhthuc' || m === 'chu' || m === 'qh' || m === 'qlsd';
+    title = { qd: 'Diện tích theo loại đất ghi trong QĐ thu hồi', bd: 'Diện tích (theo QĐ) của thửa, theo loại đất trên BĐĐC', cl: 'Đối chiếu diện tích QĐ – BĐĐC (diện tích theo QĐ)', hinhthuc: 'Diện tích theo hình thức quản lý, sử dụng', chu: 'Diện tích theo chủ thể đang sử dụng', qh: 'Diện tích các thửa theo quy hoạch', qlsd: 'Diện tích theo tình trạng QLSD của Công ty' }[m] || 'Diện tích theo loại đất thực tế';
     const g = {};
     fs.forEach(p => { const k = key(p); (g[k] = g[k] || [0, 0]); g[k][0]++; g[k][1] += +p.dt || 0; });
     rows = Object.entries(g).sort((a, b) => b[1][1] - a[1][1]).map(([k, [n, a]]) => [col(k), named ? (col(k).label || k) : (k ? `${k} – ${col(k).label}` : col(k).label), n, a]);
@@ -590,6 +601,7 @@ function renderLegend() {
     case 'cl': title = 'Chênh lệch diện tích QĐ thu hồi – BĐĐC'; items = Object.entries(CL).filter(([k]) => k !== 'N').map(([k, v]) => [`${v.label} (${state.features.filter(f => clOf(f.properties) === k).length})`, v]); break;
     case 'hinhthuc': title = 'Hình thức quản lý, sử dụng đất hiện nay'; items = Object.entries(HTSD).filter(([k]) => has((p, x) => htsdOf(p) === x)(k)).map(([, v]) => [v.label, v]); break;
     case 'chu': title = 'Hiện trạng — chủ thể quản lý, sử dụng'; items = Object.entries(CHU).map(([k, v]) => [k, v]); break;
+    case 'qh': title = 'Quy hoạch — KĐT Hồ Núi Cốc, sân gôn'; items = Object.entries(QHM).filter(([k]) => has((p, x) => qhOf(p) === x)(k)).map(([, v]) => [v.label, v]); break;
     case 'qlsd': title = 'Hiện trạng — tình trạng quản lý, sử dụng'; items = Object.values(QLSD).map(v => [v.label, v]); break;
     case 'khoan': title = 'Hiện trạng — hợp đồng khoán'; items = Object.values(KHOAN).map(v => [v.label, v]); break;
     case 'dc': title = 'Phương án — điều chỉnh theo ý kiến xã'; items = Object.values(DIEU_CHINH).map(v => [v.label, v]); break;
@@ -658,7 +670,7 @@ function renderThuaDetail(f) {
       ${li('Loại đất', `<span class="swatch" style="background:${maDat(p.loai_bd).fill};border:0.5px solid ${maDat(p.loai_bd).stroke}"></span><strong>${esc(p.loai_bd || '—')}</strong>`)}
       ${li('Diện tích', `${fmt(p.dt_bd)} m²`)}
       ${li('Chênh lệch BĐĐC – QĐ', `<strong style="color:${c.stroke}">${d > 0 ? '+' : ''}${fmt(d)} m²</strong>${p.dt_qd ? ` <small>(${d > 0 ? '+' : ''}${(d / p.dt_qd * 100).toFixed(1).replace('.', ',')}%)</small>` : ''}`)}
-      ${li('Tên trên BĐĐC', esc(p.ten || '—'), true)}`}
+      ${li('Tên trên BĐĐC', esc(p.ten_bd ?? p.ten ?? '—') || '<em>(BĐĐC chưa ghi tên)</em>', true)}`}
       <div class="cl-box" style="border-left-color:${c.stroke}"><div><span class="swatch" style="background:${c.fill};border:0.5px solid ${c.stroke}"></span><strong>${c.label}</strong> <small>• ${esc(BD_NGUON[p.xa_cu] || '')}</small></div>
         <div><span class="lb">Nguyên nhân:</span> ${esc(g.nn)}</div><div><span class="lb">Hướng xử lý:</span> ${esc(g.hx)}</div></div>
       <div class="cmp-sub">Hiện trạng sử dụng</div>
@@ -696,9 +708,11 @@ function renderThuaDetail(f) {
   const paSec = sec('Chi tiết phương án', `
       ${ks.map(k => row(`${PA[k].muc}. ${PA[k].short} — ${fmt(p.pa[k])} m²`, `${esc(PA[k].full)}<br><small><em>Căn cứ: ${esc(PA[k].cc)}</em></small>`, true)).join('')}
       ${p.can_cu ? row('Căn cứ đề xuất', esc(p.can_cu), true) : ''}
-      ${row('DT lập phương án', m2(p.dt_qd))}
-      ${p.dt_qhc > 0 ? row('DT trong ranh QH chung', m2(+(+p.dt_qhc).toFixed(1))) : ''}
-      ${p.loai_qhc ? row('Loại quy hoạch', v(p.loai_qhc)) : ''}
+      ${row('DT lập phương án (BĐĐC rà soát)', m2(p.dt))}
+      ${p.dt_kdt > 0 ? row('Trong QH KĐT hỗn hợp, TMDV, du lịch Hồ Núi Cốc', m2(p.dt_kdt)) : ''}
+      ${p.dt_golf > 0 ? row('Trong QH sân gôn (QĐ 292/QĐ-UBND)', m2(p.dt_golf)) : ''}
+      ${p.dt_cos > 0 ? row('Dưới cao trình 48,25 (lòng hồ)', m2(p.dt_cos)) : ''}
+      ${p.dt_qhc > 0 ? row('Hướng xử lý phần trong QH', 'Giữ giao quản lý/sử dụng theo hiện trạng đến khi Nhà nước thu hồi thực hiện quy hoạch', true) : ''}
       ${p.ma_qh2030 ? row('Mã loại đất QH 2030', v(p.ma_qh2030)) : ''}
     `, state.view === 'pa');
   const htSec = sec('Chi tiết hiện trạng sử dụng', `
@@ -732,6 +746,7 @@ function renderThuaDetail(f) {
       ${row('Diện tích', m2(p.dt_bd))}
       ${row('Loại đất', v(p.loai_bd))}
       ${row('Tên chủ sử dụng', v(p.ten), true)}
+      ${row('Nguồn thông tin tên', v(p.nguon_ten), true)}
       ${row('Bản đồ đối chiếu', v(p.bd_doi_chieu), true)}
       ${row('Đối chiếu QĐ – BĐĐC', v(p.danh_gia), true)}
     `);
