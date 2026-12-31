@@ -25,14 +25,14 @@ const PA = {
   kdt:   { muc: '1', ab: 'ĐG', short: 'Giao TT PTQĐ đấu giá (73 ha đã thu hồi)', label: 'Giao Trung tâm PTQĐ tỉnh quản lý, đấu giá (73 ha đã thu hồi)', fill: '#BA68C8', stroke: '#4A148C',
            full: 'Diện tích khoảng 73 ha đã thu hồi, GPMB tạo quỹ đất sạch — giao Trung tâm Phát triển quỹ đất tỉnh quản lý, đấu giá QSDĐ thực hiện dự án KĐT hỗn hợp, DV du lịch Hồ Núi Cốc; giao đất cho nhà đầu tư trúng đấu giá', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
   bqlr:  { muc: '2', ab: 'BQLR', short: 'Giao Ban QLR&BTTN tỉnh', label: 'Giao Ban QLR&BTTN tỉnh quản lý', fill: '#43A047', stroke: '#1B5E20',
-           full: 'Giao Ban QLR&BTTN tỉnh quản lý (điểm đ khoản 2 Điều 181 LĐĐ 2024): đất rừng phòng hộ Ban đang quản lý (gồm rừng phòng hộ 14 thửa đứng tên Trung tâm Cai nghiện và 25 thửa hộ nhận khoán BVR) và 290 thửa hộ gia đình, cá nhân đang sử dụng tại khu vực Phúc Tân cũ thuộc phạm vi khu rừng phòng hộ, BVMT hồ Núi Cốc (QĐ 3467/QĐ-UBND) — hộ tiếp tục sử dụng, Ban ưu tiên khoán bảo vệ, phát triển rừng với chính hộ; không giao rừng đối với phần ngoài quy hoạch lâm nghiệp', cc: 'Điểm đ khoản 2 Điều 181; điểm d khoản 1 Điều 184 LĐĐ 2024; QĐ 3467/QĐ-UBND ngày 28/12/2009' },
+           full: 'Giao Ban QLR&BTTN tỉnh quản lý (điểm đ khoản 2 Điều 181 LĐĐ 2024): đất rừng phòng hộ Ban đang quản lý (gồm rừng phòng hộ 14 thửa đứng tên Trung tâm Cai nghiện và 25 thửa hộ nhận khoán BVR) và đất hộ gia đình, cá nhân đang sử dụng tại khu vực Phúc Tân cũ (tờ 92, 93, 99, 102) thuộc phạm vi khu rừng phòng hộ, BVMT hồ Núi Cốc (QĐ 3467/QĐ-UBND) — hộ tiếp tục sử dụng, Ban ưu tiên khoán bảo vệ, phát triển rừng với chính hộ; không giao rừng đối với phần ngoài quy hoạch lâm nghiệp', cc: 'Điểm đ khoản 2 Điều 181; điểm d khoản 1 Điều 184 LĐĐ 2024; QĐ 3467/QĐ-UBND ngày 28/12/2009' },
   ho:    { muc: '3', ab: 'HỒ', short: 'Dưới cos 48,25 – Cty KTTL', label: 'Dưới cao trình 48,25 (lòng hồ Núi Cốc) giao Cty TNHH MTV KTTL Thái Nguyên', fill: '#4FC3F7', stroke: '#01579B',
            full: 'Phần diện tích dưới cao trình 48,25 lòng hồ Núi Cốc (bóc tách theo từng thửa) giao Công ty TNHH MTV Khai thác thủy lợi Thái Nguyên quản lý (QĐ 2263/QĐ-UBND ngày 14/7/2026)', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
   ca:    { muc: '4', ab: 'TTCN', short: 'Giao Trung tâm Cai nghiện', label: 'Giao Trung tâm Cai nghiện ĐCN tỉnh quản lý, sử dụng (TSC, RPH)', fill: '#7986CB', stroke: '#1A237E',
            full: 'Khuôn viên có cơ sở, công trình Trung tâm Cai nghiện ĐCN tỉnh (4 thửa) — thửa 13 tờ 16 giữ đất TSC, 3 thửa còn lại đất RPH; không chuyển sang đất an ninh; Trung tâm đã được giao đất tại QĐ 2200/QĐ-UB ngày 04/9/1997, QĐ 1855/QĐ-UBND ngày 13/9/2007', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
   xa:    { muc: '5', ab: 'UBX',   short: 'Giao UBND xã quản lý', label: 'Giao UBND xã Đại Phúc quản lý', fill: '#B0BEC5', stroke: '#37474F',
            full: 'Giao UBND xã quản lý (không phát sinh diện tích trong phương án)', cc: 'Điểm e khoản 2 Điều 181 LĐĐ 2024' },
-  gcn:   { muc: '6', ab: 'GCN', short: 'Xem xét cấp GCN cho hộ đang sử dụng', label: 'Xem xét cấp GCN cho hộ gia đình, cá nhân đang sử dụng đất ổn định (khu vực Phúc Trìu cũ)', fill: '#FF8A65', stroke: '#BF360C',
+  gcn:   { muc: '6', ab: 'GCN', short: 'Xem xét cấp GCN cho hộ đang sử dụng', label: 'Xem xét cấp GCN cho hộ gia đình, cá nhân đang sử dụng đất ổn định', fill: '#FF8A65', stroke: '#BF360C',
            full: 'Hộ gia đình, cá nhân đã sử dụng đất từ trước, không có hợp đồng giao khoán với Lâm trường, Công ty, đến nay vẫn trực tiếp quản lý, sử dụng ổn định — xem xét cấp GCN cho người đang sử dụng đất', cc: 'Khoản 4 Điều 26 NĐ 101/2024/NĐ-CP (sửa đổi, bổ sung bởi NĐ 226/2025/NĐ-CP); Điều 138 LĐĐ 2024' },
   cn:    { muc: '–', ab: 'CN',   short: 'Công nhận QSDĐ', label: 'Công nhận quyền sử dụng đất', fill: '#FFB74D', stroke: '#E65100',
            full: 'Công nhận QSDĐ, cấp GCN theo hiện trạng cho hộ đang sử dụng đất nông nghiệp ổn định; đất ở nộp tiền sử dụng đất theo NĐ 103/2024', cc: 'Khoản 2 Điều 181; Điều 138, 139 LĐĐ 2024' },
@@ -231,7 +231,7 @@ function loadEdits() {
 }
 function saveEdits() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.edits)); }
 
-const DATA_VER = '20261231a';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
+const DATA_VER = '20261231b';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
 async function fetchJson(name) {
   for (const u of ['data/' + name, name]) {
     try { const r = await fetch(u + '?v=' + DATA_VER, { cache: 'no-cache' }); if (r.ok) return await r.json(); } catch (e) { /* thử tiếp */ }
