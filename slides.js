@@ -48,6 +48,13 @@ function buildSlides() {
   const paF = (k, fn) => slHa(paSum(fs.filter(fn), k));
 
   /* ---------- Bìa ---------- */
+  S.push({ sec: 0, title: 'Hội nghị thẩm định', cover: true, html: `
+    <div class="sl-cover hn">
+      <div class="hn-org"><div>ỦY BAN NHÂN DÂN TỈNH THÁI NGUYÊN</div><div class="hn-org2">SỞ NÔNG NGHIỆP VÀ MÔI TRƯỜNG</div></div>
+      <div class="hn-title">HỘI NGHỊ</div>
+      <div class="hn-sub">thẩm định Phương án sử dụng đất có nguồn gốc nông, lâm trường<br>do UBND xã Đại Phúc, UBND phường Bá Xuyên lập</div>
+      <div class="hn-date">Ngày 31/12/2026</div>
+    </div>` });
   S.push({ sec: 0, title: 'Trang bìa', cover: true, html: `
     <div class="sl-cover">
       <div class="sl-cover-top">UBND XÃ ĐẠI PHÚC • TỈNH THÁI NGUYÊN</div>

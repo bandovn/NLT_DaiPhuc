@@ -1659,3 +1659,12 @@ body.map-full-on .mobile-fab { display: none !important; }
 /* Tên chủ sử dụng trên nhãn thửa */
 .thua-label .lb-ten { font-weight: 500; font-size: 10.5px; }
 .thua-label { text-align: center; line-height: 1.25; }
+
+/* Trang bìa hội nghị thẩm định */
+.sl-cover.hn { align-items: center; text-align: center; justify-content: center; gap: 0; }
+.hn-org { font-size: 22px; font-weight: 600; letter-spacing: 1px; line-height: 1.5; }
+.hn-org2 { font-weight: 800; display: inline-block; padding-bottom: 6px; border-bottom: 2px solid rgba(255,255,255,.85); }
+.hn-title { font-size: 64px; font-weight: 800; letter-spacing: 10px; color: #FFD54F; margin: 56px 0 18px; }
+.hn-sub { font-size: 30px; font-weight: 700; line-height: 1.4; max-width: 1000px; }
+.hn-date { margin-top: 48px; font-size: 22px; font-style: italic; opacity: .95; }
+@media (max-width: 760px) { .hn-org { font-size: 14px; } .hn-title { font-size: 36px; margin: 28px 0 10px; } .hn-sub { font-size: 18px; } .hn-date { font-size: 15px; margin-top: 24px; } }
