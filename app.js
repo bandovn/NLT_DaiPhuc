@@ -3,10 +3,10 @@
  * Cơ quan tổ chức lập: Phòng Xây dựng, Nông nghiệp và Môi trường xã Đại Phúc
  * Đơn vị xây dựng: Công ty CP Công nghệ Tài nguyên - Môi trường Hà Nội
  * Dữ liệu:
- *   data/diachinh.geojson   — 480 thửa (toàn bộ đã có tờ/thửa/DT trên BĐĐC rà soát 04/12/2026)
+ *   data/diachinh.geojson   — 480 thửa (ranh, tờ/thửa/DT theo BĐĐC rà soát, cập nhật 31/12/2026)
  *   data/thua_bosung.geojson — (rỗng; giữ để tương thích)
  * Ranh thửa theo bản đồ phục vụ QĐ thu hồi 02/12/2026 (tools/apply_qd_map.py);
- * thuộc tính theo BĐĐC rà soát toàn diện và bộ biểu phương án hoàn thiện 04/12/2026 (tools/update_261204.py)
+ * thuộc tính theo bộ biểu phương án chuẩn hóa sau thẩm định 31/12/2026 (tools/update_261231.py)
  * Hai chế độ xem: Hiện trạng / Phương án. Ý kiến công khai lưu localStorage
  * ============================================================================= */
 
@@ -19,27 +19,27 @@ const OFFSET = { dLat: 0, dLon: 0 };
 const VN2000_TN = '+proj=tmerc +lat_0=0 +lon_0=106.5 +k=0.9999 +x_0=500000 +y_0=0 +ellps=WGS84 ' +
   '+towgs84=-191.90441429,-39.30318279,-111.45032835,-0.00928836,0.01975479,-0.00427372,0.252906278 +units=m +no_defs';
 
-/* Các hướng xử lý của phương án — theo mẫu biểu điều chỉnh (bộ biểu hoàn thiện 04/12/2026).
+/* Các hướng xử lý của phương án — theo mẫu biểu điều chỉnh (bộ biểu chuẩn hóa 31/12/2026).
  * Một thửa có thể tách thành nhiều hướng; thửa được tô màu theo hướng có diện tích lớn nhất. */
 const PA = {
-  cn:    { muc: '1', ab: 'CN',   short: 'Công nhận QSDĐ', label: 'Công nhận quyền sử dụng đất', fill: '#FFB74D', stroke: '#E65100',
-           full: 'Công nhận QSDĐ, cấp GCN theo hiện trạng cho hộ đang sử dụng đất nông nghiệp ổn định; đất ở nộp tiền sử dụng đất theo NĐ 103/2024', cc: 'Khoản 2 Điều 181; Điều 138, 139 LĐĐ 2024' },
-  gcn:   { muc: '2', ab: 'GCN', short: 'Xem xét cấp GCN cho hộ đang sử dụng', label: 'Xem xét cấp GCN cho hộ gia đình, cá nhân đang sử dụng đất ổn định', fill: '#FF8A65', stroke: '#BF360C',
-           full: 'Hộ gia đình, cá nhân đã sử dụng đất từ trước, không có hợp đồng giao khoán với Lâm trường, Công ty, đến nay vẫn trực tiếp quản lý, sử dụng ổn định — xem xét cấp GCN cho người đang sử dụng đất', cc: 'Khoản 4 Điều 26 NĐ 101/2024/NĐ-CP (sửa đổi, bổ sung bởi NĐ 226/2025/NĐ-CP); Điều 138 LĐĐ 2024' },
-  dbdt:  { muc: '3.1', ab: 'ĐB', short: 'Giao đất ĐBDTTS, người có công', label: 'Giao đất cho đồng bào DTTS, người có công, hộ nghèo', fill: '#F06292', stroke: '#880E4F',
-           full: 'Giao đất, cho thuê đất cho đồng bào dân tộc thiểu số, người có công, hộ nghèo', cc: 'Khoản 2 Điều 181 LĐĐ 2024' },
-  ho:    { muc: '3.3', ab: 'HỒ', short: 'Dưới cos 48,25 – Cty KTTL', label: 'Dưới cao trình 48,25 (lòng hồ Núi Cốc) giao Cty TNHH MTV KTTL Thái Nguyên', fill: '#4FC3F7', stroke: '#01579B',
-           full: 'Phần diện tích dưới cao trình 48,25 lòng hồ Núi Cốc (bóc tách theo từng thửa) giao Công ty TNHH MTV Khai thác thủy lợi Thái Nguyên quản lý (QĐ 2263/QĐ-UBND ngày 14/7/2026)', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
-  kdt:   { muc: '3.3', ab: 'ĐG', short: 'Giao TT PTQĐ đấu giá (73 ha đã thu hồi)', label: 'Giao Trung tâm PTQĐ tỉnh quản lý, đấu giá (73 ha đã thu hồi)', fill: '#BA68C8', stroke: '#4A148C',
+  kdt:   { muc: '1', ab: 'ĐG', short: 'Giao TT PTQĐ đấu giá (73 ha đã thu hồi)', label: 'Giao Trung tâm PTQĐ tỉnh quản lý, đấu giá (73 ha đã thu hồi)', fill: '#BA68C8', stroke: '#4A148C',
            full: 'Diện tích khoảng 73 ha đã thu hồi, GPMB tạo quỹ đất sạch — giao Trung tâm Phát triển quỹ đất tỉnh quản lý, đấu giá QSDĐ thực hiện dự án KĐT hỗn hợp, DV du lịch Hồ Núi Cốc; giao đất cho nhà đầu tư trúng đấu giá', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
-  bqlr:  { muc: '3.3', ab: 'BQLR', short: 'Giao Ban QLR&BTTN tỉnh', label: 'Giao Ban QLR&BTTN tỉnh (RPH, gắn giao rừng)', fill: '#43A047', stroke: '#1B5E20',
-           full: 'Giao Ban QLR&BTTN tỉnh quản lý đất rừng phòng hộ (gồm đất Ban đang quản lý, đất RPH hộ nhận khoán bảo vệ rừng và rừng trong khuôn viên Trung tâm Cai nghiện), gắn giao rừng; Ban tiếp tục khoán bảo vệ rừng cho hộ', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024; Luật Lâm nghiệp 2017' },
-  ca:    { muc: '3.3', ab: 'TTCN', short: 'Giao Trung tâm Cai nghiện', label: 'Giao Trung tâm Cai nghiện ĐCN tỉnh quản lý, sử dụng (TSC, RPH)', fill: '#7986CB', stroke: '#1A237E',
+  bqlr:  { muc: '2', ab: 'BQLR', short: 'Giao Ban QLR&BTTN tỉnh', label: 'Giao Ban QLR&BTTN tỉnh quản lý', fill: '#43A047', stroke: '#1B5E20',
+           full: 'Giao Ban QLR&BTTN tỉnh quản lý (điểm đ khoản 2 Điều 181 LĐĐ 2024): đất rừng phòng hộ Ban đang quản lý (gồm rừng phòng hộ 14 thửa đứng tên Trung tâm Cai nghiện và 25 thửa hộ nhận khoán BVR) và 290 thửa hộ gia đình, cá nhân đang sử dụng tại khu vực Phúc Tân cũ thuộc phạm vi khu rừng phòng hộ, BVMT hồ Núi Cốc (QĐ 3467/QĐ-UBND) — hộ tiếp tục sử dụng, Ban ưu tiên khoán bảo vệ, phát triển rừng với chính hộ; không giao rừng đối với phần ngoài quy hoạch lâm nghiệp', cc: 'Điểm đ khoản 2 Điều 181; điểm d khoản 1 Điều 184 LĐĐ 2024; QĐ 3467/QĐ-UBND ngày 28/12/2009' },
+  ho:    { muc: '3', ab: 'HỒ', short: 'Dưới cos 48,25 – Cty KTTL', label: 'Dưới cao trình 48,25 (lòng hồ Núi Cốc) giao Cty TNHH MTV KTTL Thái Nguyên', fill: '#4FC3F7', stroke: '#01579B',
+           full: 'Phần diện tích dưới cao trình 48,25 lòng hồ Núi Cốc (bóc tách theo từng thửa) giao Công ty TNHH MTV Khai thác thủy lợi Thái Nguyên quản lý (QĐ 2263/QĐ-UBND ngày 14/7/2026)', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
+  ca:    { muc: '4', ab: 'TTCN', short: 'Giao Trung tâm Cai nghiện', label: 'Giao Trung tâm Cai nghiện ĐCN tỉnh quản lý, sử dụng (TSC, RPH)', fill: '#7986CB', stroke: '#1A237E',
            full: 'Khuôn viên có cơ sở, công trình Trung tâm Cai nghiện ĐCN tỉnh (4 thửa) — thửa 13 tờ 16 giữ đất TSC, 3 thửa còn lại đất RPH; không chuyển sang đất an ninh; Trung tâm đã được giao đất tại QĐ 2200/QĐ-UB ngày 04/9/1997, QĐ 1855/QĐ-UBND ngày 13/9/2007', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
-  cs:    { muc: '3.3', ab: 'CS', short: 'Giao/cho thuê cơ sở', label: 'Giao/cho thuê phần cơ sở theo hiện trạng', fill: '#A1887F', stroke: '#3E2723',
+  xa:    { muc: '5', ab: 'UBX',   short: 'Giao UBND xã quản lý', label: 'Giao UBND xã Đại Phúc quản lý', fill: '#B0BEC5', stroke: '#37474F',
+           full: 'Giao UBND xã quản lý (không phát sinh diện tích trong phương án)', cc: 'Điểm e khoản 2 Điều 181 LĐĐ 2024' },
+  gcn:   { muc: '6', ab: 'GCN', short: 'Xem xét cấp GCN cho hộ đang sử dụng', label: 'Xem xét cấp GCN cho hộ gia đình, cá nhân đang sử dụng đất ổn định (khu vực Phúc Trìu cũ)', fill: '#FF8A65', stroke: '#BF360C',
+           full: 'Hộ gia đình, cá nhân đã sử dụng đất từ trước, không có hợp đồng giao khoán với Lâm trường, Công ty, đến nay vẫn trực tiếp quản lý, sử dụng ổn định — xem xét cấp GCN cho người đang sử dụng đất', cc: 'Khoản 4 Điều 26 NĐ 101/2024/NĐ-CP (sửa đổi, bổ sung bởi NĐ 226/2025/NĐ-CP); Điều 138 LĐĐ 2024' },
+  cn:    { muc: '–', ab: 'CN',   short: 'Công nhận QSDĐ', label: 'Công nhận quyền sử dụng đất', fill: '#FFB74D', stroke: '#E65100',
+           full: 'Công nhận QSDĐ, cấp GCN theo hiện trạng cho hộ đang sử dụng đất nông nghiệp ổn định; đất ở nộp tiền sử dụng đất theo NĐ 103/2024', cc: 'Khoản 2 Điều 181; Điều 138, 139 LĐĐ 2024' },
+  dbdt:  { muc: '–', ab: 'ĐB', short: 'Giao đất ĐBDTTS, người có công', label: 'Giao đất cho đồng bào DTTS, người có công, hộ nghèo', fill: '#F06292', stroke: '#880E4F',
+           full: 'Giao đất, cho thuê đất cho đồng bào dân tộc thiểu số, người có công, hộ nghèo', cc: 'Khoản 2 Điều 181 LĐĐ 2024' },
+  cs:    { muc: '–', ab: 'CS', short: 'Giao/cho thuê cơ sở', label: 'Giao/cho thuê phần cơ sở theo hiện trạng', fill: '#A1887F', stroke: '#3E2723',
            full: 'Giao, cho thuê phần cơ sở theo hiện trạng cho tổ chức đang sử dụng', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
-  xa:    { muc: '4', ab: 'UBX',   short: 'Giao UBND xã quản lý', label: 'Giao UBND xã Đại Phúc quản lý', fill: '#B0BEC5', stroke: '#37474F',
-           full: 'Giao UBND xã quản lý: chưa xác định người sử dụng, cơ sở chưa rõ', cc: 'Điểm e khoản 2 Điều 181 LĐĐ 2024' },
 };
 /* Mã cũ (trước khi gộp mục 3.2 vào mục 2) — để đọc ý kiến đã lưu trên máy */
 const PA_ALIAS = { thieu: 'gcn' };
@@ -125,8 +125,8 @@ function clGiaiThich(p) {
   const hx = {
     K: 'Lập phương án theo diện tích BĐĐC rà soát; cấp GCN theo số liệu BĐĐC.',
     T: 'Lập phương án theo diện tích BĐĐC rà soát; khi cấp GCN sử dụng số liệu BĐĐC đã nghiệm thu.',
-    'V+': 'Lập phương án theo diện tích BĐĐC rà soát 04/12/2026 (bóc tách cos 48,25, quy hoạch trên cùng nền bản đồ); khi lập hồ sơ giao đất, cấp GCN trích đo xác định phần thửa thuộc diện tích bàn giao. Trường hợp xác định do sai số số liệu lập QĐ: UBND xã đề nghị điều chỉnh phụ lục QĐ thu hồi theo BĐĐC.',
-    'V-': 'Lập phương án theo diện tích BĐĐC rà soát 04/12/2026 (bóc tách cos 48,25, quy hoạch trên cùng nền bản đồ); đối chiếu ranh BĐĐC với bản đồ Lâm trường, xác định phần chênh lệch thuộc thửa liền kề; UBND xã đề nghị điều chỉnh phụ lục QĐ thu hồi theo số liệu BĐĐC đã nghiệm thu.',
+    'V+': 'Lập phương án theo diện tích BĐĐC rà soát (bóc tách cos 48,25, quy hoạch trên cùng nền bản đồ); khi lập hồ sơ giao đất, cấp GCN trích đo xác định phần thửa thuộc diện tích bàn giao. Trường hợp xác định do sai số số liệu lập QĐ: UBND xã đề nghị điều chỉnh phụ lục QĐ thu hồi theo BĐĐC.',
+    'V-': 'Lập phương án theo diện tích BĐĐC rà soát (bóc tách cos 48,25, quy hoạch trên cùng nền bản đồ); đối chiếu ranh BĐĐC với bản đồ Lâm trường, xác định phần chênh lệch thuộc thửa liền kề; UBND xã đề nghị điều chỉnh phụ lục QĐ thu hồi theo số liệu BĐĐC đã nghiệm thu.',
     N: 'Trích đo địa chính bổ sung, chỉnh lý BĐĐC sau công khai lấy ý kiến; cập nhật diện tích, ranh giới vào phương án.',
   }[c];
   return { c, nn: nn + (khacLoai ? ' Loại đất trên BĐĐC khác phụ lục QĐ (mã cũ quy đổi hoặc biến động sử dụng).' : ''), hx };
@@ -231,7 +231,7 @@ function loadEdits() {
 }
 function saveEdits() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.edits)); }
 
-const DATA_VER = '20261204c';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
+const DATA_VER = '20261231a';  // đổi số này mỗi lần cập nhật data/ để trình duyệt tải bản mới
 async function fetchJson(name) {
   for (const u of ['data/' + name, name]) {
     try { const r = await fetch(u + '?v=' + DATA_VER, { cache: 'no-cache' }); if (r.ok) return await r.json(); } catch (e) { /* thử tiếp */ }
@@ -746,7 +746,6 @@ function renderThuaDetail(f) {
       ${row('Diện tích', m2(p.dt_bd))}
       ${row('Loại đất', v(p.loai_bd))}
       ${row('Tên chủ sử dụng', v(p.ten), true)}
-      ${row('Nguồn thông tin tên', v(p.nguon_ten), true)}
       ${row('Bản đồ đối chiếu', v(p.bd_doi_chieu), true)}
       ${row('Đối chiếu QĐ – BĐĐC', v(p.danh_gia), true)}
     `);
@@ -754,7 +753,7 @@ function renderThuaDetail(f) {
   html += sec('Quy hoạch – rừng', `
       ${row('Quy hoạch áp dụng', v(p.qh), true)}
       ${row('Mục đích theo quy hoạch', v(p.md_qh), true)}
-      ${row('DT trong ranh RPH', m2(p.dt_rph))}
+      ${p.dt_qhrph > 0 ? row('Trong khu rừng phòng hộ, BVMT hồ Núi Cốc (QĐ 3467/QĐ-UBND)', m2(p.dt_qhrph)) : ''}
       ${row('Ranh 3 loại rừng', v(p.ranh_3lr), true)}
       ${row('Hiện trạng rừng/cây trồng', v(p.ht_rung), true)}
       ${row('Loài cây, năm trồng', v(p.cay), true)}

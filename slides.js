@@ -1,6 +1,6 @@
 /* =============================================================================
  * TRÌNH BÀY — bộ slide báo cáo UBND xã Đại Phúc
- * Nội dung theo thuyết minh Phương án (bản hoàn thiện 04/12/2026) và Biên bản thống nhất số liệu.
+ * Nội dung theo thuyết minh Phương án (bản chuẩn hóa sau thẩm định 31/12/2026) và Biên bản thống nhất số liệu.
  * Các bảng số liệu tính trực tiếp từ dữ liệu thửa của WebGIS (data/*.geojson).
  * Điều khiển: ← → / PageUp PageDown / Space, Home End, F toàn màn hình, Esc thoát.
  * ========================================================================== */
@@ -69,7 +69,7 @@ function buildSlides() {
   /* ---------- Nội dung ---------- */
   S.push(slide(0, 'Nội dung báo cáo', `<div class="sl-agenda">${SEC.slice(1).map((s, i) =>
     `<button class="sl-agenda-item" data-jump-sec="${i + 1}"><span class="n">${i + 1}</span><span>${s}</span></button>`).join('')}</div>
-    <p class="sl-note">Số liệu theo bản đồ địa chính rà soát toàn diện và bộ biểu phương án hoàn thiện ngày 04/12/2026 và Biên bản kiểm tra, rà soát, thống nhất số liệu với Công ty Lâm nghiệp Thái Nguyên.</p>`));
+    <p class="sl-note">Số liệu theo bản đồ địa chính rà soát và bộ biểu phương án chuẩn hóa ngày 31/12/2026 (tiếp thu ý kiến thẩm định) và Biên bản kiểm tra, rà soát, thống nhất số liệu với Công ty Lâm nghiệp Thái Nguyên.</p>`));
 
   /* ---------- 1. Quá trình ---------- */
   const tl = items => `<div class="sl-tl">${items.map(([d, t, s]) => `<div class="sl-tl-item${s ? ' ' + s : ''}"><div class="d">${d}</div><div class="t">${t}</div></div>`).join('')}</div>`;
@@ -91,7 +91,10 @@ function buildSlides() {
     ['Tháng 11/2026', `Đối soát QĐ thu hồi – BĐĐC – thực địa; dự thảo phương án; tiếp thu ý kiến UBND xã (<strong>điều chỉnh ${dcx.length} thửa</strong>); thống nhất số liệu với Công ty LN`, 'done'],
     ['02/12/2026', `Cập nhật ranh <strong>${fs.length} thửa theo bản đồ phục vụ QĐ thu hồi</strong>; tính lại phương án từng thửa`, 'done'],
     ['04/12/2026', `Rà soát toàn diện BĐĐC (tờ, thửa, diện tích ${slHa(tot)} ha, mục đích, chủ sử dụng); bóc tách cos 48,25, QH KĐT Hồ Núi Cốc, QH sân gôn từng thửa; hoàn thiện phương án`, 'done'],
-    ['Tiếp theo', 'Công khai, lấy ý kiến; hoàn thiện hồ sơ; trình Sở NN&MT thẩm định, UBND tỉnh phê duyệt', 'next'],
+    ['07/12/2026', 'Trình hồ sơ phương án thẩm định', 'done'],
+    ['16 – 18/12/2026', 'QĐ 3970/QĐ-UBND thành lập Hội đồng thẩm định; ý kiến thẩm định của Sở Tài chính, Thanh tra tỉnh, Sở Tư pháp, Sở Xây dựng, Chi cục Kiểm lâm', 'done'],
+    ['31/12/2026', `Chuẩn hóa phương án theo ý kiến thẩm định: chồng xếp <strong>khu rừng phòng hộ, BVMT hồ Núi Cốc (QĐ 3467/QĐ-UBND)</strong> đến từng thửa; cập nhật ranh thửa`, 'done'],
+    ['Tiếp theo', 'Hoàn thiện hồ sơ; Sở NN&MT trình UBND tỉnh phê duyệt', 'next'],
   ])}</div><div class="sl-card">
     <div class="sl-card-t">Sản phẩm đã hoàn thành</div>
     <ul class="sl-ul">
@@ -144,7 +147,7 @@ function buildSlides() {
     <div class="sl-seg-lg">${Object.keys(CL).map(k => `<span><i style="background:${CL[k].stroke}"></i><strong>${clA(k).length}</strong> ${CL[k].label.toLowerCase().replace('bđđc', 'BĐĐC').replace('qđ', 'QĐ')}</span>`).join('')}</div>
     <div class="sl-2col w55r">
       <div class="sl-card"><div class="sl-card-t">Nguyên tắc xác định hiện trạng</div><ul class="sl-ul sm">
-        <li>Tờ, thửa theo phụ lục QĐ (QĐ 2199, QĐ 3073); <strong>480/480 thửa đã xác định trên BĐĐC rà soát toàn diện 04/12/2026</strong></li>
+        <li>Tờ, thửa theo phụ lục QĐ (QĐ 2199, QĐ 3073); <strong>480/480 thửa đã xác định trên BĐĐC rà soát</strong></li>
         <li>Phương án lập theo <strong>diện tích BĐĐC rà soát (${slHa(tot)} ha)</strong>, chênh ${slHa(sumQd(fs) - tot)} ha so với phụ lục QĐ; mục đích, chủ sử dụng cập nhật theo BĐĐC</li>
         <li>BĐĐC Phúc Tân đo đạc 2019, nghiệm thu 2024: <strong>${clA('K').filter(p => p.xa_cu === 'Phúc Tân').length}/${byXa('Phúc Tân').length} thửa khớp</strong></li>
         <li>BĐĐC Phúc Trìu chỉnh lý 2013, 2017: ${byXa('Phúc Trìu').filter(p => clOf(p) !== 'K').length}/${byXa('Phúc Trìu').length} thửa chênh lệch diện tích trên 1 m²</li></ul></div>
@@ -166,7 +169,7 @@ function buildSlides() {
       <tbody>${Object.keys(HTSD).filter(k => hsBy[k]).map(k => { const a = hsBy[k], c = HTSD[k]; const t = sumDt(a.filter(p => p.xa_cu === 'Phúc Tân')), d = sumDt(a.filter(p => p.xa_cu === 'Phúc Trìu')); return `<tr><td><i class="sw" style="background:${c.fill};border-color:${c.stroke}"></i>${c.label}</td><td class="r">${a.length}</td><td class="r">${t ? slHa(t) : '-'}</td><td class="r">${d ? slHa(d) : '-'}</td><td class="r"><strong>${slHa(sumDt(a))}</strong></td><td class="r">${pct(sumDt(a) / tot)}</td><td>${slBar(sumDt(a), hsMax, c.stroke)}</td></tr>`; }).join('')}
       <tr class="b"><td>Tổng cộng</td><td class="r">${fs.length}</td><td class="r">${slHa(sumDt(byXa('Phúc Tân')))}</td><td class="r">${slHa(sumDt(byXa('Phúc Trìu')))}</td><td class="r">${slHa(tot)}</td><td class="r">100%</td><td></td></tr></tbody>
     </table>
-    <div class="sl-rule">Người dân <strong>không có hợp đồng giao khoán</strong>, đã sử dụng đất từ trước và đến nay vẫn quản lý, sử dụng ổn định → định hướng <strong>xem xét cấp GCN theo khoản 4 Điều 26 NĐ 101/2024</strong>. Hợp đồng khoán với Ban QLR&BTTN chỉ là khoán bảo vệ rừng theo năm, không phát sinh quyền sử dụng đất.</div>
+    <div class="sl-rule">Hộ gia đình, cá nhân <strong>không nhận khoán đất</strong> của Lâm trường, Công ty. Khu vực Phúc Trìu: hộ sử dụng từ trước khi giao đất cho Lâm trường → <strong>xem xét cấp GCN (khoản 4 Điều 26 NĐ 101/2024)</strong>. Khu vực Phúc Tân: 290 thửa nằm trong khu rừng phòng hộ, BVMT hồ Núi Cốc → <strong>giao Ban QLR&BTTN quản lý</strong>, hộ tiếp tục sử dụng. Hợp đồng khoán với Ban chỉ là khoán bảo vệ rừng theo năm, không phát sinh quyền sử dụng đất.</div>
     <div class="sl-actions">${slGo('Xem hình thức sử dụng trên bản đồ', { view: 'ht', mode: 'hinhthuc' })}</div>`));
 
   const g = (key, order) => {
@@ -193,9 +196,8 @@ function buildSlides() {
     </table></div>
     <div><ul class="sl-ul sm">
       <li><strong>Ban QLR&BTTN tỉnh:</strong> ${nHa(F(p => chuIs(p, 'Ban')))} đất rừng phòng hộ; quản lý trên cơ sở dự án xác lập khu rừng phòng hộ hồ Núi Cốc (QĐ 3467/QĐ-UBND năm 2009)</li>
-      <li><strong>Hộ gia đình, cá nhân:</strong> ${new Set(F(p => chuIs(p, 'Hộ')).map(p => p.ten)).size} người/nhóm người trực tiếp sử dụng; chủ yếu đất rừng sản xuất ${slHa(sumDt(F(p => chuIs(p, 'Hộ') && p.loai === 'RSX')))} ha; không có hợp đồng giao khoán đất với Công ty</li>
+      <li><strong>Hộ gia đình, cá nhân:</strong> ${nHa(F(p => chuIs(p, 'Hộ')))} — Phúc Tân ${nHa(F(p => chuIs(p, 'Hộ') && p.xa_cu === 'Phúc Tân'))}, Phúc Trìu ${nHa(F(p => chuIs(p, 'Hộ') && p.xa_cu === 'Phúc Trìu'))}; chủ yếu đất rừng sản xuất ${slHa(sumDt(F(p => chuIs(p, 'Hộ') && p.loai === 'RSX')))} ha; không nhận khoán đất của Công ty, chưa ghi nhận tranh chấp, lấn chiếm</li>
       <li><strong>Trung tâm Cai nghiện ĐCN tỉnh:</strong> ${F(p => htsdOf(p) === 'ca').length} thửa khuôn viên có cơ sở, công trình ${slHa(sumDt(F(p => htsdOf(p) === 'ca')))} ha (TSC ${slHa(sumDt(F(p => htsdOf(p) === 'ca' && p.loai === 'TSC')))} ha; RPH ${slHa(sumDt(F(p => htsdOf(p) === 'ca' && p.loai === 'RPH')))} ha); 14 thửa rừng phòng hộ BĐĐC đứng tên Trung tâm (${slHa(sumDt(F(p => (p.ten || '').startsWith('Trung tâm Cai') && p.loai === 'RPH')))} ha) tổng hợp vào diện tích Ban QLR&BTTN quản lý</li>
-      <li><strong>Chưa quy chủ đầy đủ:</strong> ${nHa(F(p => htsdOf(p) === 'ho_ck'))} ghi "Hộ gia đình, cá nhân" — đất người dân đang sử dụng, đưa vào xem xét cấp GCN</li>
       <li><strong>Trung tâm PTQĐ tỉnh:</strong> ${nHa(F(p => chuIs(p, 'Trung tâm PTQĐ')))} thuộc khu 73 ha đã thu hồi</li>
     </ul></div></div>
     <div class="sl-actions">${slGo('Xem chủ thể trên bản đồ', { view: 'ht', mode: 'chu' })}</div>`));
@@ -205,12 +207,12 @@ function buildSlides() {
       <div class="sl-big">${slHa(sumDt(byXa('Phúc Tân')))} ha <small>${byXa('Phúc Tân').length} thửa</small></div><ul class="sl-ul sm">
       <li>Ban QLR&BTTN tỉnh quản lý ${nHa(F(p => chuIs(p, 'Ban') && p.xa_cu === 'Phúc Tân'))} đất rừng phòng hộ qua khoán bảo vệ rừng cho hộ</li>
       <li>Hộ gia đình, cá nhân sử dụng ${nHa(F(p => chuIs(p, 'Hộ') && p.xa_cu === 'Phúc Tân'))}, không có hợp đồng giao khoán đất</li>
-      <li>Chưa quy chủ đầy đủ ${nHa(F(p => htsdOf(p) === 'ho_ck' && p.xa_cu === 'Phúc Tân'))}; Trung tâm PTQĐ (73 ha đã thu hồi) ${nHa(F(p => chuIs(p, 'Trung tâm PTQĐ')))}</li></ul></div>
+      <li>Trung tâm PTQĐ tỉnh (73 ha đã thu hồi) ${nHa(F(p => chuIs(p, 'Trung tâm PTQĐ')))}</li></ul></div>
     <div class="sl-card c-no"><div class="sl-card-t">Khu vực Phúc Trìu (cũ) — được giao trên QĐ nhưng Công ty không quản lý, sử dụng</div>
       <div class="sl-big">${slHa(sumDt(byXa('Phúc Trìu')))} ha <small>${byXa('Phúc Trìu').length} thửa</small></div><ul class="sl-ul sm">
       <li>Theo Biên bản 22/8/2024: hộ sử dụng từ trước khi giao đất cho Lâm trường (QĐ 493/1991); Công ty không quản lý, không đầu tư trồng rừng</li>
       <li>Hộ ${nHa(F(p => chuIs(p, 'Hộ') && p.xa_cu === 'Phúc Trìu'))}; Ban QLR&BTTN ${nHa(F(p => chuIs(p, 'Ban') && p.xa_cu === 'Phúc Trìu'))} (gồm 14 thửa rừng phòng hộ đứng tên Trung tâm Cai nghiện)</li>
-      <li>Trung tâm Cai nghiện ĐCN ${nHa(F(p => chuIs(p, 'Trung tâm Cai')))}; chưa quy chủ đầy đủ ${nHa(F(p => htsdOf(p) === 'ho_ck' && p.xa_cu === 'Phúc Trìu'))}</li></ul></div>
+      <li>Trung tâm Cai nghiện ĐCN ${nHa(F(p => chuIs(p, 'Trung tâm Cai')))}</li></ul></div>
   </div>
   <div class="sl-3col tight">
     <div class="sl-kpi"><strong>0</strong><span>hợp đồng giao khoán đất, trồng rừng của Lâm trường, Công ty</span></div>
@@ -226,6 +228,7 @@ function buildSlides() {
   const qhItems = [
     ['QH KĐT hỗn hợp, TMDV, du lịch Hồ Núi Cốc', slHa(qs('dt_kdt')), `${qn('dt_kdt')} thửa — Phúc Tân ${slHa(qs('dt_kdt', byXa('Phúc Tân')))} ha (QHC TP Phổ Yên, QĐ 1454/QĐ-UBND); Phúc Trìu ${slHa(qs('dt_kdt', byXa('Phúc Trìu')))} ha (QHC TP Thái Nguyên, QĐ 2486/QĐ-TTg). Hướng sử dụng: Ban QLR ${qpa('dt_kdt', 'BQLR')} ha; hộ xem xét cấp GCN ${qpa('dt_kdt', 'GCN')} ha; TT Cai nghiện ${qpa('dt_kdt', 'TTCN')} ha; 73 ha đã thu hồi ${qpa('dt_kdt', 'DG')} ha`, '#BA68C8'],
     ['QH sân gôn (điều chỉnh QH tỉnh)', slHa(qs('dt_golf')), `${qn('dt_golf')} thửa (QĐ 292/QĐ-UBND ngày 09/02/2026) — toàn bộ đất RSX, CLN hộ đang sử dụng: xem xét cấp GCN ${qpa('dt_golf', 'GCN')} ha`, '#7CB342'],
+    ['Khu rừng phòng hộ, BVMT hồ Núi Cốc (QĐ 3467/QĐ-UBND)', slHa(qs('dt_qhrph')), `${qn('dt_qhrph')} thửa — Phúc Tân ${slHa(qs('dt_qhrph', byXa('Phúc Tân')))} ha (${qn('dt_qhrph', byXa('Phúc Tân'))} thửa); Phúc Trìu ${slHa(qs('dt_qhrph', byXa('Phúc Trìu')))} ha (${qn('dt_qhrph', byXa('Phúc Trìu'))} thửa); có thể trùng QH KĐT nên không cộng với các khu khác. Phúc Tân: giao Ban QLR trọn thửa (trừ 6 thửa đã thu hồi); Phúc Trìu: hộ đang sử dụng vẫn xem xét cấp GCN`, '#2E7D32'],
     ['Dưới cao trình 48,25 lòng hồ Núi Cốc', slHa(qs('dt_cos')), `${qn('dt_cos')} thửa (Phúc Tân ${slHa(qs('dt_cos', byXa('Phúc Tân')))} ha; Phúc Trìu ${slHa(qs('dt_cos', byXa('Phúc Trìu')))} ha) — giao Cty KTTL`, '#4FC3F7'],
     ['Ngoài các khu quy hoạch, lòng hồ', slHa(qs('dt_ngoai')), 'Sử dụng theo hiện trạng', '#BDBDBD'],
   ];
@@ -235,6 +238,7 @@ function buildSlides() {
       <li>QHC TP Phổ Yên (QĐ 1454/QĐ-UBND ngày 16/5/2025) — phần Phúc Tân cũ</li>
       <li>Điều chỉnh QHC TP Thái Nguyên đến 2035 (QĐ 2486/QĐ-TTg) — phần Phúc Trìu cũ</li>
       <li>QHSDĐ 2021-2030 Phổ Yên (QĐ 3136), TP Thái Nguyên (QĐ 2757); phân bổ chỉ tiêu (QĐ 578)</li>
+      <li>Khu rừng phòng hộ, BVMT hồ Núi Cốc (QĐ 3467/QĐ-UBND ngày 28/12/2009); QH lâm nghiệp (QĐ 2018/QĐ-TTg) — Chi cục Kiểm lâm rà soát sơ bộ</li>
       <li>Ranh lòng hồ Núi Cốc cao trình 48,25</li></ul></div>
     <div class="sl-qh">${qhItems.map(([t, v, d, c]) => `<div class="sl-qh-item" style="border-left-color:${c}"><div class="v">${v}<small> ha</small></div><div><div class="t">${t}</div><div class="d">${d}</div></div></div>`).join('')}
       <div class="sl-rule">Các khu quy hoạch chưa có dự án, chưa có quyết định thu hồi: <strong>vẫn giao quản lý (tổ chức), sử dụng (hộ gia đình, cá nhân) theo hiện trạng</strong> đến khi Nhà nước thu hồi đất thực hiện quy hoạch.</div></div>
@@ -249,14 +253,15 @@ function buildSlides() {
 
   /* ---------- 5. Cơ sở lập phương án ---------- */
   const rule = [
-    ['Hộ gia đình, cá nhân đã sử dụng đất ổn định từ lâu, không có hợp đồng giao khoán, không có giấy tờ (kể cả thửa chưa quy chủ đầy đủ, ghi "Hộ gia đình, cá nhân")', 'gcn', 'Khoản 4 Điều 26 NĐ 101/2024 (sđ NĐ 226/2025); Điều 138 LĐĐ'],
+    ['Khoảng 73 ha đã thu hồi, GPMB (6 thửa tờ 100) — đấu giá thực hiện dự án KĐT hỗn hợp, DV du lịch Hồ Núi Cốc', 'kdt', 'Điểm đ khoản 2 Điều 181'],
+    ['Đất rừng phòng hộ Ban đang quản lý (gồm rừng phòng hộ 14 thửa đứng tên Trung tâm Cai nghiện, 25 thửa hộ nhận khoán BVR theo năm) — Ban tiếp tục khoán BVR cho hộ', 'bqlr', 'Điểm đ khoản 2 Điều 181; khoản 1 Điều 185 LĐĐ; QĐ 3467/QĐ-UBND'],
+    ['290 thửa hộ gia đình, cá nhân đang sử dụng tại Phúc Tân cũ, nằm trong khu rừng phòng hộ, BVMT hồ Núi Cốc — giao trọn thửa; hộ tiếp tục sử dụng, Ban ưu tiên khoán với chính hộ; thửa chứng minh sử dụng trước 1991 rà soát riêng', 'bqlr', 'Điểm đ khoản 2 Điều 181; điểm d khoản 1 Điều 184 LĐĐ; QĐ 3467/QĐ-UBND'],
     ['Phần thửa dưới cao trình 48,25 lòng hồ Núi Cốc', 'ho', 'Điểm đ khoản 2 Điều 181; QĐ 2263/QĐ-UBND'],
-    ['Khoảng 73 ha đã thu hồi, GPMB — đấu giá thực hiện dự án KĐT hỗn hợp, DV du lịch Hồ Núi Cốc', 'kdt', 'Điểm đ khoản 2 Điều 181'],
-    ['Đất rừng phòng hộ: Ban đang quản lý, hộ nhận khoán BVR theo năm, rừng trong khuôn viên Trung tâm Cai nghiện — Ban tiếp tục khoán BVR cho hộ', 'bqlr', 'Điểm đ khoản 2 Điều 181; Luật Lâm nghiệp'],
     ['Khuôn viên Trung tâm Cai nghiện ĐCN (4 thửa) — thửa 13 tờ 16 giữ TSC, 3 thửa RPH; không chuyển đất an ninh', 'ca', 'Điểm đ khoản 2 Điều 181; QĐ 2200/1997, 1855/2007'],
+    ['Hộ gia đình, cá nhân tại Phúc Trìu cũ đã sử dụng đất ổn định từ trước khi giao đất cho Lâm trường, không có hợp đồng giao khoán, không có giấy tờ', 'gcn', 'Khoản 4 Điều 26 NĐ 101/2024 (sđ NĐ 226/2025); Điều 138 LĐĐ'],
   ];
   S.push(slide(5, 'Cơ sở và nguyên tắc lập phương án', `
-    <div class="sl-chips"><span>Phạm vi: toàn bộ <strong>${slHa(tot)} ha / ${fs.length} thửa</strong></span><span>Diện tích theo BĐĐC rà soát 04/12/2026</span><span>Trong quy hoạch: giữ giao quản lý, sử dụng theo hiện trạng</span><span>Bản đồ nông trường 1991, BĐĐC, kết quả điều tra từng thửa, HĐ khoán BVR</span><span>${nhieu} thửa bóc tách nhiều hướng</span></div>
+    <div class="sl-chips"><span>Phạm vi: toàn bộ <strong>${slHa(tot)} ha / ${fs.length} thửa</strong></span><span>Diện tích theo BĐĐC rà soát</span><span>Không giao rừng, cho thuê rừng đối với diện tích ngoài quy hoạch lâm nghiệp</span><span>Trong quy hoạch: giữ giao quản lý, sử dụng theo hiện trạng</span><span>Bản đồ nông trường 1991, BĐĐC, kết quả điều tra từng thửa, HĐ khoán BVR</span><span>${nhieu} thửa bóc tách nhiều hướng</span></div>
     <table class="sl-tbl full rule">
       <thead><tr><th>Trường hợp</th><th>Hướng xử lý</th><th>Căn cứ</th></tr></thead>
       <tbody>${rule.map(([c, k, cc]) => `<tr><td>${c}</td><td><i class="sw" style="background:${PA[k].fill};border-color:${PA[k].stroke}"></i><strong>${PA[k].muc}. ${PA[k].label}</strong></td><td class="cc">${cc}</td></tr>`).join('')}</tbody>
@@ -275,31 +280,42 @@ function buildSlides() {
       <tbody>${used.map(k => { const v = PA[k], a = paSum(fs, k); return `<tr><td>${v.muc}</td><td><i class="sw" style="background:${v.fill};border-color:${v.stroke}"></i>${v.label}${k === 'gcn' ? '<div class="sl-sub">(khoản 4 Điều 26 NĐ 101/2024)</div>' : ''}</td><td class="r">${nPa(k) || '-'}</td><td class="r">${part(k, 'Phúc Tân')}</td><td class="r">${part(k, 'Phúc Trìu')}</td><td class="r"><strong>${a ? slHa(a) : '-'}</strong></td><td class="r">${a ? pct(a / tot) : '-'}</td><td>${a ? slBar(a, maxP, v.stroke) : ''}</td></tr>`; }).join('')}
       <tr class="b"><td></td><td>Tổng cộng</td><td class="r">${fs.length}</td><td class="r">${slHa(sumDt(byXa('Phúc Tân')))}</td><td class="r">${slHa(sumDt(byXa('Phúc Trìu')))}</td><td class="r">${slHa(tot)}</td><td class="r">100%</td><td></td></tr></tbody>
     </table>
-    <p class="sl-note">Một thửa có thể bóc tách cho nhiều nội dung nên số thửa giữa các dòng không cộng dồn. Mục 3.3 là sử dụng vào mục đích công cộng và các mục đích khác (điểm đ khoản 2 Điều 181).</p>
+    <p class="sl-note">Một thửa có thể bóc tách cho nhiều nội dung nên số thửa giữa các dòng không cộng dồn. Mục 1–4: sử dụng vào mục đích công cộng và các mục đích khác (điểm đ khoản 2 Điều 181).</p>
     <div class="sl-actions">${slGo('Xem phương án trên bản đồ', { view: 'pa', mode: 'pa' })}${slGo(`Xem ${nhieu} thửa tách nhiều hướng`, { view: 'pa', mode: 'pa', onlyNhieu: true })}</div>`));
 
   const big = k => `<div class="sl-big" style="color:${PA[k].stroke}">${slHa(paSum(fs, k))} ha <small>${nPa(k)} thửa</small></div>`;
-  S.push(slide(6, 'Xem xét cấp GCN cho hộ gia đình, cá nhân đang sử dụng', `<div>
-    <div class="sl-card" style="border-top:4px solid ${PA.gcn.fill}"><div class="sl-card-t">2. Xem xét cấp GCN cho hộ gia đình, cá nhân đang sử dụng đất ổn định</div>${big('gcn')}<ul class="sl-ul sm">
-      <li><strong>Bản chất:</strong> người dân đã sử dụng đất từ trước, không có hợp đồng giao khoán với Lâm trường, Công ty; từ trước đến nay vẫn trực tiếp quản lý, sử dụng ổn định</li>
-      <li><strong>Phúc Tân ${slHa(paSum(byXa('Phúc Tân'), 'gcn'))} ha:</strong> đất rừng sản xuất ${paF('gcn', p => p.xa_cu === 'Phúc Tân' && p.loai === 'RSX')} ha, cây lâu năm và đất khác ${paF('gcn', p => p.xa_cu === 'Phúc Tân' && p.loai !== 'RSX')} ha; ${F(p => p.xa_cu === 'Phúc Tân' && p.loai === 'ONT' && (p.pa || {}).gcn).length} thửa có đất ở — phần đất ở xét theo hạn mức, nộp tiền sử dụng đất (Điều 10 NĐ 103/2024); ${F(p => htsdOf(p) === 'ho_ck' && p.xa_cu === 'Phúc Tân').length} thửa chưa quy chủ đầy đủ (${paF('gcn', p => htsdOf(p) === 'ho_ck' && p.xa_cu === 'Phúc Tân')} ha)</li>
-      <li><strong>Phúc Trìu ${slHa(paSum(byXa('Phúc Trìu'), 'gcn'))} ha:</strong> hộ sử dụng từ trước khi giao đất cho Lâm trường (Biên bản 22/8/2024) — ${paF('gcn', p => htsdOf(p) === 'ho' && p.xa_cu === 'Phúc Trìu')} ha (${F(p => htsdOf(p) === 'ho' && p.xa_cu === 'Phúc Trìu' && (p.pa || {}).gcn).length} thửa, ${new Set(F(p => htsdOf(p) === 'ho' && p.xa_cu === 'Phúc Trìu' && (p.pa || {}).gcn).map(p => p.ten)).size} hộ); ${F(p => htsdOf(p) === 'ho_ck' && p.xa_cu === 'Phúc Trìu').length} thửa chưa quy chủ đầy đủ (${paF('gcn', p => htsdOf(p) === 'ho_ck' && p.xa_cu === 'Phúc Trìu')} ha), trong đó 5 thửa tờ 25 bản đồ cũ ghi Ban QLR nhưng Ban không quản lý</li>
-      <li><strong>Căn cứ:</strong> khoản 4 Điều 26 NĐ 101/2024 (sửa đổi bởi NĐ 226/2025), Điều 138 LĐĐ 2024 — UBND xã xác nhận nguồn gốc, thời điểm sử dụng, sử dụng ổn định, không tranh chấp</li></ul>
+  const ho290 = F(p => chuIs(p, 'Hộ') && p.xa_cu === 'Phúc Tân');
+  S.push(slide(6, 'Đất hộ gia đình, cá nhân đang sử dụng', `<div class="sl-2col">
+    <div class="sl-card" style="border-top:4px solid ${PA.bqlr.fill}"><div class="sl-card-t">Khu vực Phúc Tân cũ — giao Ban QLR&BTTN tỉnh quản lý</div>
+      <div class="sl-big" style="color:${PA.bqlr.stroke}">${slHa(paSum(ho290, 'bqlr'))} ha <small>${ho290.length} thửa</small></div><ul class="sl-ul sm">
+      <li>Diện tích cả thửa ${slHa(sumDt(ho290))} ha, trừ ${slHa(paSum(ho290, 'ho'))} ha dưới cao trình 48,25: RSX ${paF('bqlr', p => ho290.includes(p) && p.loai === 'RSX')} ha; CLN ${paF('bqlr', p => ho290.includes(p) && p.loai === 'CLN')} ha; ONT ${paF('bqlr', p => ho290.includes(p) && p.loai === 'ONT')} ha; NTS ${paF('bqlr', p => ho290.includes(p) && p.loai === 'NTS')} ha</li>
+      <li>Cả ${ho290.length} thửa nằm trong khu rừng phòng hộ, BVMT hồ Núi Cốc (${slHa(ho290.reduce((t, p) => t + (+p.dt_qhrph || 0), 0))} ha) — giao trọn thửa để Ban quản lý thống nhất, không chia cắt thửa; loại đất giữ theo hiện trạng</li>
+      <li><strong>Quyền lợi của hộ:</strong> tiếp tục sử dụng, chăm sóc, thu hoạch cây trồng đã đầu tư; Ban ưu tiên ký hợp đồng khoán bảo vệ, phát triển rừng với chính hộ đang sử dụng</li>
+      <li>UBND xã phối hợp Ban lập danh sách rà soát riêng: thửa hộ chứng minh sử dụng trước năm 1991, không tranh chấp; ${F(p => ho290.includes(p) && p.loai === 'ONT').length} thửa có đất ở — đủ điều kiện thì xem xét cấp GCN, điều chỉnh diện tích giao Ban tương ứng</li>
+      <li>Phần ngoài quy hoạch lâm nghiệp hiện hành chỉ giao quản lý đất theo hiện trạng, không giao rừng</li></ul>
+      ${slGo('Xem trên bản đồ', { view: 'pa', mode: 'pa', pa: ['bqlr'] })}</div>
+    <div class="sl-card" style="border-top:4px solid ${PA.gcn.fill}"><div class="sl-card-t">${PA.gcn.muc}. Khu vực Phúc Trìu cũ — xem xét cấp GCN</div>${big('gcn')}<ul class="sl-ul sm">
+      <li>Diện tích cả thửa ${slHa(sumDt(F(p => (p.pa || {}).gcn)))} ha, trừ ${slHa(paSum(F(p => (p.pa || {}).gcn), 'ho'))} ha dưới cao trình 48,25: RSX ${paF('gcn', p => p.loai === 'RSX')} ha; CLN ${paF('gcn', p => p.loai === 'CLN')} ha; ONT ${paF('gcn', p => p.loai === 'ONT')} ha; đất nông nghiệp khác ${paF('gcn', p => !['RSX', 'CLN', 'ONT'].includes(p.loai))} ha</li>
+      <li><strong>Bản chất:</strong> hộ sử dụng đất từ trước khi giao đất cho Lâm trường (Biên bản 22/8/2024); Công ty không quản lý, không đầu tư; không có hợp đồng giao khoán</li>
+      <li>${slHa(F(p => (p.pa || {}).gcn).reduce((t, p) => t + (+p.dt_qhrph || 0), 0))} ha nằm trong khu rừng phòng hộ, BVMT hồ Núi Cốc theo bản đồ năm 2009 (không phải QH lâm nghiệp hiện hành); khoảng 3 ha trong QH rừng phòng hộ hiện hành tách danh sách riêng</li>
+      <li><strong>Điều kiện:</strong> GCN cấp từng thửa sau khi UBND xã xác minh nguồn gốc, thời điểm sử dụng trước 1991, lấy ý kiến khu dân cư, niêm yết công khai, không tranh chấp; hạn mức theo Điều 176 LĐĐ, QĐ 55/2026/QĐ-UBND, vượt hạn mức chuyển sang thuê đất</li>
+      <li><strong>Căn cứ:</strong> khoản 4 Điều 26 NĐ 101/2024 (sửa đổi bởi NĐ 226/2025), Điều 138 LĐĐ 2024</li></ul>
       ${slGo('Xem trên bản đồ', { view: 'pa', mode: 'pa', pa: ['gcn'] })}</div>
   </div>`));
 
-  S.push(slide(6, 'Mục đích công cộng, mục đích khác và giao UBND xã quản lý', `<div class="sl-card">
-    <div class="sl-card-t">3.3. Sử dụng vào mục đích công cộng và các mục đích khác — ${slHa(['ho', 'kdt', 'bqlr', 'ca', 'cs'].reduce((s, k) => s + paSum(fs, k), 0))} ha</div>
-    <div class="sl-pa-grid">${['ho', 'kdt', 'bqlr', 'ca'].map(k => `<div class="sl-pa-row"><i class="sw" style="background:${PA[k].fill};border-color:${PA[k].stroke}"></i><div><strong>${PA[k].label}</strong> — ${slHa(paSum(fs, k))} ha / ${nPa(k)} thửa<div class="d">${{
-        ho: 'Bóc tách theo phần diện tích dưới cao trình 48,25 của từng thửa; Công ty KTTL xác định, cắm mốc ranh cos 48,25',
-        kdt: 'Thửa tờ 100 thuộc khoảng 73 ha đã thu hồi, GPMB; Trung tâm PTQĐ tỉnh quản lý, đấu giá QSDĐ lựa chọn nhà đầu tư',
-        bqlr: `Toàn bộ đất RPH: Ban đang quản lý ${paF('bqlr', p => chuIs(p, 'Ban'))} ha; hộ nhận khoán BVR ${paF('bqlr', p => chuIs(p, 'Hộ'))} ha; rừng phòng hộ 14 thửa đứng tên Trung tâm Cai nghiện ${paF('bqlr', p => (p.ten || '').startsWith('Trung tâm Cai'))} ha; Ban tiếp tục khoán BVR cho hộ`,
-        ca: `Khuôn viên Trung tâm (thửa 13, 31, 34 tờ 16; thửa 2 tờ 24) ${paF('ca', p => true)} ha sau khi trừ phần dưới cos 48,25: TSC ${paF('ca', p => p.loai === 'TSC')} ha, RPH ${paF('ca', p => p.loai === 'RPH')} ha — không chuyển đất an ninh` }[k]}</div></div></div>`).join('')}</div></div>
+  const banRPH = F(p => chuIs(p, 'Ban'));
+  S.push(slide(6, 'Giao các tổ chức quản lý, sử dụng', `<div class="sl-card">
+    <div class="sl-card-t">Sử dụng vào mục đích công cộng và các mục đích khác (điểm đ khoản 2 Điều 181 LĐĐ 2024)</div>
+    <div class="sl-pa-grid">${['kdt', 'bqlr', 'ho', 'ca'].map(k => `<div class="sl-pa-row"><i class="sw" style="background:${PA[k].fill};border-color:${PA[k].stroke}"></i><div><strong>${PA[k].muc}. ${PA[k].label}</strong> — ${slHa(paSum(fs, k))} ha / ${nPa(k)} thửa<div class="d">${{
+        kdt: '6 thửa tờ 100 thuộc khoảng 73 ha đã thu hồi, GPMB; Trung tâm PTQĐ tỉnh quản lý, đấu giá QSDĐ, giao đất cho nhà đầu tư trúng đấu giá',
+        bqlr: `a) Đất rừng phòng hộ Ban đang quản lý ${paF('bqlr', p => banRPH.includes(p))} ha (${banRPH.filter(p => (p.pa || {}).bqlr).length} thửa; gồm rừng phòng hộ 14 thửa đứng tên Trung tâm Cai nghiện ${paF('bqlr', p => (p.ten || '').startsWith('Trung tâm Cai'))} ha và 25 thửa hộ nhận khoán BVR ${paF('bqlr', p => /hộ nhận khoán/.test(p.nhom_chu || ''))} ha); b) đất hộ đang sử dụng tại Phúc Tân cũ ${paF('bqlr', p => chuIs(p, 'Hộ'))} ha (290 thửa)`,
+        ho: `Bóc tách phần dưới cao trình 48,25 của từng thửa (Phúc Tân ${slHa(paSum(byXa('Phúc Tân'), 'ho'))} ha; Phúc Trìu ${slHa(paSum(byXa('Phúc Trìu'), 'ho'))} ha); Công ty KTTL xác định, cắm mốc ranh cos 48,25 (QĐ 2263/QĐ-UBND)`,
+        ca: `Khuôn viên Trung tâm (thửa 13, 31, 34 tờ 16; thửa 2 tờ 24) sau khi trừ phần dưới cos 48,25: TSC ${paF('ca', p => p.loai === 'TSC')} ha, RPH ${paF('ca', p => p.loai === 'RPH')} ha — giữ hiện trạng theo QĐ giao đất đã có, không chuyển đất an ninh, không giao rừng mới` }[k]}</div></div></div>`).join('')}</div></div>
     <div class="sl-2col">
-      <div class="sl-card" style="border-top:4px solid ${PA.xa.fill}"><div class="sl-card-t">4. Giao UBND xã Đại Phúc quản lý — ${slHa(paSum(fs, 'xa'))} ha / ${nPa('xa')} thửa</div>Không phát sinh diện tích giao riêng; UBND xã tạm quản lý các thửa chưa quy chủ trong thời gian xác minh, cấp GCN (điểm e khoản 2 Điều 181).</div>
-      <div class="sl-card"><div class="sl-card-t">3.1. Giao đất cho đồng bào DTTS, người có công, hộ nghèo</div>Không có diện tích thuộc trường hợp này.</div>
+      <div class="sl-card" style="border-top:4px solid ${PA.xa.fill}"><div class="sl-card-t">${PA.xa.muc}. Giao UBND xã Đại Phúc quản lý (điểm e)</div>Không phát sinh diện tích giao riêng.</div>
+      <div class="sl-card"><div class="sl-card-t">Giao đất cho đồng bào DTTS, người có công, hộ nghèo</div>Không có diện tích thuộc trường hợp này.</div>
     </div>
-    <div class="sl-actions">${slGo('Xem trên bản đồ', { view: 'pa', mode: 'pa', pa: ['ho', 'kdt', 'bqlr', 'ca', 'xa'] })}</div>`));
+    <div class="sl-actions">${slGo('Xem trên bản đồ', { view: 'pa', mode: 'pa', pa: ['kdt', 'bqlr', 'ho', 'ca'] })}</div>`));
 
   const dcG = {};
   dcx.forEach(p => { const k = p.dc_xa === 'N4' ? 'N2' : p.dc_xa; dcG[k] = dcG[k] || { n: 0, a: 0 }; dcG[k].n++; dcG[k].a += p.dt; });
@@ -314,9 +330,9 @@ function buildSlides() {
 
   /* ---------- 7. Tổ chức thực hiện ---------- */
   const resp = [
-    ['UBND xã Đại Phúc', `Trình thẩm định, tổ chức thực hiện; giao đất, giao rừng, cấp GCN theo thẩm quyền; xác nhận nguồn gốc, thời điểm sử dụng đối với ${slHa(paSum(fs, 'gcn'))} ha xem xét cấp GCN cho hộ; quản lý chặt chẽ diện tích trong các khu quy hoạch; báo cáo hằng quý`],
+    ['UBND xã Đại Phúc', `Tổ chức thực hiện; giao đất, giao rừng đối với diện tích trong quy hoạch lâm nghiệp; cấp GCN theo thẩm quyền; xác minh nguồn gốc, thời điểm sử dụng đối với ${slHa(paSum(fs, 'gcn'))} ha xem xét cấp GCN tại Phúc Trìu; phối hợp Ban lập danh sách rà soát riêng trong 290 thửa hộ tại Phúc Tân; quản lý chặt chẽ các khu quy hoạch; báo cáo hằng quý`],
     ['Sở NN&MT', 'Thẩm định, trình UBND tỉnh phê duyệt; hướng dẫn rà soát, cập nhật ranh 3 loại rừng phù hợp phương án; giải quyết vướng mắc ranh giới'],
-    ['Ban QLR&BTTN tỉnh', `Cung cấp HĐ khoán; tiếp nhận ${slHa(paSum(fs, 'bqlr'))} ha; xác nhận không quản lý 5 thửa tờ 25; ký khoán BVR ổn định với hộ`],
+    ['Ban QLR&BTTN tỉnh', `Tiếp nhận quản lý ${slHa(paSum(fs, 'bqlr'))} ha (rừng phòng hộ đang quản lý ${paF('bqlr', p => chuIs(p, 'Ban'))} ha; đất hộ đang sử dụng tại Phúc Tân ${paF('bqlr', p => chuIs(p, 'Hộ'))} ha); ưu tiên ký khoán bảo vệ, phát triển rừng với chính hộ đang sử dụng; cùng UBND xã, hộ liền kề cắm mốc ranh giới`],
     ['Cty TNHH MTV KTTL Thái Nguyên', `Xác định, cắm mốc ranh cao trình 48,25; tiếp nhận, quản lý ${slHa(paSum(fs, 'ho'))} ha lòng hồ`],
     ['Công an tỉnh, Trung tâm Cai nghiện ĐCN', `Quản lý, sử dụng ${nPa('ca')} thửa (${slHa(paSum(fs, 'ca'))} ha) (TSC, RPH), không chuyển đất an ninh; bàn giao ${paF('bqlr', p => (p.ten || '').startsWith('Trung tâm Cai'))} ha rừng phòng hộ (14 thửa đứng tên Trung tâm) cho Ban QLR&BTTN`],
     ['Trung tâm PTQĐ tỉnh', `Quản lý ${slHa(paSum(fs, 'kdt'))} ha (khoảng 73 ha đã thu hồi); đấu giá QSDĐ lựa chọn nhà đầu tư dự án KĐT hỗn hợp, DV du lịch Hồ Núi Cốc`],
@@ -334,13 +350,12 @@ function buildSlides() {
       <li><strong>UBND tỉnh:</strong> xem xét phê duyệt phương án trên cơ sở kết quả thẩm định của Sở NN&MT</li>
       <li><strong>Sở NN&MT:</strong> thẩm định; phối hợp các sở, ngành hướng dẫn, giám sát thực hiện</li>
       <li><strong>Công ty LN Thái Nguyên:</strong> quản lý mốc giới phần giữ lại; xử lý tài sản, thanh lý hợp đồng trên diện tích đã bàn giao</li></ul></div>
-    <div class="sl-card c-ask"><div class="sl-card-t">Đề nghị UBND xã cho ý kiến, chỉ đạo</div><ol class="sl-ol">
-      <li>Thống nhất kết quả rà soát và phương án để tổ chức công khai, lấy ý kiến</li>
-      <li>Ký Biên bản thống nhất số liệu với Công ty Lâm nghiệp (kèm danh sách 480 thửa)</li>
-      <li>Chỉ đạo xác minh nguồn gốc, thời điểm sử dụng đối với ${slHa(paSum(fs, 'gcn'))} ha xem xét cấp GCN cho hộ (khoản 4 Điều 26 NĐ 101/2024)</li>
-      <li>Thu thập giấy tờ giao đất làm nhà ở đối với ${F(p => p.loai === 'ONT').length} thửa có đất ở</li>
+    <div class="sl-card c-ask"><div class="sl-card-t">Đề nghị UBND xã chỉ đạo</div><ol class="sl-ol">
+      <li>Thống nhất phương án đã chuẩn hóa theo ý kiến thẩm định, hoàn thiện hồ sơ trình phê duyệt</li>
+      <li>Chỉ đạo xác minh nguồn gốc, thời điểm sử dụng đối với ${slHa(paSum(fs, 'gcn'))} ha xem xét cấp GCN cho hộ tại Phúc Trìu (khoản 4 Điều 26 NĐ 101/2024)</li>
+      <li>Lập danh sách rà soát riêng trong 290 thửa hộ tại Phúc Tân (thửa sử dụng trước năm 1991, thửa có đất ở) để xem xét cấp GCN, điều chỉnh diện tích giao Ban</li>
       <li>Thống nhất lập phương án theo diện tích BĐĐC rà soát (${fs.filter(p => p.b12).length} thửa chênh lệch trên 1 m² so với phụ lục QĐ); đo đạc, chỉnh lý khi giao đất, cấp GCN</li>
-      <li>Xác minh, công khai người sử dụng ${F(p => htsdOf(p) === 'ho_ck').length} thửa chưa quy chủ đầy đủ</li></ol></div>
+      <li>Chi cục Kiểm lâm cung cấp ranh quy hoạch lâm nghiệp dạng số để tính chính thức theo từng thửa</li></ol></div>
   </div>`));
 
   S.push({ sec: 0, title: 'Cảm ơn', cover: true, html: `<div class="sl-cover end">
